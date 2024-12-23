@@ -76,39 +76,4 @@
     "mk-5/mk-5/fjira"
     "vladimirvivien/oss-tools/ktop"
   ];
-
-  # macOS native apps
-  homebrew.casks = [
-    "alfred",
-    "signal,"
-    "slack",
-    "spotify"
-  ];
-
-  # Create symlink for Alfred
-  home.activation = {
-    createAlfredSymlink = lib.mkAfter {
-      description = "Create symlink for Alfred";
-      script = ''
-        ln -sf /opt/homebrew/Caskroom/alfred/*/Alfred.app /Applications/Alfred.app
-      '';
-    };
-  };
-
-  # Dock settings
-  programs.dock.enable = true;
-  programs.dock.settings = {
-    autohide = false;
-    magnification = true;
-    tilesize = 36;
-    largesize = 64;
-    orientation = "bottom";
-    persistent-apps = [
-      "Safari"
-      "Calendar"
-      "Outlook"
-      "Teams"
-      "Spotify"
-    ];
-  };
 }
