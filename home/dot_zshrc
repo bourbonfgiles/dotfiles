@@ -105,6 +105,14 @@ fi
 # tenv
 export TENV_AUTO_INSTALL=true
 
+# sops: age key from the login keyring, never a file. One command, no pipes:
+# sops doesn't run it in a shell.
+if [[ "$OSTYPE" == darwin* ]]; then
+  export SOPS_AGE_KEY_CMD="security find-generic-password -s sops-age -w"
+else
+  export SOPS_AGE_KEY_CMD="secret-tool lookup service sops-age"
+fi
+
 # k3d: rootful Podman's Docker API (the machine on macOS, the system socket on Linux)
 if [[ "$OSTYPE" == darwin* ]] && command -v podman >/dev/null; then
   _podman_sock="$(podman machine inspect podman-machine-default 2>/dev/null \
