@@ -1,0 +1,3 @@
+# Neovide 0.17.5+ attaches with ext_messages until the first redraw, which
+# noice.nvim refuses ("You're using a GUI that uses ext_messages").
+startup-message-capture = false

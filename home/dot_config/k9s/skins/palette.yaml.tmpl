@@ -1,0 +1,109 @@
+{{- $p := index .palettes .theme.palette -}}
+# {{ $p.name }}, generated from .chezmoidata.toml. Backgrounds are "default" so
+# Ghostty's translucent background shows through.
+fg: &fg "{{ $p.fg }}"
+fg_bright: &fg_bright "{{ $p.fg_bright }}"
+bg: &bg "default"
+surface: &surface "{{ $p.surface }}"
+muted: &muted "{{ $p.muted }}"
+comment: &comment "{{ $p.comment }}"
+red: &red "{{ $p.red }}"
+orange: &orange "{{ $p.orange }}"
+yellow: &yellow "{{ $p.yellow }}"
+green: &green "{{ $p.green }}"
+aqua: &aqua "{{ $p.aqua }}"
+blue: &blue "{{ $p.blue }}"
+purple: &purple "{{ $p.purple }}"
+accent: &accent "{{ $p.accent }}"
+warn: &warn "{{ $p.warn }}"
+k9s:
+  body:
+    fgColor: *fg
+    bgColor: *bg
+    logoColor: *accent
+  prompt:
+    fgColor: *fg
+    bgColor: *bg
+    suggestColor: *comment
+  info:
+    fgColor: *comment
+    sectionColor: *fg
+  help:
+    fgColor: *fg
+    bgColor: *bg
+    keyColor: *accent
+    numKeyColor: *purple
+    sectionColor: *green
+  dialog:
+    fgColor: *fg
+    bgColor: *bg
+    buttonFgColor: *fg
+    buttonBgColor: *surface
+    buttonFocusFgColor: *surface
+    buttonFocusBgColor: *accent
+    labelFgColor: *orange
+    fieldFgColor: *fg
+  frame:
+    border:
+      fgColor: *muted
+      focusColor: *accent
+    menu:
+      fgColor: *comment
+      keyColor: *accent
+      numKeyColor: *purple
+    crumbs:
+      fgColor: *surface
+      bgColor: *comment
+      activeColor: *accent
+    status:
+      newColor: *blue
+      modifyColor: *aqua
+      addColor: *green
+      pendingColor: *orange
+      errorColor: *warn
+      highlightColor: *yellow
+      killColor: *purple
+      completedColor: *muted
+    title:
+      fgColor: *fg
+      bgColor: *bg
+      highlightColor: *accent
+      counterColor: *purple
+      filterColor: *yellow
+  views:
+    charts:
+      bgColor: *bg
+      defaultDialColors:
+        - *green
+        - *warn
+      defaultChartColors:
+        - *green
+        - *warn
+    table:
+      fgColor: *fg
+      bgColor: *bg
+      cursorFgColor: *fg_bright
+      cursorBgColor: *surface
+      markColor: *yellow
+      header:
+        fgColor: *comment
+        bgColor: *bg
+        sorterColor: *accent
+    xray:
+      fgColor: *fg
+      bgColor: *bg
+      cursorColor: *surface
+      graphicColor: *accent
+      showIcons: true
+    yaml:
+      keyColor: *blue
+      colonColor: *muted
+      valueColor: *fg
+    logs:
+      fgColor: *fg
+      bgColor: *bg
+      indicator:
+        fgColor: *accent
+        bgColor: *bg
+        toggleOnColor: *green
+        toggleOffColor: *muted

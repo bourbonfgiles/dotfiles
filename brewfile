@@ -65,6 +65,11 @@ brew "yq"
 brew "zoxide"
 brew "zsh"
 
+# Screenshot props (`rice` in .zshrc)
+brew "cava"
+brew "cbonsai"
+brew "pipes-sh"
+
 # Cloud CLIs & scripting
 brew "awscli"
 brew "awscli-local"
@@ -111,6 +116,7 @@ brew "sops"
 ################################################################################
 if OS.mac?
   brew "container"
+  brew "fastfetch"  # in the image on Linux
   brew "k3d"
   brew "podman"
 

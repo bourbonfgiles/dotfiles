@@ -1,0 +1,21 @@
+#!/bin/sh
+# Palette for Zen's own UI. A script, not a chezmoi file, because each profile
+# directory has a random name. Re-runs when the CSS changes.
+set -eu
+{{ if eq .chezmoi.os "darwin" -}}
+root="$HOME/Library/Application Support/zen"
+{{- else -}}
+root="$HOME/.var/app/app.zen_browser.zen/.zen"
+{{- end }}
+pref='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
+
+# Every profile Zen has started at least once (it writes prefs.js on first run).
+find "$root" -mindepth 2 -maxdepth 3 -name prefs.js 2>/dev/null | while IFS= read -r prefs; do
+  profile=$(dirname "$prefs")
+  mkdir -p "$profile/chrome"
+  cat > "$profile/chrome/userChrome.css" <<'EOF'
+{{ template "zen-userChrome.css" . }}
+EOF
+  # Firefox ignores userChrome.css without this. user.js is read on every start.
+  grep -qxF "$pref" "$profile/user.js" 2>/dev/null || printf '%s\n' "$pref" >> "$profile/user.js"
+done

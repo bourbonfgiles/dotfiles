@@ -1,0 +1,71 @@
+{{- $p := index .palettes .theme.palette -}}
+# {{ $p.name }}, generated from .chezmoidata.toml.
+colourful: true
+
+filekinds:
+  normal: {foreground: "{{ $p.fg }}"}
+  directory: {foreground: "{{ $p.blue }}"}
+  symlink: {foreground: "{{ $p.aqua }}"}
+  pipe: {foreground: "{{ $p.comment }}"}
+  block_device: {foreground: "{{ $p.orange }}"}
+  char_device: {foreground: "{{ $p.orange }}"}
+  socket: {foreground: "{{ $p.comment }}"}
+  special: {foreground: "{{ $p.purple }}"}
+  executable: {foreground: "{{ $p.green }}"}
+  mount_point: {foreground: "{{ $p.yellow }}"}
+
+perms:
+  user_read: {foreground: "{{ $p.fg }}"}
+  user_write: {foreground: "{{ $p.yellow }}"}
+  user_execute_file: {foreground: "{{ $p.green }}"}
+  user_execute_other: {foreground: "{{ $p.green }}"}
+  group_read: {foreground: "{{ $p.fg }}"}
+  group_write: {foreground: "{{ $p.yellow }}"}
+  group_execute: {foreground: "{{ $p.green }}"}
+  other_read: {foreground: "{{ $p.comment }}"}
+  other_write: {foreground: "{{ $p.warn }}"}
+  other_execute: {foreground: "{{ $p.green }}"}
+  special_user_file: {foreground: "{{ $p.purple }}"}
+  special_other: {foreground: "{{ $p.comment }}"}
+  attribute: {foreground: "{{ $p.comment }}"}
+
+size:
+  major: {foreground: "{{ $p.yellow }}"}
+  minor: {foreground: "{{ $p.purple }}"}
+  number_byte: {foreground: "{{ $p.comment }}"}
+  number_kilo: {foreground: "{{ $p.fg }}"}
+  number_mega: {foreground: "{{ $p.blue }}"}
+  number_giga: {foreground: "{{ $p.purple }}"}
+  number_huge: {foreground: "{{ $p.orange }}"}
+  unit_byte: {foreground: "{{ $p.muted }}"}
+  unit_kilo: {foreground: "{{ $p.comment }}"}
+  unit_mega: {foreground: "{{ $p.blue }}"}
+  unit_giga: {foreground: "{{ $p.purple }}"}
+  unit_huge: {foreground: "{{ $p.orange }}"}
+
+users:
+  user_you: {foreground: "{{ $p.fg }}"}
+  user_root: {foreground: "{{ $p.warn }}"}
+  user_other: {foreground: "{{ $p.purple }}"}
+  group_yours: {foreground: "{{ $p.fg }}"}
+  group_other: {foreground: "{{ $p.comment }}"}
+  group_root: {foreground: "{{ $p.warn }}"}
+
+links:
+  normal: {foreground: "{{ $p.aqua }}"}
+  multi_link_file: {foreground: "{{ $p.yellow }}"}
+
+git:
+  new: {foreground: "{{ $p.green }}"}
+  modified: {foreground: "{{ $p.yellow }}"}
+  deleted: {foreground: "{{ $p.red }}"}
+  renamed: {foreground: "{{ $p.blue }}"}
+  typechange: {foreground: "{{ $p.purple }}"}
+  ignored: {foreground: "{{ $p.muted }}"}
+  conflicted: {foreground: "{{ $p.warn }}"}
+
+git_repo:
+  branch_main: {foreground: "{{ $p.fg }}"}
+  branch_other: {foreground: "{{ $p.purple }}"}
+  git_clean: {foreground: "{{ $p.green }}"}
+  git_dirty: {foreground: "{{ $p.yellow }}"}

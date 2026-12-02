@@ -2,3 +2,74 @@
 [git]
 name = "bourbonfgiles"
 email = "giles@live.co.uk"
+
+# Desktop theme. Every colour in the terminal tools, Neovim, GNOME and Zen comes
+# from the palette named here; change it and `chezmoi apply` re-themes the lot.
+[theme]
+palette = "kanagawa-dragon"
+font = "JetBrainsMono Nerd Font"
+font_size = 10
+# Tiling Shell gaps and window corners, in px. No gaps: tiles use every pixel.
+gap = 0
+radius = 12
+
+# Roles, not hues, so templates never care which palette is active:
+# bg_dim < bg < surface < overlay are the dark layers; muted is borders and
+# comments; warn is the one loud colour (non-k3d kube contexts, errors).
+# ansi is the terminal's 16 colours, which most TUIs draw with.
+# gnome_accent must be one of GNOME's 9 named accents, the nearest to accent.
+[palettes.kanagawa-dragon]
+name = "Kanagawa Dragon"
+bg_dim = "#0d0c0c"
+bg = "#181616"
+surface = "#282727"
+overlay = "#393836"
+selection = "#2d4f67"
+muted = "#625e5a"
+comment = "#737c73"
+fg = "#c5c9c5"
+fg_bright = "#c8c093"
+red = "#c4746e"
+orange = "#b6927b"
+yellow = "#c4b28a"
+green = "#8a9a7b"
+aqua = "#8ea4a2"
+blue = "#8ba4b0"
+purple = "#a292a3"
+accent = "#8ba4b0"
+warn = "#e46876"
+gnome_accent = "slate"
+nvim_plugin = "rebelot/kanagawa.nvim"
+nvim_colorscheme = "kanagawa-dragon"
+ansi = [
+  "#0d0c0c", "#c4746e", "#8a9a7b", "#c4b28a", "#8ba4b0", "#a292a3", "#8ea4a2", "#c8c093",
+  "#a6a69c", "#e46876", "#87a987", "#e6c384", "#7fb4ca", "#938aa9", "#7aa89f", "#c5c9c5",
+]
+
+[palettes.gruvbox-material]
+name = "Gruvbox Material"
+bg_dim = "#141617"
+bg = "#1d2021"
+surface = "#282828"
+overlay = "#3c3836"
+selection = "#45403d"
+muted = "#5a524c"
+comment = "#7c6f64"
+fg = "#d4be98"
+fg_bright = "#ddc7a1"
+red = "#ea6962"
+orange = "#e78a4e"
+yellow = "#d8a657"
+green = "#a9b665"
+aqua = "#89b482"
+blue = "#7daea3"
+purple = "#d3869b"
+accent = "#89b482"
+warn = "#ea6962"
+gnome_accent = "teal"
+nvim_plugin = "sainnhe/gruvbox-material"
+nvim_colorscheme = "gruvbox-material"
+ansi = [
+  "#282828", "#ea6962", "#a9b665", "#d8a657", "#7daea3", "#d3869b", "#89b482", "#d4be98",
+  "#7c6f64", "#ea6962", "#a9b665", "#d8a657", "#7daea3", "#d3869b", "#89b482", "#ddc7a1",
+]
