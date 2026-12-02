@@ -12,7 +12,7 @@ One chezmoi setup for macOS, Bazzite and Fedora Silverblue.
 - **Containers** → Apple `container` and brew Podman on macOS; the OS's own `podman` on Linux. k3d uses rootful Podman on both.
 - **Local Kubernetes** → a 4-node k3d cluster on rootful Podman, empty until the `kube_local` repo bootstraps it. See [kubernetes.md](kubernetes.md).
 - **kubectl plugins** → `30-krew` installs `access-matrix` and `rbac-tool` for reading RBAC from the terminal.
-- **Linux system config** → the [os_build](https://github.com/bourbonfgiles/os_build) image: DNS over TLS, and k3d's rootful `podman.socket`, logging and `kube.internal` DNS. dotfiles only writes `$HOME` there, plus one `nmcli` setting.
+- **Linux system config** → the [os_build](https://github.com/bourbonfgiles/os_build) image: DNS over TLS, and k3d's rootful `podman.socket`, logging and `kube.internal` DNS. dotfiles writes `$HOME` there, plus two sudo steps: `70-login-shell` adds brew's zsh to `/etc/shells` and runs `chsh`, and `80-dns` sets wired connections to ignore DHCP DNS (`nmcli`, `resolvectl revert`).
 - **GNOME desktop** → Dash to Dock + Tiling Shell on Linux from `dconf/`, no suspend on AC (the KVM keyboard dies after resume); Hammerspoon on macOS.
 - **Theme** → one palette in `home/.chezmoidata.toml` colours the terminal, TUIs, Neovim, GNOME and Zen. See [Theme](#theme).
 
@@ -84,7 +84,8 @@ bootstrap.sh          Fresh-machine entry
 
 ## Notes (Bazzite / Silverblue)
 
-- chezmoi only writes `$HOME` — install via Homebrew.
+- chezmoi writes `$HOME`, except `70-login-shell` and `80-dns`, which use sudo (above). Install software via Homebrew.
+- `35-gnome-extensions` installs the extensions `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, Steal My Focus and the rest) from extensions.gnome.org, skipping any the OS ships in `/usr/share` (Bazzite: Blur my Shell) or that are already installed.
 - Plain Silverblue lacks what the os_build image adds (DNS over TLS, the k3d socket); rebase onto it or add them by hand.
 - Neovim config is chezmoi-managed; `60-neovim` only restores plugins. Neovide's Flatpak sandbox links to `~/.config/nvim`. lazy.nvim's luarocks support is off (its Lua build needs readline headers Bazzite lacks); plugins that ship rockspecs get their dependencies as ordinary plugins instead.
 
@@ -123,5 +124,5 @@ Config is split under `home/dot_config/ghostty/`:
 
 - **GNOME accent** is one of 9 names (`gnome_accent`), the nearest to `accent`. GTK and libadwaita get nothing more: CSS overrides break every release.
 - **Extensions** are per-user, so they change without an image rebuild. One can lag a GNOME upgrade; GNOME disables it until its author releases for the new Shell, then updates it itself.
-- **Starship** shows k3d contexts muted and any other kube context in `warn`.
+- **Starship** shows k3d contexts in `comment` and any other kube context in `warn`.
 - `rice` opens cava, cbonsai and pipes.sh in their own Ghostty windows (Ghostty can't open splits from the command line) and runs fastfetch.
