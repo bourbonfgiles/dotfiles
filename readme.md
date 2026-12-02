@@ -111,7 +111,7 @@ Config is split under `home/dot_config/ghostty/`:
 
 ## Theme
 
-`home/.chezmoidata.toml` holds the palette (`[palettes.*]`), the active one (`theme.palette`), font, gap and corner radius. Templates use roles (`bg`, `surface`, `accent`, `warn`…), never hues, so a new palette is one table. Switch with `theme.palette = "gruvbox-material"`, then `chezmoi apply`.
+`home/.chezmoidata.toml` holds the palette (`[palettes.*]`), the active one (`theme.palette`), font, font size per OS (Ghostty and Neovide), gap and corner radius. Templates use roles (`bg`, `surface`, `accent`, `warn`…), never hues, so a new palette is one table. Switch with `theme.palette = "gruvbox-material"`, then `chezmoi apply`.
 
 | Generated | From the palette |
 | --- | --- |
