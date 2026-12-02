@@ -25,7 +25,8 @@ enable_ext() {
 
 gsettings set org.gnome.shell disable-user-extensions false
 for ext in dash-to-dock@micxgx.gmail.com tilingshell@ferrarodomenico.com steal-my-focus-window@steal-my-focus-window \
-  blur-my-shell@aunetx just-perfection-desktop@just-perfection rounded-window-corners@fxgn space-bar@luchrioh; do
+  blur-my-shell@aunetx just-perfection-desktop@just-perfection rounded-window-corners@fxgn space-bar@luchrioh \
+  quake-terminal@diegodario88.github.io; do
   enable_ext "$ext"
 done
 dconf load /org/gnome/shell/extensions/dash-to-dock/ < {{ joinPath $dconf "dash-to-dock.conf" | quote }}
@@ -53,6 +54,20 @@ dconf write $sb/inactive-workspace-text-color "'{{ $p.fg }}'"
 dconf write $sb/empty-workspace-text-color "'{{ $p.comment }}'"
 dconf write $sb/active-workspace-border-radius {{ div .theme.radius 2 }}
 dconf write $sb/inactive-workspace-border-radius {{ div .theme.radius 2 }}
+
+# Dropdown Ghostty on Alt+`: the key a MacBook's Cmd+` uses, so one habit
+# works on both (Ghostty's own quick terminal needs wlr-layer-shell).
+# Half width, centred, on a 32:9 screen.
+qt=/org/gnome/shell/extensions/quake-terminal
+dconf write $qt/terminal-id "'com.mitchellh.ghostty.desktop'"
+dconf write $qt/terminal-shortcut "['<Alt>Above_Tab']"
+dconf write $qt/vertical-size 60
+dconf write $qt/horizontal-size 50
+dconf write $qt/horizontal-alignment 2
+dconf write $qt/auto-hide-window true
+dconf write $qt/animation-time 0
+# Alt+` otherwise cycles an app's windows; Super+` still does.
+gsettings set org.gnome.desktop.wm.keybindings switch-group "['<Super>Above_Tab']"
 
 # Free Super+Up/Down for Tiling Shell.
 dconf write /org/gnome/desktop/wm/keybindings/maximize '@as []'
