@@ -8,7 +8,8 @@ email = "giles@live.co.uk"
 [theme]
 palette = "kanagawa-dragon"
 font = "JetBrainsMono Nerd Font"
-font_size = 10
+# Points per OS: a macOS point is larger on screen, so 10 there is tiny.
+font_size = { linux = 10, darwin = 13 }
 # Tiling Shell gaps and window corners, in px. No gaps: tiles use every pixel.
 gap = 0
 radius = 12
