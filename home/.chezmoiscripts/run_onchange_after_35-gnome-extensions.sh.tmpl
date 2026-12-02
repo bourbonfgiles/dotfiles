@@ -10,7 +10,8 @@ command -v gnome-extensions >/dev/null || exit 0
 
 new=
 shell=$(gnome-shell --version | sed 's/[^0-9]*\([0-9]*\).*/\1/')
-for uuid in just-perfection-desktop@just-perfection rounded-window-corners@fxgn space-bar@luchrioh \
+for uuid in dash-to-dock@micxgx.gmail.com tilingshell@ferrarodomenico.com steal-my-focus-window@steal-my-focus-window \
+  blur-my-shell@aunetx just-perfection-desktop@just-perfection rounded-window-corners@fxgn space-bar@luchrioh \
   quake-terminal@diegodario88.github.io; do
   [ -d "$HOME/.local/share/gnome-shell/extensions/$uuid" ] && continue
   [ -d "/usr/share/gnome-shell/extensions/$uuid" ] && continue

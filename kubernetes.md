@@ -143,8 +143,8 @@ Tooling
 - For the kube_local lessons: `mkcert`, `sops`, `age`, `ko`, `kwok`.
 - For EKS: `eks-node-viewer`, `iamlive` (the IAM actions a command needs), and
   krew's `access-matrix` and `rbac-tool` for RBAC.
-- The starship prompt shows the context: green for `k3d-*`, red for anything
-  else, EKS ARNs shortened to `eks:<cluster>`.
+- The starship prompt shows the context: `k3d-*` in the palette's `comment`
+  colour, anything else in `warn`, EKS ARNs shortened to `eks:<cluster>`.
 
 On macOS the cluster runs inside a rootful `applehv` Podman machine, so the
 `10.89.0.x` addresses and host DNS rule don't apply; use `kubectl port-forward`.

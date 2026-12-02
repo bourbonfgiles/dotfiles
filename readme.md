@@ -85,6 +85,7 @@ bootstrap.sh          Fresh-machine entry
 ## Notes (Bazzite / Silverblue)
 
 - chezmoi writes `$HOME`, except `70-login-shell` and `80-dns`, which use sudo (above). Install software via Homebrew.
+- `35-gnome-extensions` installs the extensions `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, Steal My Focus and the rest) from extensions.gnome.org, skipping any the OS ships in `/usr/share` (Bazzite: Blur my Shell) or that are already installed.
 - Plain Silverblue lacks what the os_build image adds (DNS over TLS, the k3d socket); rebase onto it or add them by hand.
 - Neovim config is chezmoi-managed; `60-neovim` only restores plugins. Neovide's Flatpak sandbox links to `~/.config/nvim`. lazy.nvim's luarocks support is off (its Lua build needs readline headers Bazzite lacks); plugins that ship rockspecs get their dependencies as ordinary plugins instead.
 
@@ -123,5 +124,5 @@ Config is split under `home/dot_config/ghostty/`:
 
 - **GNOME accent** is one of 9 names (`gnome_accent`), the nearest to `accent`. GTK and libadwaita get nothing more: CSS overrides break every release.
 - **Extensions** are per-user, so they change without an image rebuild. One can lag a GNOME upgrade; GNOME disables it until its author releases for the new Shell, then updates it itself.
-- **Starship** shows k3d contexts muted and any other kube context in `warn`.
+- **Starship** shows k3d contexts in `comment` and any other kube context in `warn`.
 - `rice` opens cava, cbonsai and pipes.sh in their own Ghostty windows (Ghostty can't open splits from the command line) and runs fastfetch.
