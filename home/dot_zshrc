@@ -126,8 +126,9 @@ if [[ "$OSTYPE" == darwin* ]] && command -v podman >/dev/null; then
   unset _podman_sock
 elif [[ -S /run/podman/podman.sock ]]; then
   export DOCKER_HOST="unix:///run/podman/podman.sock"
-  alias kpodman="podman --url \$DOCKER_HOST"
 fi
+# Expands at use, so it also follows _kube_docker_host starting the macOS machine.
+command -v podman >/dev/null && alias kpodman='podman --url $DOCKER_HOST'
 
 _kube_docker_host() {
   if [[ "$OSTYPE" == darwin* ]]; then
@@ -139,8 +140,9 @@ _kube_docker_host() {
 }
 
 # The k3d cluster, on demand: kube-create once, then kube-up / kube-down. Nothing starts at boot.
+# One cluster, dev: the network, k3d config, node IPs and kube_local all assume it.
 kube-create() {
-  local name="${1:-dev}" i node ip
+  local name=dev i node ip
   _kube_docker_host || return 1
   local p=(podman --url "$DOCKER_HOST")
   # Fixed subnet and bridge. Podman only hands out .0-.127; the upper half is
@@ -178,7 +180,7 @@ kube-create() {
 }
 
 kube-delete() {
-  _kube_docker_host && k3d cluster delete "${1:-dev}"
+  _kube_docker_host && k3d cluster delete dev
 }
 
 kube-up() {
@@ -194,6 +196,7 @@ kube-up() {
 }
 
 kube-down() {
+  _kube_docker_host || return 1
   k3d cluster stop dev
   podman --url "$DOCKER_HOST" stop k3d-registry.localhost >/dev/null
 }
