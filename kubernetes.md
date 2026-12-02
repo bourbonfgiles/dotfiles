@@ -37,7 +37,7 @@ sides together:
 | --- | --- | --- |
 | Cluster `dev`, context `k3d-dev` | `home/dot_config/k3d/config.yaml` | `bootstrap.sh` default argument |
 | API endpoint `k3d-dev-serverlb:6443` | k3d's load balancer | `bootstrap.sh` (`k8sServiceHost`), `overlays/local/cilium-values.yaml` (port) |
-| Network `10.89.0.0/24` | `kube-create` in `home/dot_zshrc` | LB pool in `overlays/local/lb-ipam.yaml` |
+| Network `10.89.0.0/24`; Podman leases only `10.89.0.0/25` | `kube-create` in `home/dot_zshrc` | LB pool `10.89.0.200-250` in `overlays/local/lb-ipam.yaml`, in the upper half |
 | DNS `10.89.0.250`, zone `kube.internal` | os_build `kube-internal-dns.service` | `overlays/local/dns/bind.yaml` |
 | flannel, kube-proxy, servicelb, traefik, network policy off | k3s args | Cilium replaces all of them |
 | Registry `k3d-registry.localhost:5000` | `kube-create` | image references, Flux image automation |
@@ -124,7 +124,10 @@ Cluster shape (`home/dot_config/k3d/config.yaml`)
 
 Network and DNS
 
-- A fixed network so LB IPs and the DNS route never move.
+- A fixed network so LB IPs and the DNS route never move. Podman leases
+  container IPs from `10.89.0.0/25` only, so the upper half is the cluster's
+  (LB pool `.200-.250`). `kube-create` warns about a network made without that
+  range; recreating it means a rebuild.
 - Kubelet gets its own `resolv.conf` with no LAN search domains.
 - DNS over TLS everywhere: the host, rootless and rootful containers
   (aardvark-dns forwards to resolved) and pods. Wired connections ignore
