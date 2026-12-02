@@ -42,8 +42,8 @@ chezmoi apply
 | `10-brew` | all | Trusts the taps, `brew bundle` | `brewfile` changes |
 | `20-flatpaks` | Linux | Installs `flatpaks`, plus `flatpaks-gaming` off Bazzite; skips apps already installed system-wide | a list changes |
 | `30-krew` | all | `access-matrix`, `rbac-tool` | the script changes |
-| `35-gnome-extensions` | Linux | Installs Just Perfection, Rounded Window Corners Reborn and Space Bar per-user from extensions.gnome.org, at the newest release for the running Shell | the list changes |
-| `40-gnome` | Linux | Enables the extensions; loads `dconf/`; accent colour, gaps, corners and Space Bar colours from the palette; Albert on Super+Space; fast key repeat; no suspend on AC | `dconf/` or the palette changes |
+| `35-gnome-extensions` | Linux | Installs Just Perfection, Rounded Window Corners Reborn, Space Bar and Quake Terminal per-user from extensions.gnome.org, at the newest release for the running Shell | the list changes |
+| `40-gnome` | Linux | Enables the extensions; loads `dconf/`; accent colour, gaps, corners and Space Bar colours from the palette; Albert on Super+Space; dropdown Ghostty on Alt+` (Cmd+`'s key on a PC keyboard); fast key repeat; no suspend on AC | `dconf/` or the palette changes |
 | `50-fonts` | Linux | JetBrainsMono Nerd Font (macOS uses casks) | never |
 | `55-zen` | all | Palette `userChrome.css` in every Zen profile, and the pref that makes Zen read it | the palette changes |
 | `60-neovim` | all | `Lazy! restore` | `lazy-lock.json` changes |
@@ -107,7 +107,7 @@ Config is split under `home/dot_config/ghostty/`:
 
 - `config` — includes the fragments
 - `appearance` (font, blur, padding; colours from `themes/palette`) / `input` / `quake` / `platform`
-- `quake` is a template: the quick terminal (``cmd+` ``) on macOS only, because GNOME has no wlr-layer-shell.
+- `quake` is a template: Ghostty's quick terminal (``cmd+` ``) on macOS. GNOME has no wlr-layer-shell, so on Linux the Quake Terminal extension drops Ghostty down on ``alt+` `` instead, the same key position as ``cmd+` `` (`40-gnome`).
 
 ## Theme
 
