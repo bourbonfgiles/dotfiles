@@ -1,0 +1,19 @@
+{{- $p := index .palettes .theme.palette -}}
+# {{ $p.name }}, generated from .chezmoidata.toml. Everything else is lazygit's
+# default.
+gui:
+  nerdFontsVersion: "3"
+  border: rounded
+  theme:
+    activeBorderColor: ["{{ $p.accent }}", bold]
+    inactiveBorderColor: ["{{ $p.muted }}"]
+    searchingActiveBorderColor: ["{{ $p.yellow }}", bold]
+    optionsTextColor: ["{{ $p.blue }}"]
+    selectedLineBgColor: ["{{ $p.surface }}"]
+    inactiveViewSelectedLineBgColor: ["{{ $p.bg_dim }}"]
+    cherryPickedCommitFgColor: ["{{ $p.aqua }}"]
+    cherryPickedCommitBgColor: ["{{ $p.overlay }}"]
+    markedBaseCommitFgColor: ["{{ $p.yellow }}"]
+    markedBaseCommitBgColor: ["{{ $p.overlay }}"]
+    unstagedChangesColor: ["{{ $p.red }}"]
+    defaultFgColor: ["{{ $p.fg }}"]
