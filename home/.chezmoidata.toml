@@ -1,4 +1,5 @@
-# Personal identity. The work one lives on the machine; see chezmoi.toml.example.
+# Personal identity. The work one lives on the machine, as [data.git.work] in
+# ~/.config/chezmoi/chezmoi.toml; see dot_config/git/config-work.tmpl.
 [git]
 name = "bourbonfgiles"
 email = "giles@live.co.uk"

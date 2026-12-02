@@ -39,6 +39,9 @@ echo "Approve 'Cloudflare DNS over TLS' in System Settings > General > Device Ma
 # Wired connections ignore the router's resolvers, which only speak plain DNS.
 # NetworkManager would otherwise route lookups to them alongside Cloudflare.
 # Wi-Fi keeps them for captive portals.
+# Runs once, so it only covers wired connections that exist then. One made
+# later keeps the router's DNS until it gets the same two settings by hand:
+# NetworkManager has no system-wide default for ignore-auto-dns.
 nmcli -t -f UUID,TYPE,DEVICE connection show | while IFS=: read -r uuid type device; do
   [ "$type" = 802-3-ethernet ] || continue
   [ "$(nmcli -g ipv4.ignore-auto-dns,ipv6.ignore-auto-dns connection show "$uuid" | tr '\n' ' ')" = "yes yes " ] && continue
