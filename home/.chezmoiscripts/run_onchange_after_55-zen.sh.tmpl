@@ -1,16 +1,24 @@
+{{- $root := joinPath .chezmoi.homeDir ".var/app/app.zen_browser.zen/.zen" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $root = joinPath .chezmoi.homeDir "Library/Application Support/zen" -}}
+{{- end -}}
+{{- $profiles := concat (glob (joinPath $root "*/prefs.js")) (glob (joinPath $root "*/*/prefs.js")) -}}
 #!/bin/sh
 # Palette for Zen's own UI. A script, not a chezmoi file, because each profile
-# directory has a random name. Re-runs when the CSS changes.
+# directory has a random name. Re-runs when the CSS changes, and when a profile
+# appears, since the list is part of this script:
+{{- range $profiles }} {{ base (dir .) }}{{ end }}
 set -eu
-{{ if eq .chezmoi.os "darwin" -}}
-root="$HOME/Library/Application Support/zen"
-{{- else -}}
-root="$HOME/.var/app/app.zen_browser.zen/.zen"
-{{- end }}
+root={{ $root | quote }}
 pref='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
 
-# Every profile Zen has started at least once (it writes prefs.js on first run).
-find "$root" -mindepth 2 -maxdepth 3 -name prefs.js 2>/dev/null | while IFS= read -r prefs; do
+# Zen writes prefs.js the first time a profile starts.
+if [ -z "$(find "$root" -mindepth 2 -maxdepth 3 -name prefs.js 2>/dev/null)" ]; then
+  echo "Zen has no profile yet: start Zen once, then run chezmoi apply again."
+  exit 0
+fi
+
+find "$root" -mindepth 2 -maxdepth 3 -name prefs.js | while IFS= read -r prefs; do
   profile=$(dirname "$prefs")
   mkdir -p "$profile/chrome"
   cat > "$profile/chrome/userChrome.css" <<'EOF'
