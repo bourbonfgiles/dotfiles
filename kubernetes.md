@@ -36,7 +36,7 @@ sides together:
 | Value | dotfiles / os_build | kube_local |
 | --- | --- | --- |
 | Cluster `dev`, context `k3d-dev` | `home/dot_config/k3d/config.yaml` | `bootstrap.sh` default argument |
-| API endpoint `k3d-dev-serverlb:6443` | k3d's load balancer | `bootstrap.sh` (`k8sServiceHost`), `overlays/local/cilium-values.yaml` (port) |
+| API endpoint `k3d-dev-serverlb:6443` | k3d's load balancer | `bootstrap.sh` and `infrastructure/dev/cilium/values.yaml` (`k8sServiceHost`, port) |
 | Network `10.89.0.0/24`; Podman leases only `10.89.0.0/25` | `kube-create` in `home/dot_zshrc` | LB pool `10.89.0.200-250` in `overlays/local/lb-ipam.yaml`, in the upper half |
 | DNS `10.89.0.250`, zone `kube.internal` | os_build `kube-internal-dns.service` | `overlays/local/dns/bind.yaml` |
 | flannel, kube-proxy, servicelb, traefik, network policy off | k3s args | Cilium replaces all of them |
