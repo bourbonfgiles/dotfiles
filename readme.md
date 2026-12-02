@@ -14,6 +14,7 @@ One chezmoi setup for macOS, Bazzite and Fedora Silverblue.
 - **kubectl plugins** → `30-krew` installs `access-matrix` and `rbac-tool` for reading RBAC from the terminal.
 - **Linux system config** → the [os_build](https://github.com/bourbonfgiles/os_build) image: DNS over TLS, and k3d's rootful `podman.socket`, logging and `kube.internal` DNS. dotfiles only writes `$HOME` there, plus one `nmcli` setting.
 - **GNOME desktop** → Dash to Dock + Tiling Shell on Linux from `dconf/`, no suspend on AC (the KVM keyboard dies after resume); Hammerspoon on macOS.
+- **Theme** → one palette in `home/.chezmoidata.toml` colours the terminal, TUIs, Neovim, GNOME and Zen. See [Theme](#theme).
 
 Flatpak **overrides** are applied by chezmoi under `~/.local/share/flatpak/overrides/`.
 
@@ -41,8 +42,10 @@ chezmoi apply
 | `10-brew` | all | Trusts the taps, `brew bundle` | `brewfile` changes |
 | `20-flatpaks` | Linux | Installs `flatpaks`, plus `flatpaks-gaming` off Bazzite; skips apps already installed system-wide | a list changes |
 | `30-krew` | all | `access-matrix`, `rbac-tool` | the script changes |
-| `40-gnome` | Linux | Enables Dash to Dock, Tiling Shell and Steal My Focus; loads `dconf/`; Albert on Super+Space; fast key repeat; no suspend on AC | `dconf/` changes |
+| `35-gnome-extensions` | Linux | Installs Just Perfection, Rounded Window Corners Reborn and Space Bar per-user from extensions.gnome.org, at the newest release for the running Shell | the list changes |
+| `40-gnome` | Linux | Enables the extensions; loads `dconf/`; accent colour, gaps, corners and Space Bar colours from the palette; Albert on Super+Space; fast key repeat; no suspend on AC | `dconf/` or the palette changes |
 | `50-fonts` | Linux | JetBrainsMono Nerd Font (macOS uses casks) | never |
+| `55-zen` | all | Palette `userChrome.css` in every Zen profile, and the pref that makes Zen read it | the palette changes |
 | `60-neovim` | all | `Lazy! restore` | `lazy-lock.json` changes |
 | `70-login-shell` | Linux | brew zsh in `/etc/shells` and as the login shell (`sudo`) | never |
 | `80-dns` | macOS, Linux | macOS: Cloudflare DoT profile to approve. Linux: wired connections ignore the router's DNS (`sudo`) | never |
@@ -60,7 +63,7 @@ home/
   dot_gitconfig.tmpl     → ~/.gitconfig   (from .chezmoidata.toml)
   dot_config/…           → ~/.config/…
   dot_local/share/flatpak/overrides/… → flatpak overrides
-  dot_config/eza/theme.yml → ~/.config/eza/theme.yml (Smyck)
+  dot_config/eza/theme.yml.tmpl → ~/.config/eza/theme.yml (palette)
 ```
 
 Git identity:
@@ -103,5 +106,22 @@ Tap installs such as `brew install hashicorp/tap/*` can fail with `could not rea
 Config is split under `home/dot_config/ghostty/`:
 
 - `config` — includes the fragments
-- `appearance` (Smyck) / `input` / `quake` / `platform`
+- `appearance` (font, blur, padding; colours from `themes/palette`) / `input` / `quake` / `platform`
 - `quake` is a template: the quick terminal (``cmd+` ``) on macOS only, because GNOME has no wlr-layer-shell.
+
+## Theme
+
+`home/.chezmoidata.toml` holds the palette (`[palettes.*]`), the active one (`theme.palette`), font, gap and corner radius. Templates use roles (`bg`, `surface`, `accent`, `warn`…), never hues, so a new palette is one table. Switch with `theme.palette = "gruvbox-material"`, then `chezmoi apply`.
+
+| Generated | From the palette |
+| --- | --- |
+| `ghostty/themes/palette` | the 16 ANSI colours; bat, yazi, bottom, lazygit and motd mostly draw with these |
+| `starship.toml`, `eza/theme.yml`, `k9s/skins/palette.yaml`, `lazygit`, `bottom`, `yazi`, `cava`, `fastfetch` | hex colours where a tool wants more than ANSI |
+| `zsh/palette.zsh` | `FZF_DEFAULT_OPTS`, `BAT_THEME=ansi` |
+| `nvim/lua/plugins/colorscheme.lua` | the palette's own colourscheme plugin, transparent in Ghostty, solid in Neovide |
+| `40-gnome`, `55-zen` | accent colour, gaps, corners, Space Bar, Zen |
+
+- **GNOME accent** is one of 9 names (`gnome_accent`), the nearest to `accent`. GTK and libadwaita get nothing more: CSS overrides break every release.
+- **Extensions** are per-user, so they change without an image rebuild. One can lag a GNOME upgrade; GNOME disables it until its author releases for the new Shell, then updates it itself.
+- **Starship** shows k3d contexts muted and any other kube context in `warn`.
+- `rice` opens cava, cbonsai and pipes.sh in their own Ghostty windows (Ghostty can't open splits from the command line) and runs fastfetch.

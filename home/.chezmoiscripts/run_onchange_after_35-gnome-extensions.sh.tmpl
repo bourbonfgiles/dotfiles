@@ -1,0 +1,29 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+# Installs GNOME extensions for this user from extensions.gnome.org, at the
+# newest release for the running Shell. Re-runs when the list changes.
+# Per-user, so they change without an image rebuild; the cost is that one can
+# lag a GNOME upgrade, and GNOME disables it until its author catches up.
+# Shell updates user extensions on its own after that. 40-gnome enables them.
+set -eu
+command -v gnome-extensions >/dev/null || exit 0
+
+new=
+shell=$(gnome-shell --version | sed 's/[^0-9]*\([0-9]*\).*/\1/')
+for uuid in just-perfection-desktop@just-perfection rounded-window-corners@fxgn space-bar@luchrioh; do
+  [ -d "$HOME/.local/share/gnome-shell/extensions/$uuid" ] && continue
+  [ -d "/usr/share/gnome-shell/extensions/$uuid" ] && continue
+  url=$(curl -fsS "https://extensions.gnome.org/extension-info/?uuid=$uuid&shell_version=$shell" \
+    | sed -n 's/.*"download_url": *"\([^"]*\)".*/\1/p') || url=
+  if [ -z "$url" ]; then
+    echo "GNOME extension $uuid has no release for GNOME $shell" >&2
+    continue
+  fi
+  zip=$(mktemp --suffix=.zip)
+  curl -fsSL "https://extensions.gnome.org$url" -o "$zip"
+  gnome-extensions install --force "$zip"
+  rm -f "$zip"
+  new="$new $uuid"
+done
+[ -z "$new" ] || echo "Installed$new. They load after you log out and back in."
+{{ end -}}

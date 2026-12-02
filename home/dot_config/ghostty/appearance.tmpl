@@ -1,6 +1,8 @@
-# No custom theme: let Ghostty use its built-in default. Match against the
-# editor's active colorscheme by hand if you want them aligned.
-font-size = 10
+theme = palette
+font-family = {{ .theme.font }}
+font-size = {{ .theme.font_size }}
+# Tabs and the header bar take the theme's colours instead of the GTK theme's.
+window-theme = ghostty
 
 # Nudge dim/low-contrast ANSI colours until they're legible against the
 # background, without flattening the palette (1.0 = no adjustment).

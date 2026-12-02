@@ -598,6 +598,9 @@ status() {
   fi
 }
 
+# Machine summary above the box; too cramped beside the logo in a narrow split.
+[ "$cols" -ge 80 ] && command -v fastfetch >/dev/null && fastfetch
+
 title="$(date '+%a %d %b %H:%M') · $(hostname -s)"
 [ "$platform" = linux ] && title="$title · $(uptime -p)"
 printf "${d}╭─${n} ${b}%s${n} ${d}%s${n}\n" "$title" "$(dashes $((cols - ${#title} - 4)))"

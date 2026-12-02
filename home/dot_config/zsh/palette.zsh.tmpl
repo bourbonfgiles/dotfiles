@@ -1,0 +1,15 @@
+{{- $p := index .palettes .theme.palette -}}
+# {{ $p.name }} for tools configured through the environment. Generated from
+# .chezmoidata.toml and sourced by ~/.zshrc.
+
+# bat's "ansi" theme draws with the terminal's 16 colours, so it follows the
+# Ghostty palette with nothing to regenerate.
+export BAT_THEME=ansi
+
+# --color=dark first, so anything not listed falls back to a dark base.
+export FZF_DEFAULT_OPTS="--color=dark\
+,fg:{{ $p.fg }},bg:-1,hl:{{ $p.yellow }}\
+,fg+:{{ $p.fg_bright }},bg+:{{ $p.surface }},hl+:{{ $p.yellow }}\
+,border:{{ $p.muted }},gutter:-1,info:{{ $p.comment }},separator:{{ $p.overlay }}\
+,prompt:{{ $p.accent }},pointer:{{ $p.accent }},marker:{{ $p.green }},spinner:{{ $p.purple }},header:{{ $p.blue }}\
+ --border=rounded --pointer=▌ --marker=▌"

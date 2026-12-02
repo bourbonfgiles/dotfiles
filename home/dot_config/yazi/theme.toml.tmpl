@@ -1,0 +1,35 @@
+{{- $p := index .palettes .theme.palette -}}
+# {{ $p.name }}, generated from .chezmoidata.toml. Yazi merges this over its
+# preset, whose named colours already follow the Ghostty palette; these are
+# only the places that want a palette colour the 16 ANSI ones don't have.
+
+[mgr]
+cwd = { fg = "{{ $p.accent }}" }
+border_style = { fg = "{{ $p.muted }}" }
+
+[indicator]
+current = { fg = "{{ $p.fg_bright }}", bg = "{{ $p.surface }}", bold = true }
+parent = { fg = "{{ $p.fg }}", bg = "{{ $p.bg_dim }}" }
+
+[tabs]
+active = { fg = "{{ $p.bg }}", bg = "{{ $p.accent }}", bold = true }
+inactive = { fg = "{{ $p.accent }}", bg = "{{ $p.surface }}" }
+
+[mode]
+normal_main = { fg = "{{ $p.bg }}", bg = "{{ $p.accent }}", bold = true }
+normal_alt = { fg = "{{ $p.accent }}", bg = "{{ $p.surface }}" }
+select_main = { fg = "{{ $p.bg }}", bg = "{{ $p.purple }}", bold = true }
+select_alt = { fg = "{{ $p.purple }}", bg = "{{ $p.surface }}" }
+unset_main = { fg = "{{ $p.bg }}", bg = "{{ $p.warn }}", bold = true }
+unset_alt = { fg = "{{ $p.warn }}", bg = "{{ $p.surface }}" }
+
+[which]
+border = { fg = "{{ $p.muted }}" }
+
+[confirm]
+border = { fg = "{{ $p.accent }}" }
+title = { fg = "{{ $p.accent }}" }
+
+[spot]
+border = { fg = "{{ $p.accent }}" }
+title = { fg = "{{ $p.accent }}" }

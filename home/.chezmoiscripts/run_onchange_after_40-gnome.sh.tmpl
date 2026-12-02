@@ -1,17 +1,58 @@
 {{- if eq .chezmoi.os "linux" -}}
 {{- $dconf := joinPath .chezmoi.workingTree "dconf" -}}
+{{- $confs := list "dash-to-dock" "tilingshell" "blur-my-shell" "just-perfection" "space-bar" -}}
+{{- $p := index .palettes .theme.palette -}}
 #!/bin/sh
 # Re-runs when the dconf files change:
-{{- range list "dash-to-dock" "tilingshell" }} {{ joinPath $dconf (print . ".conf") | include | sha256sum | trunc 12 }}{{ end }}
+{{- range $confs }} {{ joinPath $dconf (print . ".conf") | include | sha256sum | trunc 12 }}{{ end }}
+# and when the palette, gap or radius change, since they're written inline below.
 set -eu
+# /usr/bin first: brew's glib (a cava dependency) ships a gsettings
+# without the dconf backend, which writes a keyfile GNOME never reads.
+PATH=/usr/bin:$PATH
 command -v gnome-extensions >/dev/null || exit 0
 
+# Through the setting rather than `gnome-extensions enable`, which refuses an
+# extension the running shell hasn't loaded yet (one installed this session).
+enable_ext() {
+  current=$(gsettings get org.gnome.shell enabled-extensions)
+  case $current in
+    *"'$1'"*) return ;;
+    "@as []" | "[]") gsettings set org.gnome.shell enabled-extensions "['$1']" ;;
+    *) gsettings set org.gnome.shell enabled-extensions "${current%]}, '$1']" ;;
+  esac
+}
+
 gsettings set org.gnome.shell disable-user-extensions false
-for ext in dash-to-dock@micxgx.gmail.com tilingshell@ferrarodomenico.com steal-my-focus-window@steal-my-focus-window; do
-  gnome-extensions enable "$ext" || echo "GNOME extension $ext is not installed" >&2
+for ext in dash-to-dock@micxgx.gmail.com tilingshell@ferrarodomenico.com steal-my-focus-window@steal-my-focus-window \
+  blur-my-shell@aunetx just-perfection-desktop@just-perfection rounded-window-corners@fxgn space-bar@luchrioh; do
+  enable_ext "$ext"
 done
 dconf load /org/gnome/shell/extensions/dash-to-dock/ < {{ joinPath $dconf "dash-to-dock.conf" | quote }}
 dconf load /org/gnome/shell/extensions/tilingshell/ < {{ joinPath $dconf "tilingshell.conf" | quote }}
+dconf load /org/gnome/shell/extensions/blur-my-shell/ < {{ joinPath $dconf "blur-my-shell.conf" | quote }}
+dconf load /org/gnome/shell/extensions/just-perfection/ < {{ joinPath $dconf "just-perfection.conf" | quote }}
+dconf load /org/gnome/shell/extensions/space-bar/ < {{ joinPath $dconf "space-bar.conf" | quote }}
+
+# {{ $p.name }}. GNOME's accent is one of 9 names, so it's the nearest one; GTK
+# and libadwaita get nothing more, since CSS overrides break every release.
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+gsettings set org.gnome.desktop.interface accent-color {{ $p.gnome_accent | squote }}
+
+# Gaps and corners together, so tiled windows read as one grid.
+dconf write /org/gnome/shell/extensions/tilingshell/inner-gaps 'uint32 {{ .theme.gap }}'
+dconf write /org/gnome/shell/extensions/tilingshell/outer-gaps 'uint32 {{ .theme.gap }}'
+# libadwaita apps are skipped: they round their own corners.
+dconf write /org/gnome/shell/extensions/rounded-window-corners-reborn/global-rounded-corner-settings \
+  "{'padding': <{'left': <uint32 1>, 'right': <uint32 1>, 'top': <uint32 1>, 'bottom': <uint32 1>}>, 'keepRoundedCorners': <{'maximized': <false>, 'fullscreen': <false>}>, 'borderRadius': <uint32 {{ .theme.radius }}>, 'smoothing': <0>, 'borderColor': <[0.5, 0.5, 0.5, 1.0]>, 'enabled': <true>}"
+
+sb=/org/gnome/shell/extensions/space-bar/appearance
+dconf write $sb/active-workspace-background-color "'{{ $p.accent }}'"
+dconf write $sb/active-workspace-text-color "'{{ $p.bg }}'"
+dconf write $sb/inactive-workspace-text-color "'{{ $p.fg }}'"
+dconf write $sb/empty-workspace-text-color "'{{ $p.comment }}'"
+dconf write $sb/active-workspace-border-radius {{ div .theme.radius 2 }}
+dconf write $sb/inactive-workspace-border-radius {{ div .theme.radius 2 }}
 
 # Free Super+Up/Down for Tiling Shell.
 dconf write /org/gnome/desktop/wm/keybindings/maximize '@as []'

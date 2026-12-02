@@ -1,0 +1,47 @@
+{{- $p := index .palettes .theme.palette -}}
+-- {{ $p.name }}, chosen in .chezmoidata.toml. The background is transparent so
+-- Ghostty's blur shows through; Neovide has no blur, so it keeps the solid one.
+local transparent = not vim.g.neovide
+
+return {
+{{- if eq .theme.palette "kanagawa-dragon" }}
+  {
+    "{{ $p.nvim_plugin }}",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      transparent = transparent,
+      theme = "dragon",
+      background = { dark = "dragon" },
+      overrides = function(colors)
+        -- Gutters and floats otherwise keep their own background over the blur.
+        if not transparent then
+          return {}
+        end
+        return {
+          SignColumn = { bg = "none" },
+          LineNr = { bg = "none" },
+          FoldColumn = { bg = "none" },
+          NormalFloat = { bg = "none" },
+          FloatBorder = { bg = "none" },
+        }
+      end,
+    },
+  },
+{{- else if eq .theme.palette "gruvbox-material" }}
+  {
+    "{{ $p.nvim_plugin }}",
+    lazy = false,
+    priority = 1000,
+    init = function()
+      vim.g.gruvbox_material_background = "hard"
+      vim.g.gruvbox_material_transparent_background = transparent and 2 or 0
+      vim.g.gruvbox_material_better_performance = 1
+    end,
+  },
+{{- end }}
+  {
+    "LazyVim/LazyVim",
+    opts = { colorscheme = "{{ $p.nvim_colorscheme }}" },
+  },
+}
