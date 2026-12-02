@@ -143,12 +143,15 @@ kube-create() {
   local name="${1:-dev}" i node ip
   _kube_docker_host || return 1
   local p=(podman --url "$DOCKER_HOST")
-  # Fixed subnet and bridge.
+  # Fixed subnet and bridge. Podman only hands out .0-.127; the upper half is
+  # for addresses the cluster assigns itself (load balancers, DNS on .250).
   if "${p[@]}" network exists k3d-dev; then
     [[ "$("${p[@]}" network inspect k3d-dev --format '{{.NetworkInterface}}')" == k3d0 ]] ||
       print -u2 "k3d-dev isn't on bridge k3d0, so *.kube.internal won't resolve; delete the cluster and the network"
+    [[ -n "$("${p[@]}" network inspect k3d-dev --format '{{range .Subnets}}{{if .LeaseRange}}{{.LeaseRange.EndIP}}{{end}}{{end}}')" ]] ||
+      print -u2 "k3d-dev has no ip-range, so Podman may give a container a load balancer's IP; delete the cluster and the network"
   else
-    "${p[@]}" network create --subnet 10.89.0.0/24 --interface-name k3d0 k3d-dev || return 1
+    "${p[@]}" network create --subnet 10.89.0.0/24 --ip-range 10.89.0.0/25 --interface-name k3d0 k3d-dev || return 1
   fi
   # Outlives clusters to keep the image cache. Loopback only; 5000 is AirPlay on macOS.
   k3d registry list -o json | grep -q k3d-registry.localhost ||
