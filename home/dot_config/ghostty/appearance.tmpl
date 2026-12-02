@@ -1,6 +1,6 @@
 theme = palette
 font-family = {{ .theme.font }}
-font-size = {{ .theme.font_size }}
+font-size = {{ index .theme.font_size .chezmoi.os }}
 # Tabs and the header bar take the theme's colours instead of the GTK theme's.
 window-theme = ghostty
 
