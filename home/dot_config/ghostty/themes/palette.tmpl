@@ -1,0 +1,13 @@
+{{- $p := index .palettes .theme.palette -}}
+# {{ $p.name }}, generated from .chezmoidata.toml. Most TUIs draw with these 16
+# colours, so this file themes them too.
+background = {{ $p.bg }}
+foreground = {{ $p.fg }}
+cursor-color = {{ $p.fg_bright }}
+cursor-text = {{ $p.bg }}
+selection-background = {{ $p.selection }}
+selection-foreground = {{ $p.fg_bright }}
+split-divider-color = {{ $p.overlay }}
+{{- range $i, $c := $p.ansi }}
+palette = {{ $i }}={{ $c }}
+{{- end }}

@@ -1,0 +1,26 @@
+{{- $p := index .palettes .theme.palette -}}
+/* {{ $p.name }}, generated from .chezmoidata.toml by 55-zen. Edits here are
+   overwritten. Only Zen's own colour variables, not selectors: those move
+   between releases, the variables rarely do. */
+:root {
+  --zen-colors-primary: {{ $p.surface }} !important;
+  --zen-primary-color: {{ $p.accent }} !important;
+  --zen-colors-secondary: {{ $p.overlay }} !important;
+  --zen-colors-tertiary: {{ $p.bg }} !important;
+  --zen-colors-border: {{ $p.muted }} !important;
+  --zen-main-browser-background: {{ $p.bg }} !important;
+  --zen-main-browser-background-toolbar: {{ $p.bg }} !important;
+  --zen-themed-toolbar-bg: {{ $p.bg }} !important;
+  --zen-dialog-background: {{ $p.surface }} !important;
+  --toolbar-bgcolor: {{ $p.bg }} !important;
+  --toolbar-color: {{ $p.fg }} !important;
+  --toolbar-field-background-color: {{ $p.surface }} !important;
+  --toolbar-field-focus-background-color: {{ $p.overlay }} !important;
+  --toolbar-field-color: {{ $p.fg }} !important;
+  --tab-selected-bgcolor: {{ $p.surface }} !important;
+  --tab-selected-textcolor: {{ $p.fg_bright }} !important;
+  --arrowpanel-background: {{ $p.surface }} !important;
+  --arrowpanel-color: {{ $p.fg }} !important;
+  --focus-outline-color: {{ $p.accent }} !important;
+  --zen-border-radius: {{ .theme.radius }}px;
+}

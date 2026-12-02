@@ -1,0 +1,42 @@
+{{- $p := index .palettes .theme.palette -}}
+# {{ $p.name }}, generated from .chezmoidata.toml. Only colours: every other
+# setting is bottom's default.
+
+[styles.cpu]
+all_entry_color = "{{ $p.accent }}"
+avg_entry_color = "{{ $p.warn }}"
+cpu_core_colors = ["{{ $p.blue }}", "{{ $p.aqua }}", "{{ $p.green }}", "{{ $p.yellow }}", "{{ $p.orange }}", "{{ $p.red }}", "{{ $p.purple }}", "{{ $p.fg }}"]
+
+[styles.memory]
+ram_color = "{{ $p.blue }}"
+cache_color = "{{ $p.purple }}"
+swap_color = "{{ $p.orange }}"
+arc_color = "{{ $p.aqua }}"
+gpu_colors = ["{{ $p.green }}", "{{ $p.yellow }}", "{{ $p.red }}", "{{ $p.purple }}"]
+
+[styles.network]
+rx_color = "{{ $p.green }}"
+tx_color = "{{ $p.blue }}"
+rx_total_color = "{{ $p.aqua }}"
+tx_total_color = "{{ $p.purple }}"
+
+[styles.battery]
+high_battery_color = "{{ $p.green }}"
+medium_battery_color = "{{ $p.yellow }}"
+low_battery_color = "{{ $p.warn }}"
+
+[styles.tables]
+headers = {color = "{{ $p.accent }}", bold = true}
+
+[styles.graphs]
+graph_color = "{{ $p.muted }}"
+legend_text = {color = "{{ $p.comment }}"}
+
+[styles.widgets]
+border_color = "{{ $p.muted }}"
+selected_border_color = "{{ $p.accent }}"
+widget_title = {color = "{{ $p.fg }}"}
+text = {color = "{{ $p.fg }}"}
+selected_text = {color = "{{ $p.fg_bright }}", bg_color = "{{ $p.surface }}"}
+disabled_text = {color = "{{ $p.muted }}"}
+thread_text = {color = "{{ $p.green }}"}
