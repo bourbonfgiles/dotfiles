@@ -2,7 +2,7 @@
 
 One palette in `home/.chezmoidata.toml` themes the terminal, TUIs, Neovim, GNOME and Zen. The readme's [Theme](readme.md#theme) section lists what each file generates.
 
-## What changed
+## What's themed
 
 | Area | Change |
 | --- | --- |
@@ -25,14 +25,9 @@ chezmoi apply
 
 Then reload Ghostty (Ctrl+Shift+,), restart Neovim and Zen. `60-neovim` won't install the new colourscheme plugin; Lazy installs it on the next start.
 
-## Roll back
+## Settings chezmoi doesn't undo
 
-```bash
-git -C ~/repos/personal/dotfiles checkout master
-chezmoi apply
-```
-
-That restores the files. These settings stay until reset by hand:
+Removing a theme setting from the source doesn't reset these. Reset them by hand:
 
 ```bash
 /usr/bin/gsettings reset org.gnome.desktop.interface accent-color
