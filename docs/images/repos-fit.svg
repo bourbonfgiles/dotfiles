@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-labelledby="t">
+  <title id="t">How the repos fit</title>
+  <style>
+    .frame { fill: none; stroke: #d0d7de; }
+    .card { fill: #f6f8fa; stroke: #d0d7de; }
+    .done { fill: #dafbe1; stroke: #aceebb; }
+    .warn { fill: #fff8c5; stroke: #eac54f; }
+    .chip { fill: none; stroke: #d0d7de; }
+    .pick { fill: #0969da; stroke: #0969da; }
+    .head { fill: #1f2328; font: 600 17px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .title { fill: #1f2328; font: 600 18px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .ctrl { fill: #0969da; font: 13px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .desc { fill: #59636e; font: 14px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .chipt { fill: #59636e; font: 14px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .pickt { fill: #ffffff; font: 600 14px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .arrow { stroke: #59636e; stroke-width: 1.5; fill: none; }
+    .tip { fill: #59636e; }
+    .c { text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      .frame { stroke: #3d444d; }
+      .card { fill: #151b23; stroke: #3d444d; }
+      .done { fill: #12261e; stroke: #1f4a33; }
+      .warn { fill: #272115; stroke: #4d3f1a; }
+      .chip { stroke: #3d444d; }
+      .pick { fill: #1f6feb; stroke: #1f6feb; }
+      .head, .title { fill: #f0f6fc; }
+      .ctrl { fill: #4493f8; }
+      .desc, .chipt { fill: #9198a1; }
+      .arrow { stroke: #9198a1; }
+      .tip { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="frame" x="1" y="1" width="898" height="538" rx="14"/>
+  <text class="head" x="24" y="36">How the repos fit</text>
+  <rect class="card" x="24.0" y="60" width="852.0" height="84" rx="10"/>
+  <text class="title c" x="450.0" y="88">1. os_build image</text>
+  <text class="ctrl c" x="450.0" y="110">rootful podman.socket, kube-internal-dns</text>
+  <text class="desc c" x="450.0" y="130">Linux only: *.kube.internal goes to 10.89.0.250 on k3d0</text>
+  <path class="arrow" d="M450.0 152 V170"/>
+  <path class="tip" d="M444.0 170 L456.0 170 L450.0 178 Z"/>
+  <rect class="card" x="24.0" y="184" width="852.0" height="84" rx="10"/>
+  <text class="title c" x="450.0" y="212">2. dotfiles: kube-create</text>
+  <text class="ctrl c" x="450.0" y="234">network k3d-dev 10.89.0.0/24, bridge k3d0</text>
+  <text class="desc c" x="450.0" y="254">Registry localhost:5050, cluster dev: 1 server + 3 agents, no CNI</text>
+  <path class="arrow" d="M450.0 276 V294"/>
+  <path class="tip" d="M444.0 294 L456.0 294 L450.0 302 Z"/>
+  <rect class="card" x="24.0" y="308" width="852.0" height="84" rx="10"/>
+  <text class="title c" x="450.0" y="336">3. kube_local: bootstrap.sh</text>
+  <text class="ctrl c" x="450.0" y="358">Gateway API CRDs, Cilium, LB pool, BIND</text>
+  <text class="desc c" x="450.0" y="378">Nodes Ready; kube.internal answered on 10.89.0.250</text>
+  <path class="arrow" d="M450.0 400 V418"/>
+  <path class="tip" d="M444.0 418 L456.0 418 L450.0 426 Z"/>
+  <rect class="done" x="24.0" y="432" width="852.0" height="84" rx="10"/>
+  <text class="title c" x="450.0" y="460">4. Flux</text>
+  <text class="ctrl c" x="450.0" y="482">kube_local master on GitHub</text>
+  <text class="desc c" x="450.0" y="502">Gateway, routes, ExternalDNS and apps, from the lessons</text>
+</svg>
