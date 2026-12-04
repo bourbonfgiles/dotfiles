@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-labelledby="t">
+  <title id="t">What dotfiles and the image set up</title>
+  <style>
+    .frame { fill: none; stroke: #d0d7de; }
+    .card { fill: #f6f8fa; stroke: #d0d7de; }
+    .done { fill: #dafbe1; stroke: #aceebb; }
+    .warn { fill: #fff8c5; stroke: #eac54f; }
+    .chip { fill: none; stroke: #d0d7de; }
+    .pick { fill: #0969da; stroke: #0969da; }
+    .head { fill: #1f2328; font: 600 17px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .title { fill: #1f2328; font: 600 18px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .ctrl { fill: #0969da; font: 13px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .desc { fill: #59636e; font: 14px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .chipt { fill: #59636e; font: 14px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .pickt { fill: #ffffff; font: 600 14px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .arrow { stroke: #59636e; stroke-width: 1.5; fill: none; }
+    .tip { fill: #59636e; }
+    .c { text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      .frame { stroke: #3d444d; }
+      .card { fill: #151b23; stroke: #3d444d; }
+      .done { fill: #12261e; stroke: #1f4a33; }
+      .warn { fill: #272115; stroke: #4d3f1a; }
+      .chip { stroke: #3d444d; }
+      .pick { fill: #1f6feb; stroke: #1f6feb; }
+      .head, .title { fill: #f0f6fc; }
+      .ctrl { fill: #4493f8; }
+      .desc, .chipt { fill: #9198a1; }
+      .arrow { stroke: #9198a1; }
+      .tip { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="frame" x="1" y="1" width="898" height="548" rx="14"/>
+  <text class="head" x="24" y="36">What dotfiles and the image set up</text>
+  <rect class="card" x="24" y="60" width="852" height="162" rx="10"/>
+  <text class="title" x="44" y="90">Host: the os_build image</text>
+  <text class="desc" x="44" y="112">Linux; on macOS a rootful Podman machine instead</text>
+  <rect class="chip" x="44" y="126" width="321.5" height="34" rx="17"/>
+  <text class="chipt c" x="204.75" y="148">podman.socket: rootful, group wheel</text>
+  <rect class="chip" x="375.5" y="126" width="185.5" height="34" rx="17"/>
+  <text class="chipt c" x="468.25" y="148">k8s-file log driver</text>
+  <rect class="chip" x="571.0" y="126" width="236.5" height="34" rx="17"/>
+  <text class="chipt c" x="689.25" y="148">DHCP DNS ignored (80-dns)</text>
+  <rect class="chip" x="44" y="170" width="338.5" height="34" rx="17"/>
+  <text class="chipt c" x="213.25" y="192">kube-internal-dns: resolvectl on k3d0</text>
+  <rect class="card" x="24" y="234" width="852" height="118" rx="10"/>
+  <text class="title" x="44" y="264">Rootful Podman</text>
+  <text class="desc" x="44" y="286">Outside the cluster, so it survives kube-delete</text>
+  <rect class="chip" x="44" y="300" width="347.0" height="34" rx="17"/>
+  <text class="chipt c" x="217.5" y="322">k3d-registry.localhost, host port 5050</text>
+  <rect class="done" x="24" y="364" width="852" height="162" rx="10"/>
+  <text class="title" x="44" y="394">Network k3d-dev, bridge k3d0</text>
+  <text class="desc" x="44" y="416">Node IPs pinned by kube-create</text>
+  <rect class="chip" x="44" y="430" width="321.5" height="34" rx="17"/>
+  <text class="chipt c" x="204.75" y="452">k3d-dev-serverlb: 6443 on 127.0.0.1</text>
+  <rect class="chip" x="375.5" y="430" width="270.5" height="34" rx="17"/>
+  <text class="chipt c" x="510.75" y="452">25565, 30001-30004 to the LAN</text>
+  <rect class="chip" x="44" y="474" width="338.5" height="34" rx="17"/>
+  <text class="chipt c" x="213.25" y="496">server-0: controlplane, etcd, tainted</text>
+  <rect class="chip" x="392.5" y="474" width="432.0" height="34" rx="17"/>
+  <text class="chipt c" x="608.5" y="496">agent-0/1/2: i-0a1b2c3d4e5f6000N, eu-west-2a/b/c</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 852" width="900" height="852" role="img" aria-labelledby="t">
+  <title id="t">What manages what</title>
+  <style>
+    .frame { fill: none; stroke: #d0d7de; }
+    .card { fill: #f6f8fa; stroke: #d0d7de; }
+    .done { fill: #dafbe1; stroke: #aceebb; }
+    .warn { fill: #fff8c5; stroke: #eac54f; }
+    .chip { fill: none; stroke: #d0d7de; }
+    .pick { fill: #0969da; stroke: #0969da; }
+    .head { fill: #1f2328; font: 600 17px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .title { fill: #1f2328; font: 600 18px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .ctrl { fill: #0969da; font: 13px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .desc { fill: #59636e; font: 14px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .chipt { fill: #59636e; font: 14px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .pickt { fill: #ffffff; font: 600 14px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .arrow { stroke: #59636e; stroke-width: 1.5; fill: none; }
+    .tip { fill: #59636e; }
+    .c { text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      .frame { stroke: #3d444d; }
+      .card { fill: #151b23; stroke: #3d444d; }
+      .done { fill: #12261e; stroke: #1f4a33; }
+      .warn { fill: #272115; stroke: #4d3f1a; }
+      .chip { stroke: #3d444d; }
+      .pick { fill: #1f6feb; stroke: #1f6feb; }
+      .head, .title { fill: #f0f6fc; }
+      .ctrl { fill: #4493f8; }
+      .desc, .chipt { fill: #9198a1; }
+      .arrow { stroke: #9198a1; }
+      .tip { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="frame" x="1" y="1" width="898" height="850" rx="14"/>
+  <text class="head" x="24" y="36">What manages what</text>
+  <rect class="card" x="24" y="60" width="852" height="118" rx="10"/>
+  <text class="title" x="44" y="90">chezmoi</text>
+  <text class="desc" x="44" y="112">Home files, from home/ via .chezmoiroot</text>
+  <rect class="chip" x="44" y="126" width="92.0" height="34" rx="17"/>
+  <text class="chipt c" x="90.0" y="148">~/.zshrc</text>
+  <rect class="chip" x="146.0" y="126" width="126.0" height="34" rx="17"/>
+  <text class="chipt c" x="209.0" y="148">~/.gitconfig</text>
+  <rect class="chip" x="282.0" y="126" width="134.5" height="34" rx="17"/>
+  <text class="chipt c" x="349.25" y="148">~/.config/...</text>
+  <rect class="chip" x="426.5" y="126" width="168.5" height="34" rx="17"/>
+  <text class="chipt c" x="510.75" y="148">Flatpak overrides</text>
+  <rect class="card" x="24" y="190" width="852" height="118" rx="10"/>
+  <text class="title" x="44" y="220">Homebrew</text>
+  <text class="desc" x="44" y="242">CLI tools on every OS, casks on macOS</text>
+  <rect class="chip" x="44" y="256" width="92.0" height="34" rx="17"/>
+  <text class="chipt c" x="90.0" y="278">brewfile</text>
+  <rect class="card" x="24" y="320" width="852" height="118" rx="10"/>
+  <text class="title" x="44" y="350">Flatpak</text>
+  <text class="desc" x="44" y="372">GUI apps on Linux; gaming apps off Bazzite</text>
+  <rect class="chip" x="44" y="386" width="92.0" height="34" rx="17"/>
+  <text class="chipt c" x="90.0" y="408">flatpaks</text>
+  <rect class="chip" x="146.0" y="386" width="151.5" height="34" rx="17"/>
+  <text class="chipt c" x="221.75" y="408">flatpaks-gaming</text>
+  <rect class="card" x="24" y="450" width="852" height="118" rx="10"/>
+  <text class="title" x="44" y="480">The os_build image</text>
+  <text class="desc" x="44" y="502">Linux system config and system apps</text>
+  <rect class="chip" x="44" y="516" width="83.5" height="34" rx="17"/>
+  <text class="chipt c" x="85.75" y="538">Ghostty</text>
+  <rect class="chip" x="137.5" y="516" width="75.0" height="34" rx="17"/>
+  <text class="chipt c" x="175.0" y="538">Albert</text>
+  <rect class="chip" x="222.5" y="516" width="100.5" height="34" rx="17"/>
+  <text class="chipt c" x="272.75" y="538">BPF tools</text>
+  <rect class="chip" x="333.0" y="516" width="126.0" height="34" rx="17"/>
+  <text class="chipt c" x="396.0" y="538">DNS over TLS</text>
+  <rect class="chip" x="469.0" y="516" width="202.5" height="34" rx="17"/>
+  <text class="chipt c" x="570.25" y="538">rootful podman.socket</text>
+  <rect class="chip" x="681.5" y="516" width="168.5" height="34" rx="17"/>
+  <text class="chipt c" x="765.75" y="538">kube.internal DNS</text>
+  <rect class="card" x="24" y="580" width="852" height="118" rx="10"/>
+  <text class="title" x="44" y="610">k3d</text>
+  <text class="desc" x="44" y="632">An empty 4-node cluster on rootful Podman, for kube_local</text>
+  <rect class="chip" x="44" y="646" width="117.5" height="34" rx="17"/>
+  <text class="chipt c" x="102.75" y="668">kube-create</text>
+  <rect class="chip" x="171.5" y="646" width="83.5" height="34" rx="17"/>
+  <text class="chipt c" x="213.25" y="668">kube-up</text>
+  <rect class="chip" x="265.0" y="646" width="100.5" height="34" rx="17"/>
+  <text class="chipt c" x="315.25" y="668">kube-down</text>
+  <rect class="chip" x="375.5" y="646" width="117.5" height="34" rx="17"/>
+  <text class="chipt c" x="434.25" y="668">kube-delete</text>
+  <rect class="done" x="24" y="710" width="852" height="118" rx="10"/>
+  <text class="title" x="44" y="740">One palette</text>
+  <text class="desc" x="44" y="762">Terminal, TUIs, Neovim, GNOME and Zen</text>
+  <rect class="chip" x="44" y="776" width="211.0" height="34" rx="17"/>
+  <text class="chipt c" x="149.5" y="798">home/.chezmoidata.toml</text>
+</svg>
