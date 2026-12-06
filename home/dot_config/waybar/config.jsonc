@@ -1,0 +1,8 @@
+// Hyprland's bar. waybar's own default config is for Sway.
+{
+  "layer": "top",
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["hyprland/window"],
+  "modules-right": ["tray", "pulseaudio", "clock"],
+  "clock": { "format": "{:%a %d %b  %H:%M}" }
+}

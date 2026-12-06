@@ -51,14 +51,12 @@
   <text class="chipt c" x="90.0" y="278">brewfile</text>
   <rect class="card" x="24" y="320" width="852" height="118" rx="10"/>
   <text class="title" x="44" y="350">Flatpak</text>
-  <text class="desc" x="44" y="372">GUI apps on Linux; gaming apps off Bazzite</text>
+  <text class="desc" x="44" y="372">GUI apps on Linux</text>
   <rect class="chip" x="44" y="386" width="92.0" height="34" rx="17"/>
   <text class="chipt c" x="90.0" y="408">flatpaks</text>
-  <rect class="chip" x="146.0" y="386" width="151.5" height="34" rx="17"/>
-  <text class="chipt c" x="221.75" y="408">flatpaks-gaming</text>
   <rect class="card" x="24" y="450" width="852" height="118" rx="10"/>
   <text class="title" x="44" y="480">The os_build image</text>
-  <text class="desc" x="44" y="502">Linux system config and system apps</text>
+  <text class="desc" x="44" y="502">Linux system config and system apps, Steam and Hyprland</text>
   <rect class="chip" x="44" y="516" width="83.5" height="34" rx="17"/>
   <text class="chipt c" x="85.75" y="538">Ghostty</text>
   <rect class="chip" x="137.5" y="516" width="75.0" height="34" rx="17"/>
@@ -84,7 +82,7 @@
   <text class="chipt c" x="434.25" y="668">kube-delete</text>
   <rect class="done" x="24" y="710" width="852" height="118" rx="10"/>
   <text class="title" x="44" y="740">One palette</text>
-  <text class="desc" x="44" y="762">Terminal, TUIs, Neovim, GNOME and Zen</text>
+  <text class="desc" x="44" y="762">Terminal, TUIs, Neovim, GNOME, Hyprland and Zen</text>
   <rect class="chip" x="44" y="776" width="211.0" height="34" rx="17"/>
   <text class="chipt c" x="149.5" y="798">home/.chezmoidata.toml</text>
 </svg>

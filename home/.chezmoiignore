@@ -1,3 +1,5 @@
 {{ if ne .chezmoi.os "linux" }}
 .var
+.config/hypr
+.config/waybar
 {{ end }}
