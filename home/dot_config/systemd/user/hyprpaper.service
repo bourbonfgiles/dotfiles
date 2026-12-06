@@ -1,0 +1,10 @@
+# Hyprland's wallpaper, started by hyprland.lua (not enabled, so never in GNOME).
+[Unit]
+Description=Hyprland wallpaper (hyprpaper)
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/hyprpaper
+Restart=on-failure

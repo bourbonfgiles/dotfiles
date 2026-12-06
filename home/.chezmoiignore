@@ -3,13 +3,26 @@
 .config/hypr
 .config/waybar
 .config/mako
+.config/gtk-4.0
+.config/spicetify
 .local/bin/audio-switch
 .local/bin/hypr-dropdown
+.local/bin/zen-open
 .local/bin/waybar-weather
 .local/bin/waybar-kube
 .local/bin/waybar-flux
+.local/bin/waybar-cava
+.local/bin/waybar-art
+.local/bin/waybar-gpu
+.local/bin/waybar-dnd
 .local/bin/hypr-exit
 .local/bin/hypr-keys
+.local/bin/hypr-alttab
 .local/bin/screenshot
 .config/systemd/user/ibus-portal.service.d
+.config/systemd/user/hyprpaper.service
+.config/systemd/user/mako.service.d
+.local/bin/volume
+.local/bin/theme
+.local/share/albert
 {{ end }}

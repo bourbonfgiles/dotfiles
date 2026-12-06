@@ -15,3 +15,18 @@ default-timeout=6000
 [urgency=critical]
 border-color={{ $p.warn }}
 default-timeout=0
+
+# Do not disturb: the bar's bell toggles it (waybar-dnd).
+[mode=do-not-disturb]
+invisible=1
+
+# The volume keys' pop-up (~/.local/bin/volume): small, top centre, a bar in
+# the accent colour. Shown even in do-not-disturb, since you just pressed a key.
+[app-name=volume]
+anchor=top-center
+width=260
+padding=8
+default-timeout=1500
+format=<b>%s</b>
+progress-color=over {{ $p.accent }}
+invisible=0
