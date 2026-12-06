@@ -6,3 +6,18 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
 name = {{ .name | quote }}
 email = {{ .email | quote }}
 {{- end }}
+{{- /* Machine-only data, kept out of Git and kept by init: the weather town
+       (waybar-weather), and a palette picked with `theme` when it isn't the
+       repo's default. */ -}}
+{{- with dig "weather" "location" "" . }}
+
+[data.weather]
+location = {{ . | quote }}
+{{- end }}
+{{- $default := (include ".chezmoidata.toml" | fromToml).theme.palette }}
+{{- $palette := dig "theme" "palette" $default . }}
+{{- if ne $palette $default }}
+
+[data.theme]
+palette = {{ $palette | quote }}
+{{- end }}

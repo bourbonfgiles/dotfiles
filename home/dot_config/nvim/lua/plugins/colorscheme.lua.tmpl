@@ -4,15 +4,15 @@
 local transparent = not vim.g.neovide
 
 return {
-{{- if eq .theme.palette "kanagawa-dragon" }}
+{{- if hasPrefix "kanagawa-" .theme.palette }}
   {
     "{{ $p.nvim_plugin }}",
     lazy = false,
     priority = 1000,
     opts = {
       transparent = transparent,
-      theme = "dragon",
-      background = { dark = "dragon" },
+      theme = "{{ trimPrefix "kanagawa-" .theme.palette }}",
+      background = { dark = "{{ trimPrefix "kanagawa-" .theme.palette }}" },
       overrides = function(colors)
         -- Gutters and floats otherwise keep their own background over the blur.
         if not transparent then
