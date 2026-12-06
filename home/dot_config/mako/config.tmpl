@@ -1,0 +1,17 @@
+{{- $p := index .palettes .theme.palette -}}
+# Notifications in Hyprland, {{ $p.name }}. Options: man 5 mako
+font={{ .theme.font }} 10
+background-color={{ $p.bg }}
+text-color={{ $p.fg }}
+border-color={{ $p.accent }}
+progress-color=over {{ $p.surface }}
+border-size=2
+border-radius={{ .theme.radius }}
+padding=12
+margin=12
+width=380
+default-timeout=6000
+
+[urgency=critical]
+border-color={{ $p.warn }}
+default-timeout=0

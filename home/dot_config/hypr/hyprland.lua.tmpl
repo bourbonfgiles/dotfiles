@@ -5,8 +5,10 @@
 
 local terminal = "ghostty"
 local files    = "nautilus"
-local mod      = "SUPER"
+local mod      = "SUPER" -- the physical left Alt key (kb_options swaps them)
+local win      = "ALT"   -- the physical Win key
 
+hl.monitor({ output = "HDMI-A-1", mode = "5120x1440@165", position = "0x0", scale = 1 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 -- NVIDIA: hardware video decoding, and its GL for Xwayland apps.
@@ -20,7 +22,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.on("hyprland.start", function()
     hl.exec_cmd("/usr/libexec/hyprpolkitagent") -- password prompts for apps
     hl.exec_cmd("hypridle")                     -- lock and screen off; hypridle.conf
-    hl.exec_cmd("waybar")                       -- top bar, default config
+    hl.exec_cmd("hyprpaper")                    -- wallpaper; hyprpaper.conf
+    hl.exec_cmd("waybar")                       -- top bar; waybar/config.jsonc
     hl.exec_cmd("mako")                         -- notifications
     hl.exec_cmd("albert")                       -- launcher; GNOME starts it via autostart
 end)
@@ -31,16 +34,25 @@ hl.config({
         gaps_out    = {{ .theme.gap }},
         border_size = 2,
         col = {
-            active_border   = "rgb({{ trimPrefix "#" $p.accent }})",
+            -- Gradient, turned slowly by the borderangle animation below.
+            active_border   = { colors = { "rgb({{ trimPrefix "#" $p.accent }})", "rgb({{ trimPrefix "#" $p.purple }})" }, angle = 45 },
             inactive_border = "rgb({{ trimPrefix "#" $p.overlay }})",
         },
-        layout = "dwindle",
+        layout = "master",
     },
     decoration = {
         rounding = {{ .theme.radius }},
         blur     = { enabled = true, size = 3, passes = 1 },
     },
     dwindle = { preserve_split = true },
+    -- 30/40/30: the master window always in the middle 40%, even
+    -- alone; others fill the sides, a fourth and fifth stacking there.
+    master = {
+        orientation                   = "center",
+        mfact                         = 0.40,
+        slave_count_for_center_master = 0,
+        always_keep_position          = true,
+    },
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
@@ -50,6 +62,8 @@ hl.config({
     -- UK layout; fast key repeat as in GNOME (StarCraft II).
     input = {
         kb_layout    = "gb",
+        -- Left Alt and Super swapped, Mac-style: the thumb key is mod.
+        kb_options   = "altwin:swap_lalt_lwin",
         repeat_delay = 200,
         repeat_rate  = 125,
         follow_mouse = 1,
@@ -58,28 +72,105 @@ hl.config({
 
 -- Keys follow GNOME where there's an equivalent: Super+Space is Albert.
 hl.bind(mod .. " + Return",    hl.dsp.exec_cmd(terminal))
-hl.bind(mod .. " + space",     hl.dsp.exec_cmd("albert toggle"))
+hl.bind(win .. " + space",     hl.dsp.exec_cmd("albert toggle"))
+hl.bind(mod .. " + Tab",       hl.dsp.window.cycle_next())
+hl.bind(mod .. " + SHIFT + Tab", hl.dsp.window.cycle_next({ direction = "prev" }))
 hl.bind(mod .. " + E",         hl.dsp.exec_cmd(files))
 hl.bind(mod .. " + Q",         hl.dsp.window.close())
 hl.bind(mod .. " + V",         hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mod .. " + J",         hl.dsp.layout("togglesplit"))
+hl.bind(mod .. " + J",         hl.dsp.layout("swapwithmaster"))
 hl.bind(mod .. " + L",         hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(win .. " + L",         hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
 hl.bind("Print",               hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
 
+-- Animations: quick and springy.
+hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1}, {0.32, 1} } })
+hl.curve("easy",         { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
+hl.animation({ leaf = "global",           enabled = true, speed = 10,  bezier = "default" })
+hl.animation({ leaf = "border",           enabled = true, speed = 5.4, bezier = "easeOutQuint" })
+hl.animation({ leaf = "borderangle",      enabled = true, speed = 50,  bezier = "linear",       style = "loop" })
+hl.animation({ leaf = "windows",          enabled = true, speed = 4.8, spring = "easy" })
+hl.animation({ leaf = "windowsIn",        enabled = true, speed = 4.1, spring = "easy",         style = "popin 87%" })
+hl.animation({ leaf = "windowsOut",       enabled = true, speed = 1.5, bezier = "easeOutQuint", style = "popin 87%" })
+hl.animation({ leaf = "fade",             enabled = true, speed = 3,   bezier = "easeOutQuint" })
+hl.animation({ leaf = "layers",           enabled = true, speed = 3.8, bezier = "easeOutQuint", style = "fade" })
+hl.animation({ leaf = "workspaces",       enabled = true, speed = 3,   bezier = "easeOutQuint", style = "slide" })
+-- Dropdowns like a quake terminal: down from the top bar, then back up.
+hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 3, bezier = "easeOutQuint", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slidefadevert -100%" })
+
 -- Dropdown Ghostty on Alt+`, as in GNOME: a special workspace that starts
--- Ghostty the first time, half width and 60% high on the 3840x1080 screen.
+-- Ghostty the first time. Every dropdown is centred, 75% wide and 90% high:
+-- gaps inside the 1404 px below the 36 px bar.
+-- Dwindle, so the master layout's middle third doesn't narrow it.
 hl.workspace_rule({
     workspace        = "special:dropdown",
     on_created_empty = terminal,
-    gaps_out         = { top = 0, right = 960, bottom = 432, left = 960 },
+    layout           = "dwindle",
+    gaps_out         = { top = 70, right = 640, bottom = 70, left = 640 },
 })
-hl.bind("ALT + grave", hl.dsp.workspace.toggle_special("dropdown"))
+-- mod, not ALT: the physical left Alt sends Super here.
+hl.bind(mod .. " + grave", hl.dsp.workspace.toggle_special("dropdown"))
+
+-- Spotify on Alt key + M and ONLYOFFICE on Win key + S, the same size.
+-- hypr-dropdown starts the app whenever it isn't running.
+local dropdown = "~/.local/bin/hypr-dropdown "
+hl.workspace_rule({
+    workspace = "special:spotify",
+    layout    = "dwindle",
+    gaps_out  = { top = 70, right = 640, bottom = 70, left = 640 },
+})
+hl.bind(mod .. " + M", hl.dsp.exec_cmd(dropdown .. "spotify spotify flatpak run com.spotify.Client"))
+
+-- Every ONLYOFFICE window opens in its dropdown, so documents never need a
+-- workspace of their own.
+hl.workspace_rule({
+    workspace = "special:office",
+    layout    = "dwindle",
+    gaps_out  = { top = 70, right = 640, bottom = 70, left = 640 },
+})
+hl.window_rule({
+    name      = "onlyoffice-dropdown",
+    match     = { class = "^ONLYOFFICE$" },
+    workspace = "special:office",
+})
+hl.bind(win .. " + S", hl.dsp.exec_cmd(dropdown .. "office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors"))
+
+-- The dropdown at 90%, so the blur behind it shows through.
+hl.window_rule({
+    name    = "dropdown-opacity",
+    match   = { workspace = "special:dropdown" },
+    opacity = 0.90,
+})
+
+-- Frosted glass behind the bar's pills; the clear gaps between them stay clear.
+hl.layer_rule({
+    name         = "waybar-blur",
+    match        = { namespace = "^waybar$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
+
+-- Albert floats, centred, and keeps focus: opened over the dropdown it would
+-- otherwise tile, lose focus and hide at once (hideOnFocusLoss).
+hl.window_rule({
+    name         = "albert",
+    match        = { class = "^albert$" },
+    float        = true,
+    center       = true,
+    stay_focused = true,
+})
 
 hl.bind(mod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+-- Win+Left/Right moves the focused window; Win+Up puts it in the middle.
+hl.bind(win .. " + left",  hl.dsp.window.move({ direction = "left" }))
+hl.bind(win .. " + right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(win .. " + up",    hl.dsp.layout("swapwithmaster"))
 
 -- Super+1..0 switches workspace; Super+Shift+1..0 moves the window there.
 for i = 1, 10 do
@@ -95,3 +186,10 @@ hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
+hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+-- The keyboard's F7-F9 send plain F-keys, so they are the media keys here.
+hl.bind("F7",                   hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("F8",                   hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("F9",                   hl.dsp.exec_cmd("playerctl next"),       { locked = true })

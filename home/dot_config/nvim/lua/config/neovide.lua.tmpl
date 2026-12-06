@@ -1,5 +1,24 @@
 -- Neovide specific configuration
 if vim.g.neovide then
+  -- In the Flatpak, Hyprland hides the clipboard (data-control) protocol, so
+  -- wl-clipboard opens a window that steals focus. Use the host's instead.
+  if vim.fn.filereadable("/.flatpak-info") == 1 then
+    local host = { "flatpak-spawn", "--host" }
+    local function cmd(...) return vim.list_extend(vim.deepcopy(host), { ... }) end
+    vim.g.clipboard = {
+      name = "flatpak-host-wl-clipboard",
+      copy = {
+        ["+"] = cmd("wl-copy", "--type", "text/plain"),
+        ["*"] = cmd("wl-copy", "--primary", "--type", "text/plain"),
+      },
+      paste = {
+        ["+"] = cmd("wl-paste", "--no-newline"),
+        ["*"] = cmd("wl-paste", "--no-newline", "--primary"),
+      },
+      cache_enabled = 1,
+    }
+  end
+
   -- Font size
   vim.o.guifont = "{{ .theme.font }}:h{{ index .theme.font_size .chezmoi.os }}"
 
