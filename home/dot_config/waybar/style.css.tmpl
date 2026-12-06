@@ -17,7 +17,7 @@ window#waybar {
 /* A pill per group, the gaps between them clear. */
 #clock,
 #custom-weather,
-#network,
+#custom-net,
 #nav, #group-nav,
 #cluster, #group-cluster,
 #media, #group-media,
@@ -62,8 +62,14 @@ window#waybar {
 #custom-weather { color: {{ $p.blue }}; padding: 0 8px; }
 #cpu      { color: {{ $p.green }};  padding: 0 8px; }
 #memory   { color: {{ $p.yellow }}; padding: 0 8px; }
-#network  { color: {{ $p.aqua }};   padding: 0 8px; }
-#network.disconnected { color: {{ $p.warn }}; }
+#custom-net { color: {{ $p.aqua }};   padding: 0 8px; }
+#custom-net.disconnected { color: {{ $p.warn }}; }
+#custom-os          { color: {{ $p.yellow }}; padding: 0 8px; }
+#custom-os.error    { color: {{ $p.warn }}; }
+#wireplumber.mic        { color: {{ $p.purple }}; padding: 0 8px; }
+#wireplumber.mic.muted  { color: {{ $p.warn }}; }
+#custom-sunset      { color: {{ $p.muted }}; padding: 0 8px; }
+#custom-sunset.on   { color: {{ $p.orange }}; }
 #pulseaudio       { color: {{ $p.purple }}; padding: 0 8px; }
 #pulseaudio.muted { color: {{ $p.muted }}; }
 #tray     { padding: 0 8px; }
