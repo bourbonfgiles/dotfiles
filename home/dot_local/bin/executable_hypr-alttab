@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# hypr-alttab [prev]: Alt+Tab. Normally cycles windows on the workspace. Over a
+# fullscreen window (a game) it goes back to the previous workspace instead:
+# focusing another window there would make Hyprland drop the game out of
+# fullscreen (misc:on_focus_under_fullscreen), and Wine games don't recover.
+# A pop-out or the dropdown open over it still cycles as usual.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+d() { hyprctl dispatch "$1" >/dev/null; }
+
+special=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
+if [[ -z $special ]] && hyprctl -j activeworkspace | jq -e '.hasfullscreen' >/dev/null; then
+  d 'hl.dsp.focus({ workspace = "previous" })'
+elif [[ ${1:-} == prev ]]; then
+  d 'hl.dsp.window.cycle_next({ direction = "prev" })'
+else
+  d 'hl.dsp.window.cycle_next()'
+fi

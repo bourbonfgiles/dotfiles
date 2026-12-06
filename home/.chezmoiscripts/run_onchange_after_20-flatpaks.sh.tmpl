@@ -10,6 +10,9 @@ for app in $(sed 's/#.*//' {{ $list | quote }}); do
   flatpak info "$app" >/dev/null 2>&1 || flatpak install --user --noninteractive flathub "$app"
 done
 
+# Let Flatpak apps read the palette colours in ~/.config/gtk-4.0/gtk.css.
+flatpak override --user --filesystem=xdg-config/gtk-4.0:ro
+
 # Text and code open in Neovide (your Neovim config) from Files and every app.
 # The system gio, not brew's (as with gsettings in 40-gnome).
 for type in text/plain text/markdown text/x-log application/json application/x-yaml application/yaml \
