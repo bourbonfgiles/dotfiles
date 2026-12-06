@@ -1,0 +1,42 @@
+{{- $p := index .palettes .theme.palette -}}
+# Lock screen, {{ $p.name }}. Options: https://wiki.hypr.land/Hypr-Ecosystem/hyprlock/
+
+general {
+    hide_cursor = true
+}
+
+background {
+    monitor =
+    path = screenshot
+    blur_passes = 3
+}
+
+input-field {
+    monitor =
+    size = 20%, 5%
+    outline_thickness = 2
+    outer_color = rgb({{ trimPrefix "#" $p.accent }})
+    inner_color = rgb({{ trimPrefix "#" $p.surface }})
+    font_color = rgb({{ trimPrefix "#" $p.fg }})
+    check_color = rgb({{ trimPrefix "#" $p.yellow }})
+    fail_color = rgb({{ trimPrefix "#" $p.warn }})
+    fade_on_empty = false
+    rounding = {{ .theme.radius }}
+    font_family = {{ .theme.font }}
+    placeholder_text = Password
+    fail_text = $PAMFAIL
+    position = 0, -20
+    halign = center
+    valign = center
+}
+
+label {
+    monitor =
+    text = $TIME
+    color = rgb({{ trimPrefix "#" $p.fg }})
+    font_size = 90
+    font_family = {{ .theme.font }}
+    position = 0, 160
+    halign = center
+    valign = center
+}

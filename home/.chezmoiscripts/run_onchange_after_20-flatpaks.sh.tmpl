@@ -1,17 +1,20 @@
 {{- if eq .chezmoi.os "linux" -}}
-{{- $lists := list (joinPath .chezmoi.workingTree "flatpaks") -}}
-{{- if ne .chezmoi.osRelease.id "bazzite" -}}
-{{-   $lists = append $lists (joinPath .chezmoi.workingTree "flatpaks-gaming") -}}
-{{- end -}}
+{{- $list := joinPath .chezmoi.workingTree "flatpaks" -}}
 #!/bin/sh
-# Re-runs when a list changes:
-{{- range $lists }} {{ include . | sha256sum | trunc 12 }}{{ end }}
-# Bazzite ships the gaming apps, so flatpaks-gaming is for Silverblue only.
+# Re-runs when the list changes: {{ include $list | sha256sum | trunc 12 }}
 set -eu
 
 flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
-for app in $(sed 's/#.*//' {{ range $lists }}{{ . | quote }} {{ end }}); do
+for app in $(sed 's/#.*//' {{ $list | quote }}); do
   # Skip system-wide installs too, so nothing gets a second user copy.
   flatpak info "$app" >/dev/null 2>&1 || flatpak install --user --noninteractive flathub "$app"
+done
+
+# Text and code open in Neovide (your Neovim config) from Files and every app.
+# The system gio, not brew's (as with gsettings in 40-gnome).
+for type in text/plain text/markdown text/x-log application/json application/x-yaml application/yaml \
+  application/toml application/xml text/xml application/x-shellscript text/x-python text/x-go text/x-lua \
+  text/csv text/x-makefile text/x-dockerfile; do
+  /usr/bin/gio mime "$type" dev.neovide.neovide.desktop >/dev/null
 done
 {{ end -}}

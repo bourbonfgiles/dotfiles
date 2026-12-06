@@ -1,6 +1,6 @@
 # Rice
 
-One palette in `home/.chezmoidata.toml` themes the terminal, TUIs, Neovim, GNOME and Zen. The readme's [Theme](readme.md#theme) section lists what each file generates.
+One palette in `home/.chezmoidata.toml` themes the terminal, TUIs, Neovim, GNOME, Hyprland and Zen. The readme's [Theme](readme.md#theme) section lists what each file generates.
 
 ## What's themed
 
@@ -12,7 +12,8 @@ One palette in `home/.chezmoidata.toml` themes the terminal, TUIs, Neovim, GNOME
 | eza, k9s, lazygit, bottom, yazi, cava, fzf, bat | Palette colours; bat uses `ansi`, so it follows Ghostty |
 | Neovim | `kanagawa.nvim`, transparent in Ghostty, solid in Neovide |
 | motd | fastfetch above the box when the window is 80+ columns |
-| GNOME | Just Perfection, Rounded Window Corners Reborn, Space Bar per-user; Blur my Shell (in the image) configured; accent `slate`; gaps and corners 12 px |
+| GNOME | Just Perfection, Rounded Window Corners Reborn, Space Bar, Blur my Shell per-user; accent `slate`; gaps and corners 12 px |
+| Hyprland | Accent borders, palette background, 12 px corners, `hyprlock` in the palette |
 | Zen | `userChrome.css` from Zen's colour variables |
 | Props | cava, cbonsai, pipes.sh and `rice` |
 

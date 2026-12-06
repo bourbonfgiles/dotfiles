@@ -1,0 +1,97 @@
+{{- $p := index .palettes .theme.palette -}}
+-- Hyprland, a starting point beside GNOME. {{ $p.name }} from .chezmoidata.toml.
+-- Lua config since 0.57: https://wiki.hypr.land/configuring/
+-- Every option, with examples: /usr/share/hypr/hyprland.lua
+
+local terminal = "ghostty"
+local files    = "nautilus"
+local mod      = "SUPER"
+
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+
+-- NVIDIA: hardware video decoding, and its GL for Xwayland apps.
+hl.env("LIBVA_DRIVER_NAME", "nvidia")
+hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+hl.env("NVD_BACKEND", "direct")
+hl.env("XCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_SIZE", "24")
+
+-- Started here, not as systemd user units: enabled units would start in GNOME too.
+hl.on("hyprland.start", function()
+    hl.exec_cmd("/usr/libexec/hyprpolkitagent") -- password prompts for apps
+    hl.exec_cmd("hypridle")                     -- lock and screen off; hypridle.conf
+    hl.exec_cmd("waybar")                       -- top bar, default config
+    hl.exec_cmd("mako")                         -- notifications
+    hl.exec_cmd("albert")                       -- launcher; GNOME starts it via autostart
+end)
+
+hl.config({
+    general = {
+        gaps_in     = {{ .theme.gap }},
+        gaps_out    = {{ .theme.gap }},
+        border_size = 2,
+        col = {
+            active_border   = "rgb({{ trimPrefix "#" $p.accent }})",
+            inactive_border = "rgb({{ trimPrefix "#" $p.overlay }})",
+        },
+        layout = "dwindle",
+    },
+    decoration = {
+        rounding = {{ .theme.radius }},
+        blur     = { enabled = true, size = 3, passes = 1 },
+    },
+    dwindle = { preserve_split = true },
+    misc = {
+        force_default_wallpaper = 0,
+        disable_hyprland_logo   = true,
+        background_color        = "rgb({{ trimPrefix "#" $p.bg }})",
+        focus_on_activate       = true, -- as Steal My Focus does in GNOME
+    },
+    -- UK layout; fast key repeat as in GNOME (StarCraft II).
+    input = {
+        kb_layout    = "gb",
+        repeat_delay = 200,
+        repeat_rate  = 125,
+        follow_mouse = 1,
+    },
+})
+
+-- Keys follow GNOME where there's an equivalent: Super+Space is Albert.
+hl.bind(mod .. " + Return",    hl.dsp.exec_cmd(terminal))
+hl.bind(mod .. " + space",     hl.dsp.exec_cmd("albert toggle"))
+hl.bind(mod .. " + E",         hl.dsp.exec_cmd(files))
+hl.bind(mod .. " + Q",         hl.dsp.window.close())
+hl.bind(mod .. " + V",         hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. " + J",         hl.dsp.layout("togglesplit"))
+hl.bind(mod .. " + L",         hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
+hl.bind("Print",               hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
+
+-- Dropdown Ghostty on Alt+`, as in GNOME: a special workspace that starts
+-- Ghostty the first time, half width and 60% high on the 3840x1080 screen.
+hl.workspace_rule({
+    workspace        = "special:dropdown",
+    on_created_empty = terminal,
+    gaps_out         = { top = 0, right = 960, bottom = 432, left = 960 },
+})
+hl.bind("ALT + grave", hl.dsp.workspace.toggle_special("dropdown"))
+
+hl.bind(mod .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mod .. " + up",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+-- Super+1..0 switches workspace; Super+Shift+1..0 moves the window there.
+for i = 1, 10 do
+    local key = i % 10
+    hl.bind(mod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
+
+-- Super+drag moves a window, Super+right-drag resizes it.
+hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
