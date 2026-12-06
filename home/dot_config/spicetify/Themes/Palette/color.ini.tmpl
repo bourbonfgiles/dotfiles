@@ -1,0 +1,22 @@
+{{- $p := index .palettes .theme.palette -}}
+; {{ $p.name }} for Spotify, through Spicetify. Applied by
+; run_onchange_after_65-spotify.sh; colours only, Spotify's own layout.
+[base]
+text               = {{ trimPrefix "#" $p.fg }}
+subtext            = {{ trimPrefix "#" $p.comment }}
+main               = {{ trimPrefix "#" $p.bg }}
+main-elevated      = {{ trimPrefix "#" $p.surface }}
+highlight          = {{ trimPrefix "#" $p.surface }}
+highlight-elevated = {{ trimPrefix "#" $p.overlay }}
+sidebar            = {{ trimPrefix "#" $p.bg_dim }}
+player             = {{ trimPrefix "#" $p.bg_dim }}
+card               = {{ trimPrefix "#" $p.surface }}
+shadow             = {{ trimPrefix "#" $p.bg_dim }}
+selected-row       = {{ trimPrefix "#" $p.fg_bright }}
+button             = {{ trimPrefix "#" $p.accent }}
+button-active      = {{ trimPrefix "#" $p.green }}
+button-disabled    = {{ trimPrefix "#" $p.muted }}
+tab-active         = {{ trimPrefix "#" $p.overlay }}
+notification       = {{ trimPrefix "#" $p.accent }}
+notification-error = {{ trimPrefix "#" $p.warn }}
+misc               = {{ trimPrefix "#" $p.purple }}
