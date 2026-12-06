@@ -31,6 +31,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE && "
         .. "until systemctl --user -q is-active graphical-session.target; do sleep 0.2; done && "
         .. "systemctl --user start oo7-daemon hyprpolkitagent hypridle hyprpaper waybar mako")
+    hl.exec_cmd("hyprsunset")                   -- night light, hypr/hyprsunset.conf
     hl.exec_cmd("albert")                       -- launcher; GNOME starts it via autostart
 end)
 
@@ -125,11 +126,11 @@ hl.animation({ leaf = "workspaces",       enabled = true, speed = 3,   bezier = 
 hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 3, bezier = "easeOutQuint", style = "slidevert" })
 hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slidefadevert -100%" })
 
--- Pop-outs: a special workspace per app, centred, 75% wide and 90% high (gaps
+-- Pop-outs: a special workspace per app, centred, 60% wide and 80% high (gaps
 -- inside the 1400 px below the 40 px bar). The key pops the app out, starting
 -- it if needed, then shows or hides it; opened any other way the app tiles as
 -- usual. Monocle, so a second window stacks instead of splitting.
-local popout_gaps = { top = 70, right = 640, bottom = 70, left = 640 }
+local popout_gaps = { top = 140, right = 1024, bottom = 140, left = 1024 }
 local function popout(name, combo, class, cmd, desc)
     hl.workspace_rule({ workspace = "special:" .. name, layout = "monocle", gaps_out = popout_gaps })
     key(combo, hl.dsp.exec_cmd(bin .. "hypr-dropdown " .. name .. " " .. class .. " " .. cmd), desc)

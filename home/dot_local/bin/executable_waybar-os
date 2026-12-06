@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Waybar OS image: hidden while the booted image is the newest. Shows while uupd
+# is updating, then once an image is staged (reboot to apply). rpm-ostree, not
+# bootc, because bootc status needs root.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+
+if systemctl is-active -q uupd.service; then
+  printf '{"text": "%s", "tooltip": "Updating the OS image (uupd)", "class": "updating"}\n' "$(printf '\U000f01da')"
+  exit 0
+fi
+
+# deployments[0] boots next; if it isn't the booted one, an update is staged.
+IFS=, read -r next booted < <(rpm-ostree status --json | jq -r '
+  [(.deployments[0] | if .booted then "" else .timestamp end),
+   (.deployments[] | select(.booted) | .timestamp)] | map(tostring) | join(",")') ||
+  { printf '{"text": "%s", "tooltip": "rpm-ostree status failed", "class": "error"}\n' "$(printf '\U000f0026')"; exit 0; }
+
+if [[ -n $next && $next != "$booted" ]]; then
+  printf '{"text": "%s", "tooltip": "OS image from %s staged\\nBooted: %s\\nReboot to apply", "class": "staged"}\n' \
+    "$(printf '\U000f0709')" "$(date -d "@$next" '+%a %d %b %H:%M')" "$(date -d "@$booted" '+%a %d %b %H:%M')"
+else
+  echo '{"text": ""}'
+fi
