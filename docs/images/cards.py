@@ -196,10 +196,10 @@ C, D, X = 'card', 'done', 'warn'
 bands('model', 'What manages what', [
     ('chezmoi', 'Home files, from home/ via .chezmoiroot', ['~/.zshrc', '~/.gitconfig', '~/.config/...', 'Flatpak overrides'], C),
     ('Homebrew', 'CLI tools on every OS, casks on macOS', ['brewfile'], C),
-    ('Flatpak', 'GUI apps on Linux; gaming apps off Bazzite', ['flatpaks', 'flatpaks-gaming'], C),
-    ('The os_build image', 'Linux system config and system apps', ['Ghostty', 'Albert', 'BPF tools', 'DNS over TLS', 'rootful podman.socket', 'kube.internal DNS'], C),
+    ('Flatpak', 'GUI apps on Linux', ['flatpaks'], C),
+    ('The os_build image', 'Linux system config and system apps, Steam and Hyprland', ['Ghostty', 'Albert', 'BPF tools', 'DNS over TLS', 'rootful podman.socket', 'kube.internal DNS'], C),
     ('k3d', 'An empty 4-node cluster on rootful Podman, for kube_local', ['kube-create', 'kube-up', 'kube-down', 'kube-delete'], C),
-    ('One palette', 'Terminal, TUIs, Neovim, GNOME and Zen', ['home/.chezmoidata.toml'], D),
+    ('One palette', 'Terminal, TUIs, Neovim, GNOME, Hyprland and Zen', ['home/.chezmoidata.toml'], D),
 ])
 flow('repos-fit', 'How the repos fit', [
     ('1. os_build image', 'rootful podman.socket, kube-internal-dns', 'Linux only: *.kube.internal goes to 10.89.0.250 on k3d0', C),
