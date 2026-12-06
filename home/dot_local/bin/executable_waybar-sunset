@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Waybar night light (hyprsunset). hyprsunset can't report its temperature, so
+# the last one set is kept in $XDG_RUNTIME_DIR. Profiles in hypr/hyprsunset.conf
+# call "day" and "night" when they switch; click toggles, scroll warms/cools.
+# Each change refreshes the bar (signal 10).
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+state=$XDG_RUNTIME_DIR/waybar-sunset night=4500 min=2500 max=6000 step=250
+
+refresh() { pkill -RTMIN+10 waybar || true; }
+set_temp() { hyprctl -q hyprsunset temperature "$1"; echo "$1" >"$state"; refresh; }
+current() {
+  [[ -f $state ]] && { cat "$state"; return; }
+  local h=$((10#$(date +%H)))
+  ((h >= 7 && h < 21)) && echo off || echo "$night" # matches hyprsunset.conf
+}
+
+case ${1:-} in
+  day) echo off >"$state"; refresh; exit 0 ;;
+  night) echo "$night" >"$state"; refresh; exit 0 ;;
+  toggle)
+    if [[ $(current) == off ]]; then set_temp "$night"
+    else hyprctl -q hyprsunset identity; echo off >"$state"; refresh; fi
+    exit 0 ;;
+  warmer | cooler)
+    t=$(current); [[ $t == off ]] && t=$max
+    [[ $1 == warmer ]] && t=$((t - step)) || t=$((t + step))
+    set_temp $((t < min ? min : t > max ? max : t))
+    exit 0 ;;
+esac
+
+pgrep -x hyprsunset >/dev/null || { echo '{"text": ""}'; exit 0; }
+t=$(current)
+if [[ $t == off ]]; then
+  printf '{"text": "%s", "tooltip": "Night light off\\nClick: on · Scroll: warmer/cooler", "class": "off"}\n' "$(printf '')"
+else
+  printf '{"text": "%s  %sK", "tooltip": "Night light %sK\\nClick: off · Scroll: warmer/cooler", "class": "on"}\n' "$(printf '')" "$t" "$t"
+fi

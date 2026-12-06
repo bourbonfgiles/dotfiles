@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Waybar network: wired throughput in Mbps, measured over 3 s and padded with
+# figure spaces so the width never changes. Runs forever, one JSON line a tick.
+set -uo pipefail
+export PATH=/usr/bin:$PATH
+eth=$(printf '\U000f0200') off=$(printf '\U000f0202') fig=$(printf '\u2007')
+step=3
+
+pad() { local s; printf -v s '%5.1f' "$1"; printf '%s' "${s// /$fig}"; }
+
+prev_rx=0 prev_tx=0
+while :; do
+  ifc=$(ip -o link show up | awk -F': ' '$2 ~ /^en/ {print $2; exit}')
+  if [[ -z $ifc ]]; then
+    printf '{"text": "%s", "tooltip": "No wired link", "class": "disconnected"}\n' "$off"
+    prev_rx=0; sleep "$step"; continue
+  fi
+  rx=$(<"/sys/class/net/$ifc/statistics/rx_bytes") tx=$(<"/sys/class/net/$ifc/statistics/tx_bytes")
+  if ((prev_rx)); then
+    rxm=$(awk -v d=$((rx - prev_rx)) -v s=$step 'BEGIN {printf "%.1f", d * 8 / s / 1e6}')
+    txm=$(awk -v d=$((tx - prev_tx)) -v s=$step 'BEGIN {printf "%.1f", d * 8 / s / 1e6}')
+    addr=$(ip -o -4 addr show "$ifc" | awk '{print $4; exit}')
+    printf '{"text": "%s  ↓%s ↑%s Mbps", "tooltip": "%s  %s"}\n' \
+      "$eth" "$(pad "$rxm")" "$(pad "$txm")" "$ifc" "$addr"
+  fi
+  prev_rx=$rx prev_tx=$tx
+  sleep "$step"
+done

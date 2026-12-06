@@ -11,7 +11,7 @@
   // Each group is its own pill (style.css).
   "modules-left": ["group/nav", "group/cluster"],
   "modules-center": ["clock", "group/media"],
-  "modules-right": ["custom/weather", "group/hardware", "network", "group/controls", "group/session"],
+  "modules-right": ["custom/weather", "group/hardware", "custom/net", "group/controls", "group/session"],
 
   "group/nav": { "orientation": "inherit", "modules": ["custom/launcher", "hyprland/workspaces"] },
   "group/cluster": { "orientation": "inherit", "modules": ["custom/kube", "custom/flux"] },
@@ -22,7 +22,7 @@
     "drawer": { "transition-duration": 300, "transition-left-to-right": false },
     "modules": ["cpu", "temperature", "custom/gpu", "memory", "disk"]
   },
-  "group/controls": { "orientation": "inherit", "modules": ["systemd-failed-units", "pulseaudio", "idle_inhibitor", "custom/dnd"] },
+  "group/controls": { "orientation": "inherit", "modules": ["custom/os", "systemd-failed-units", "wireplumber#mic", "pulseaudio", "custom/sunset", "idle_inhibitor", "custom/dnd"] },
   "group/session": { "orientation": "inherit", "modules": ["tray", "custom/power"] },
 
   // A failed user service (waybar, mako, hyprpaper...): red, names in the
@@ -70,7 +70,7 @@
   "hyprland/workspaces": {
     "format": "{icon} {windows}",
     "format-icons": { "default": "\uf10c", "active": "\uf111", "empty": "\uf10c" },
-    "persistent-workspaces": { "*": 4 },
+    "persistent-workspaces": { "*": 3 },
     "window-rewrite-default": "\uf2d0",
     "window-rewrite": {
       "class<ghostty.*>": "\uf489",
@@ -194,14 +194,10 @@
     "interval": 60,
     "states": { "critical": 90 }
   },
-  // en*, or it picks a k3d veth.
-  "network": {
-    "interface": "en*",
-    "interval": 2,
-    "format-ethernet": "\udb80\ude00  \u2193{bandwidthDownBytes} \u2191{bandwidthUpBytes}",
-    "format-wifi": "\uf1eb  {signalStrength}%",
-    "format-disconnected": "\udb80\ude02",
-    "tooltip-format": "{ifname}  {ipaddr}"
+  // Wired throughput in Mbps at a fixed width (en* only, never a k3d veth).
+  "custom/net": {
+    "exec": "~/.local/bin/waybar-net",
+    "return-type": "json"
   },
   "pulseaudio": {
     "format": "{icon}  {volume}%",
@@ -219,6 +215,32 @@
     "tooltip-format-deactivated": "Idle lock on"
   },
   // mako's do-not-disturb mode; right-click dismisses everything.
+  // Staged OS image (reboot to apply) or uupd updating; hidden otherwise.
+  "custom/os": {
+    "exec": "~/.local/bin/waybar-os",
+    "return-type": "json",
+    "interval": 300
+  },
+  // The one microphone: click mutes. No scroll, the level never changes.
+  "wireplumber#mic": {
+    "node-type": "Audio/Source",
+    "format": "\uf130",
+    "format-muted": "\uf131",
+    "tooltip-format": "{node_name}\nClick: mute",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+  // Night light (hyprsunset): click toggles, scroll warms or cools.
+  "custom/sunset": {
+    "exec": "~/.local/bin/waybar-sunset",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 10,
+    "on-click": "~/.local/bin/waybar-sunset toggle",
+    "on-scroll-up": "~/.local/bin/waybar-sunset warmer",
+    "on-scroll-down": "~/.local/bin/waybar-sunset cooler"
+  },
   "custom/dnd": {
     "exec": "~/.local/bin/waybar-dnd",
     "return-type": "json",
