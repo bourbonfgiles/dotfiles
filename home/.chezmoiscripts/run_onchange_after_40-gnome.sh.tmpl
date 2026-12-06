@@ -12,23 +12,20 @@ set -eu
 PATH=/usr/bin:$PATH
 command -v gnome-extensions >/dev/null || exit 0
 
-# Through the setting rather than `gnome-extensions enable`, which refuses an
-# extension the running shell hasn't loaded yet (one installed this session).
-enable_ext() {
-  current=$(gsettings get org.gnome.shell enabled-extensions)
-  case $current in
-    *"'$1'"*) return ;;
-    "@as []" | "[]") gsettings set org.gnome.shell enabled-extensions "['$1']" ;;
-    *) gsettings set org.gnome.shell enabled-extensions "${current%]}, '$1']" ;;
-  esac
-}
-
+# Exactly these extensions; any other (left by an earlier OS, or by trying one
+# out) is switched off. Through the setting rather than `gnome-extensions
+# enable`, which refuses one the running shell hasn't loaded yet.
 gsettings set org.gnome.shell disable-user-extensions false
-for ext in dash-to-dock@micxgx.gmail.com tilingshell@ferrarodomenico.com steal-my-focus-window@steal-my-focus-window \
-  blur-my-shell@aunetx just-perfection-desktop@just-perfection rounded-window-corners@fxgn space-bar@luchrioh \
-  quake-terminal@diegodario88.github.io; do
-  enable_ext "$ext"
-done
+gsettings set org.gnome.shell enabled-extensions "['dash-to-dock@micxgx.gmail.com', \
+'tilingshell@ferrarodomenico.com', 'steal-my-focus-window@steal-my-focus-window', 'blur-my-shell@aunetx', \
+'just-perfection-desktop@just-perfection', 'rounded-window-corners@fxgn', 'space-bar@luchrioh', \
+'quake-terminal@diegodario88.github.io', 'appindicatorsupport@rgcjonas.gmail.com']"
+
+# Dash to Dock's pinned apps, left to right.
+gsettings set org.gnome.shell favorite-apps "['org.gnome.Nautilus.desktop', 'org.gnome.Calendar.desktop', \
+'com.mitchellh.ghostty.desktop', 'dev.neovide.neovide.desktop', 'org.onlyoffice.desktopeditors.desktop', \
+'com.spotify.Client.desktop', 'app.zen_browser.zen.desktop', 'steam.desktop', 'com.discordapp.Discord.desktop', \
+'org.signal.Signal.desktop', 'com.rtosta.zapzap.desktop']"
 dconf load /org/gnome/shell/extensions/dash-to-dock/ < {{ joinPath $dconf "dash-to-dock.conf" | quote }}
 dconf load /org/gnome/shell/extensions/tilingshell/ < {{ joinPath $dconf "tilingshell.conf" | quote }}
 dconf load /org/gnome/shell/extensions/blur-my-shell/ < {{ joinPath $dconf "blur-my-shell.conf" | quote }}

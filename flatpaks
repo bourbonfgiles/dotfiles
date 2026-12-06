@@ -1,14 +1,20 @@
 # Browsers
 app.zen_browser.zen
 
+# GNOME apps the image doesn't ship
+org.gnome.Calendar
+org.gnome.Loupe
+org.gnome.Papers
+org.gnome.Showtime
+
 # Comms
 org.signal.Signal
 com.rtosta.zapzap
+com.discordapp.Discord
 
-# Media / office / mail
+# Media / office
 com.spotify.Client
 org.onlyoffice.desktopeditors
-org.gnome.Evolution
 
 # Dev / DevOps GUIs
 dev.zed.Zed

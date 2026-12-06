@@ -2,7 +2,7 @@
 -- without leaving the editor.
 --
 -- rest.nvim ships a rockspec, and lazy's luarocks support builds Lua 5.1 with
--- readline to install it. Bazzite has no readline headers, so that build
+-- readline to install it. Fedora Silverblue has no readline headers, so that build
 -- failed and lazy looped on it ("Too many rounds of missing plugins"). Rocks
 -- are off in config/lazy.lua; every dependency comes from GitHub instead. Two
 -- of them are plain Lua modules at their repo root, so they go on package.path.

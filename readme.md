@@ -1,6 +1,6 @@
 # Dotfiles
 
-One chezmoi setup for macOS, Bazzite and Fedora Silverblue.
+One chezmoi setup for macOS and Fedora Silverblue (the [os_build](https://github.com/bourbonfgiles/os_build) image).
 
 **One command sets up a machine; one palette themes it; the cluster starts empty for kube_local.**
 
@@ -12,12 +12,13 @@ One chezmoi setup for macOS, Bazzite and Fedora Silverblue.
 - **CLI tools → Homebrew** (`brewfile`), shared across targets with small per-OS sections.
 - **GUI apps → Homebrew Casks on macOS, native Flatpak on Linux** (`flatpaks`).
 - **Ghostty, Albert, BPF tools** → Homebrew cask (Ghostty) on macOS; the os_build image on Linux.
-- **Gaming** → native on Bazzite; Flatpaks (`flatpaks-gaming`) on Silverblue.
+- **Gaming** → native Steam, gamescope and MangoHud in the os_build image; Discord is a Flatpak.
 - **Containers** → Apple `container` and brew Podman on macOS; the OS's own `podman` on Linux. k3d uses rootful Podman on both.
 - **Local Kubernetes** → a 4-node k3d cluster on rootful Podman, empty until the `kube_local` repo bootstraps it. See [kubernetes.md](kubernetes.md).
 - **kubectl plugins** → `30-krew` installs `access-matrix` and `rbac-tool` for reading RBAC from the terminal.
 - **Linux system config** → the [os_build](https://github.com/bourbonfgiles/os_build) image: DNS over TLS, and k3d's rootful `podman.socket`, logging and `kube.internal` DNS. dotfiles writes `$HOME` there, plus two sudo steps: `70-login-shell` adds brew's zsh to `/etc/shells` and runs `chsh`, and `80-dns` sets wired connections to ignore DHCP DNS (`nmcli`, `resolvectl revert`).
-- **GNOME desktop** → Dash to Dock + Tiling Shell on Linux from `dconf/`, no suspend on AC (the KVM keyboard dies after resume); Hammerspoon on macOS.
+- **GNOME desktop** → Dash to Dock + Tiling Shell on Linux from `dconf/`, pinned apps, tray icons (AppIndicator), no suspend on AC (the KVM keyboard dies after resume); Hammerspoon on macOS.
+- **Hyprland** → a second session beside GNOME, installed by os_build. `~/.config/hypr/` (`hyprland.lua`, `hypridle.conf`, `hyprlock.conf`) and `~/.config/waybar/` are a small themed starting point: GNOME's keys where there's an equivalent (Albert on Super+Space, dropdown Ghostty on Alt+`), waybar in place of Dash to Dock, Space Bar and the tray.
 - **Theme** → one palette in `home/.chezmoidata.toml` colours the terminal, TUIs, Neovim, GNOME and Zen. See [Theme](#theme).
 
 Flatpak **overrides** are applied by chezmoi under `~/.local/share/flatpak/overrides/`.
@@ -44,10 +45,10 @@ chezmoi apply
 | --- | --- | --- | --- |
 | `05-github` | all | SSH key (waits while you add it to GitHub), SSH remote for this repo, clones `kube_local` | never |
 | `10-brew` | all | Trusts the taps, `brew bundle` | `brewfile` changes |
-| `20-flatpaks` | Linux | Installs `flatpaks`, plus `flatpaks-gaming` off Bazzite; skips apps already installed system-wide | a list changes |
+| `20-flatpaks` | Linux | Installs `flatpaks`, skipping apps already installed system-wide; makes Neovide the default for text and code files | the list changes |
 | `30-krew` | all | `access-matrix`, `rbac-tool` | the script changes |
-| `35-gnome-extensions` | Linux | Installs Just Perfection, Rounded Window Corners Reborn, Space Bar and Quake Terminal per-user from extensions.gnome.org, at the newest release for the running Shell | the list changes |
-| `40-gnome` | Linux | Enables the extensions; loads `dconf/`; accent colour, gaps, corners and Space Bar colours from the palette; Albert on Super+Space; dropdown Ghostty on Alt+` (Cmd+`'s key on a PC keyboard); fast key repeat; no suspend on AC | `dconf/` or the palette changes |
+| `35-gnome-extensions` | Linux | Installs every extension `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, AppIndicator and the rest) per-user from extensions.gnome.org, at the newest release for the running Shell | the list changes |
+| `40-gnome` | Linux | Enables exactly its extensions (any other is switched off); Dash to Dock's pinned apps; loads `dconf/`; accent colour, gaps, corners and Space Bar colours from the palette; Albert on Super+Space; dropdown Ghostty on Alt+` (Cmd+`'s key on a PC keyboard); fast key repeat; no suspend on AC | `dconf/` or the palette changes |
 | `50-fonts` | Linux | JetBrainsMono Nerd Font (macOS uses casks) | never |
 | `55-zen` | all | Palette `userChrome.css` in every Zen profile, and the pref that makes Zen read it | the palette changes |
 | `60-neovim` | all | `Lazy! restore` | `lazy-lock.json` changes |
@@ -81,18 +82,18 @@ Git identity:
 home/                 Chezmoi source state
   .chezmoiscripts/    Setup scripts
 brewfile              Homebrew packages
-flatpaks*             Flathub app ID lists
+flatpaks              Flathub app IDs
 dconf/                GNOME extension dconf
 bootstrap.sh          Fresh-machine entry
 docs/images/          Card diagrams, from cards.py
 ```
 
-## Notes (Bazzite / Silverblue)
+## Notes (Fedora Silverblue)
 
 - chezmoi writes `$HOME`, except `70-login-shell` and `80-dns`, which use sudo (above). Install software via Homebrew.
-- `35-gnome-extensions` installs the extensions `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, Steal My Focus and the rest) from extensions.gnome.org, skipping any the OS ships in `/usr/share` (Bazzite: Blur my Shell) or that are already installed.
+- `35-gnome-extensions` installs the extensions `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, Steal My Focus and the rest) from extensions.gnome.org, skipping any the OS ships in `/usr/share` or that are already installed.
 - Plain Silverblue lacks what the os_build image adds (DNS over TLS, the k3d socket); rebase onto it or add them by hand.
-- Neovim config is chezmoi-managed; `60-neovim` only restores plugins. Neovide's Flatpak sandbox links to `~/.config/nvim`. lazy.nvim's luarocks support is off (its Lua build needs readline headers Bazzite lacks); plugins that ship rockspecs get their dependencies as ordinary plugins instead.
+- Neovim config is chezmoi-managed; `60-neovim` only restores plugins. Neovide's Flatpak sandbox links to `~/.config/nvim`. lazy.nvim's luarocks support is off (its Lua build needs readline headers Fedora Silverblue lacks); plugins that ship rockspecs get their dependencies as ordinary plugins instead.
 
 ## Notes (brew on macOS)
 
@@ -126,6 +127,7 @@ Config is split under `home/dot_config/ghostty/`:
 | `zsh/palette.zsh` | `FZF_DEFAULT_OPTS`, `BAT_THEME=ansi` |
 | `nvim/lua/plugins/colorscheme.lua` | the palette's own colourscheme plugin, transparent in Ghostty, solid in Neovide |
 | `40-gnome`, `55-zen` | accent colour, gaps, corners, Space Bar, Zen |
+| `hypr/hyprland.lua`, `hypr/hyprlock.conf` | Hyprland's borders, gaps, corners and background; the lock screen |
 
 - **GNOME accent** is one of 9 names (`gnome_accent`), the nearest to `accent`. GTK and libadwaita get nothing more: CSS overrides break every release.
 - **Extensions** are per-user, so they change without an image rebuild. One can lag a GNOME upgrade; GNOME disables it until its author releases for the new Shell, then updates it itself.

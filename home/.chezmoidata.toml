@@ -4,7 +4,7 @@
 name = "bourbonfgiles"
 email = "giles@live.co.uk"
 
-# Desktop theme. Every colour in the terminal tools, Neovim, GNOME and Zen comes
+# Desktop theme. Every colour in the terminal tools, Neovim, GNOME, Hyprland and Zen comes
 # from the palette named here; change it and `chezmoi apply` re-themes the lot.
 [theme]
 palette = "kanagawa-dragon"
