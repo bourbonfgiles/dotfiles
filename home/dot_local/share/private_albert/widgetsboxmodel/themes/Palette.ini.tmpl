@@ -1,0 +1,34 @@
+{{- $p := index .palettes .theme.palette -}}
+; {{ $p.name }} for Albert, from .chezmoidata.toml. Selected as darkTheme in
+; ~/.config/albert/config. Format: /usr/share/albert/widgetsboxmodel/themes/Theme.ini.template
+[palette]
+base={{ $p.bg_dim }}
+text={{ $p.fg }}
+window={{ $p.bg }}
+window_text={{ $p.fg }}
+button={{ $p.surface }}
+button_text={{ $p.fg }}
+highlight={{ $p.accent }}
+highlight_text={{ $p.bg }}
+placeholder_text={{ $p.comment }}
+link={{ $p.blue }}
+link_visited={{ $p.purple }}
+
+[window]
+window_border_brush={{ $p.overlay }}
+input_background_brush={{ $p.bg_dim }}
+input_border_brush={{ $p.overlay }}
+input_trigger_color={{ $p.accent }}
+input_hint_color={{ $p.muted }}
+settings_button_color={{ $p.muted }}
+settings_button_highlight_color={{ $p.accent }}
+result_item_selection_background_brush={{ $p.surface }}
+result_item_selection_border_brush={{ $p.surface }}
+result_item_selection_text_color={{ $p.accent }}
+result_item_selection_subtext_color={{ $p.fg }}
+result_item_text_color={{ $p.fg }}
+result_item_subtext_color={{ $p.comment }}
+action_item_selection_background_brush={{ $p.surface }}
+action_item_selection_border_brush={{ $p.surface }}
+action_item_selection_text_color={{ $p.accent }}
+action_item_text_color={{ $p.fg }}
