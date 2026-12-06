@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# zen-open URL: open URL in Zen, then show Zen's pop-out so the tab is in view
+# (hypr-dropdown starts Zen if it isn't running). Zen must send external links
+# to the most recent space, not Little Zen: Library → Space Routing.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+
+popout() { ~/.local/bin/hypr-dropdown zen app.zen_browser.zen flatpak run app.zen_browser.zen "$@"; }
+
+# Not running: start it with the URL, popped out.
+hyprctl -j clients | jq -e 'any(.[]; .class == "app.zen_browser.zen")' >/dev/null || { popout "$1"; exit 0; }
+
+flatpak run app.zen_browser.zen "$1"
+shown=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
+[[ $shown == special:zen ]] || popout

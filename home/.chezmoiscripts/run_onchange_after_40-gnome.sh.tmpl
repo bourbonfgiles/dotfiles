@@ -32,14 +32,14 @@ dconf load /org/gnome/shell/extensions/blur-my-shell/ < {{ joinPath $dconf "blur
 dconf load /org/gnome/shell/extensions/just-perfection/ < {{ joinPath $dconf "just-perfection.conf" | quote }}
 dconf load /org/gnome/shell/extensions/space-bar/ < {{ joinPath $dconf "space-bar.conf" | quote }}
 
-# {{ $p.name }}. GNOME's accent is one of 9 names, so it's the nearest one; GTK
-# and libadwaita get nothing more, since CSS overrides break every release.
+# {{ $p.name }}. GNOME's accent is one of 9 names, so it's the nearest one; the
+# exact palette goes to libadwaita apps through ~/.config/gtk-4.0/gtk.css.
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface accent-color {{ $p.gnome_accent | squote }}
 
 # Gaps and corners together, so tiled windows read as one grid.
 dconf write /org/gnome/shell/extensions/tilingshell/inner-gaps 'uint32 {{ .theme.gap }}'
-dconf write /org/gnome/shell/extensions/tilingshell/outer-gaps 'uint32 {{ .theme.gap }}'
+dconf write /org/gnome/shell/extensions/tilingshell/outer-gaps 'uint32 {{ .theme.gap_outer }}'
 # libadwaita apps are skipped: they round their own corners.
 dconf write /org/gnome/shell/extensions/rounded-window-corners-reborn/global-rounded-corner-settings \
   "{'padding': <{'left': <uint32 1>, 'right': <uint32 1>, 'top': <uint32 1>, 'bottom': <uint32 1>}>, 'keepRoundedCorners': <{'maximized': <false>, 'fullscreen': <false>}>, 'borderRadius': <uint32 {{ .theme.radius }}>, 'smoothing': <0>, 'borderColor': <[0.5, 0.5, 0.5, 1.0]>, 'enabled': <true>}"

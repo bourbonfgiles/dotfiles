@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Waybar GPU: NVIDIA load and temperature, VRAM in the tooltip.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+icon=$(printf '\U000f08ae')
+
+IFS=', ' read -r load temp used total name < <(nvidia-smi \
+  --query-gpu=utilization.gpu,temperature.gpu,memory.used,memory.total,name \
+  --format=csv,noheader,nounits) ||
+  { printf '{"text": "%s --", "tooltip": "nvidia-smi failed"}\n' "$icon"; exit 0; }
+
+temp=${temp%.*}
+class=normal
+((temp >= 80 || load >= 90)) && class=critical
+printf '{"text": "%s  %s%% %s°", "tooltip": "%s\\nVRAM %s of %s MiB", "class": "%s"}\n' \
+  "$icon" "$load" "$temp" "$name" "$used" "$total" "$class"

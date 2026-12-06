@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "linux" -}}
+{{- $spotify := joinPath .chezmoi.homeDir ".local/share/flatpak/app/com.spotify.Client/current/active/files/extra/share/spotify" -}}
+#!/bin/sh
+# The palette in Spotify (the Flatpak) through Spicetify. Re-runs when the
+# colours change: {{ includeTemplate "dot_config/spicetify/Themes/Palette/color.ini.tmpl" . | sha256sum | trunc 12 }}
+# A Spotify update undoes it: run `spicetify backup apply` again.
+set -eu
+command -v spicetify >/dev/null || exit 0
+[ -d {{ $spotify | quote }} ] || { echo "Spotify Flatpak not installed; skipping Spicetify."; exit 0; }
+
+spicetify config \
+  spotify_path {{ $spotify | quote }} \
+  prefs_path {{ joinPath .chezmoi.homeDir ".var/app/com.spotify.Client/config/spotify/prefs" | quote }} \
+  current_theme Palette color_scheme base \
+  inject_css 1 replace_colors 1 overwrite_assets 0
+# The first run backs up Spotify's own files; later runs re-apply over them.
+spicetify backup apply 2>/dev/null || spicetify apply
+{{ end -}}

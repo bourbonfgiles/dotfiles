@@ -17,20 +17,25 @@ hl.env("NVD_BACKEND", "direct")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
--- Started here, not as systemd user units: enabled units would start in GNOME too.
+-- The session's daemons as systemd user units, so a crash restarts them and
+-- `systemctl --user --failed` (and the bar) shows what's broken. Started from
+-- here, not enabled, so none of them start in GNOME. Waybar needs Hyprland's
+-- instance signature, which systemd doesn't have until it's imported. Waybar
+-- (Requisite=graphical-session.target) fails if started before GDM brings the
+-- target up, so wait for it.
+-- polkit agent: password prompts. hypridle: lock and screen off. hyprpaper:
+-- wallpaper. waybar: top bar. mako: notifications.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("/usr/libexec/hyprpolkitagent") -- password prompts for apps
-    hl.exec_cmd("hypridle")                     -- lock and screen off; hypridle.conf
-    hl.exec_cmd("hyprpaper")                    -- wallpaper; hyprpaper.conf
-    hl.exec_cmd("waybar")                       -- top bar; waybar/config.jsonc
-    hl.exec_cmd("mako")                         -- notifications
+    hl.exec_cmd("systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE && "
+        .. "until systemctl --user -q is-active graphical-session.target; do sleep 0.2; done && "
+        .. "systemctl --user start hyprpolkitagent hypridle hyprpaper waybar mako")
     hl.exec_cmd("albert")                       -- launcher; GNOME starts it via autostart
 end)
 
 hl.config({
     general = {
         gaps_in     = {{ .theme.gap }},
-        gaps_out    = {{ .theme.gap }},
+        gaps_out    = {{ .theme.gap_outer }},
         border_size = 3,
         col = {
             -- The palette's bright blue, violet and gold, turned by the
@@ -91,8 +96,8 @@ local bin = "~/.local/bin/"
 
 key(mod .. " + Return",        hl.dsp.exec_cmd(terminal),            "Terminal")
 key(win .. " + space",         hl.dsp.exec_cmd("albert toggle"),     "Launcher (Albert)")
-key(mod .. " + Tab",           hl.dsp.window.cycle_next(),           "Next window")
-key(mod .. " + SHIFT + Tab",   hl.dsp.window.cycle_next({ direction = "prev" }), "Previous window")
+key(mod .. " + Tab",           hl.dsp.exec_cmd(bin .. "hypr-alttab"),      "Next window (from a fullscreen game: back to the last workspace)")
+key(mod .. " + SHIFT + Tab",   hl.dsp.exec_cmd(bin .. "hypr-alttab prev"), "Previous window")
 key(mod .. " + Q",             hl.dsp.window.close(),                "Close window")
 key(mod .. " + V",             hl.dsp.window.float({ action = "toggle" }), "Float / tile window")
 key(mod .. " + J",             hl.dsp.layout("swapwithmaster"),      "Window to the middle")
@@ -119,7 +124,7 @@ hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 3, bezier =
 hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slidefadevert -100%" })
 
 -- Pop-outs: a special workspace per app, centred, 75% wide and 90% high (gaps
--- inside the 1404 px below the 36 px bar). The key pops the app out, starting
+-- inside the 1400 px below the 40 px bar). The key pops the app out, starting
 -- it if needed, then shows or hides it; opened any other way the app tiles as
 -- usual. Monocle, so a second window stacks instead of splitting.
 local popout_gaps = { top = 70, right = 640, bottom = 70, left = 640 }
@@ -150,6 +155,8 @@ popout("whatsapp", mod .. " + W", "com.rtosta.zapzap",   "flatpak run com.rtosta
 -- sofka in its own Ghostty class, apart from the terminals; $SHELL (brew's
 -- zsh) -i for brew's PATH: kubectl, editor.
 popout("sofka",    mod .. " + K", "ghostty.sofka",       "ghostty --class=ghostty.sofka --gtk-single-instance=false -e $SHELL -ic sofka", "sofka (or click the kube context)")
+-- The full cava visualizer, themed by cava/config; click the bar's spectrum too.
+popout("cava",     mod .. " + A", "ghostty.cava",       "ghostty --class=ghostty.cava --gtk-single-instance=false -e $SHELL -ic cava", "Visualizer (cava)")
 -- The cheat sheet: every described bind, live from Hyprland. Any key closes it.
 popout("keys",     win .. " + slash", "ghostty.keys",   "ghostty --class=ghostty.keys --gtk-single-instance=false -e " .. bin .. "hypr-keys", "This cheat sheet")
 -- Win key + S, ONLYOFFICE's first key, still works.
@@ -161,6 +168,12 @@ hl.window_rule({
     match   = { workspace = "special:dropdown" },
     opacity = 0.90,
 })
+-- The visualizer at 80%, over the blurred desktop.
+hl.window_rule({
+    name    = "cava-opacity",
+    match   = { class = "^ghostty\\.cava$" },
+    opacity = 0.80,
+})
 
 -- Frosted glass behind the bar's pills; the clear gaps between them stay clear.
 hl.layer_rule({
@@ -168,6 +181,14 @@ hl.layer_rule({
     match        = { namespace = "^waybar$" },
     blur         = true,
     ignore_alpha = 0.2,
+})
+
+-- StarCraft II (Battle.net under Proton) alone on workspace 10 (Alt key + 0),
+-- so nothing else there can take focus and drop it out of fullscreen.
+hl.window_rule({
+    name      = "starcraft2",
+    match     = { class = "^steam_app_\\d+$", title = "^StarCraft II$" },
+    workspace = "10",
 })
 
 -- Albert floats, centred, and keeps focus: opened over the dropdown it would
@@ -198,9 +219,10 @@ end
 key(mod .. " + mouse:272", hl.dsp.window.drag(),   "Move window", { mouse = true })
 key(mod .. " + mouse:273", hl.dsp.window.resize(), "Resize window", { mouse = true })
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
+-- Volume keys show a level pop-up (mako) as they change it.
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(bin .. "volume up"),   { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(bin .. "volume down"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd(bin .. "volume mute"), { locked = true })
 hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous"),   { locked = true })

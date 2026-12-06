@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Waybar weather: icon and temperature now, a three-day forecast in the tooltip.
-# wttr.in finds the place from the IP; put a town after the / to pin it.
+# The place is [data.weather] location in the machine's chezmoi.toml, kept out
+# of Git; without it wttr.in guesses from the IP.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
+place={{ dig "weather" "location" "" . | urlquery | quote }}
 
-json=$(curl -sf --max-time 10 'https://wttr.in/?format=j1&m') ||
+json=$(curl -sf --max-time 10 "https://wttr.in/$place?format=j1&m") ||
   { echo '{"text": "󰖐 --", "tooltip": "Weather unavailable"}'; exit 0; }
 
 jq -c '

@@ -7,15 +7,19 @@ email = "giles@live.co.uk"
 # Desktop theme. Every colour in the terminal tools, Neovim, GNOME, Hyprland and Zen comes
 # from the palette named here; change it and `chezmoi apply` re-themes the lot.
 [theme]
-palette = "kanagawa-dragon"
+palette = "kanagawa-wave"
 font = "JetBrainsMono Nerd Font"
+# The bar's text, with the Nerd Font behind it for icons (run_once_after_51-inter.sh).
+ui_font = "Inter Variable"
 # Points per OS: a macOS point is larger on screen, so 10 there is tiny.
 font_size = { linux = 10, darwin = 13 }
-# Tiling Shell gaps and window corners, in px. No gaps: tiles use every pixel.
-gap = 0
+# Gaps between windows and at the screen edges, and window corners, in px.
+# Hyprland and GNOME's Tiling Shell both use them.
+gap = 5
+gap_outer = 10
 radius = 12
 # Hyprland wallpaper (hyprpaper) and lock screen: GNOME's own, so both match.
-wallpaper = "/usr/share/backgrounds/f45/default/f45-01-night.jxl"
+wallpaper = "/usr/share/backgrounds/gnome/adwaita-d.jxl"
 
 # Roles, not hues, so templates never care which palette is active:
 # bg_dim < bg < surface < overlay are the dark layers; muted is borders and
@@ -48,6 +52,34 @@ nvim_colorscheme = "kanagawa-dragon"
 ansi = [
   "#0d0c0c", "#c4746e", "#8a9a7b", "#c4b28a", "#8ba4b0", "#a292a3", "#8ea4a2", "#c8c093",
   "#a6a69c", "#e46876", "#87a987", "#e6c384", "#7fb4ca", "#938aa9", "#7aa89f", "#c5c9c5",
+]
+
+[palettes.kanagawa-wave]
+name = "Kanagawa Wave"
+bg_dim = "#16161d"
+bg = "#1f1f28"
+surface = "#2a2a37"
+overlay = "#363646"
+selection = "#2d4f67"
+muted = "#54546d"
+comment = "#727169"
+fg = "#dcd7ba"
+fg_bright = "#c8c093"
+red = "#e46876"
+orange = "#ffa066"
+yellow = "#e6c384"
+green = "#98bb6c"
+aqua = "#7aa89f"
+blue = "#7e9cd8"
+purple = "#957fb8"
+accent = "#7e9cd8"
+warn = "#ff5d62"
+gnome_accent = "blue"
+nvim_plugin = "rebelot/kanagawa.nvim"
+nvim_colorscheme = "kanagawa-wave"
+ansi = [
+  "#090618", "#c34043", "#76946a", "#c0a36e", "#7e9cd8", "#957fb8", "#6a9589", "#c8c093",
+  "#727169", "#e82424", "#98bb6c", "#e6c384", "#7fb4ca", "#938aa9", "#7aa89f", "#dcd7ba",
 ]
 
 [palettes.gruvbox-material]

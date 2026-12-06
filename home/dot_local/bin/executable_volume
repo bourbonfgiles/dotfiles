@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# volume up|down|mute: change the default output's volume, then show the level
+# as a mako pop-up with a bar. Each one replaces the last instead of stacking.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+sink=@DEFAULT_AUDIO_SINK@
+id_file=${XDG_RUNTIME_DIR:-/tmp}/volume-notify-id
+
+case ${1:-} in
+  up) wpctl set-volume -l 1 "$sink" 5%+ ;;
+  down) wpctl set-volume "$sink" 5%- ;;
+  mute) wpctl set-mute "$sink" toggle ;;
+  *) echo "usage: volume up|down|mute" >&2; exit 2 ;;
+esac
+
+# "Volume: 0.55" or "Volume: 0.55 [MUTED]"
+read -r _ level muted < <(wpctl get-volume "$sink")
+pct=$(awk -v l="$level" 'BEGIN { printf "%d", l * 100 + 0.5 }')
+if [[ -n ${muted:-} ]]; then
+  title="Muted" icon=audio-volume-muted
+else
+  title="Volume $pct%" icon=audio-volume-high
+fi
+
+replace=()
+[[ -s $id_file ]] && replace=(-r "$(<"$id_file")")
+notify-send -p -a volume -i "$icon" -t 1500 -h "int:value:$pct" "${replace[@]}" "$title" >"$id_file"

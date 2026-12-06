@@ -1,8 +1,10 @@
 {{- $p := index .palettes .theme.palette -}}
 /* {{ $p.name }}: floating pills over a clear bar. */
 * {
-  font-family: "{{ .theme.font }}";
-  font-size: 13px;
+  /* The UI font, with the Nerd Font behind it for icons and block bars. */
+  font-family: "{{ .theme.ui_font }}", "{{ .theme.font }}";
+  font-size: 15px;
+  font-feature-settings: "tnum";
   min-height: 0;
   border: none;
 }
@@ -12,14 +14,22 @@ window#waybar {
   color: {{ $p.fg }};
 }
 
-.modules-left,
-.modules-center,
-.modules-right {
+/* A pill per group, the gaps between them clear. */
+#clock,
+#custom-weather,
+#network,
+#nav, #group-nav,
+#cluster, #group-cluster,
+#media, #group-media,
+#hardware, #group-hardware,
+#controls, #group-controls,
+#session, #group-session {
   background: alpha({{ $p.bg }}, 0.75);
   border: 1px solid {{ $p.overlay }};
   border-radius: {{ .theme.radius }}px;
   padding: 0 6px;
 }
+#systemd-failed-units { color: {{ $p.warn }}; font-weight: bold; padding: 0 8px; }
 
 #workspaces button {
   color: {{ $p.muted }};
@@ -31,10 +41,16 @@ window#waybar {
 #workspaces button.urgent { color: {{ $p.warn }}; }
 #workspaces button:hover  { background: {{ $p.surface }}; color: {{ $p.fg }}; }
 
-#window   { color: {{ $p.comment }}; padding: 0 8px; }
 #clock    { color: {{ $p.fg_bright }}; padding: 0 10px; }
 #mpris    { color: {{ $p.green }};  padding: 0 10px; }
 #mpris.paused { color: {{ $p.muted }}; }
+/* While music plays the track breathes between two palette colours. */
+@keyframes playing {
+  from { color: {{ $p.green }}; }
+  to   { color: {{ $p.aqua }}; }
+}
+#mpris.playing { animation: playing 2s ease-in-out infinite alternate; }
+#image.art { padding: 0 2px 0 6px; }
 #custom-kube        { padding: 0 8px; }
 #custom-kube.local  { color: {{ $p.green }}; }
 #custom-kube.remote { color: {{ $p.bg }}; background: {{ $p.warn }}; border-radius: {{ .theme.radius }}px; font-weight: bold; }
@@ -51,6 +67,35 @@ window#waybar {
 #pulseaudio       { color: {{ $p.purple }}; padding: 0 8px; }
 #pulseaudio.muted { color: {{ $p.muted }}; }
 #tray     { padding: 0 8px; }
+
+#custom-launcher { color: {{ $p.accent }}; font-size: 17px; padding: 0 12px 0 8px; }
+#custom-launcher:hover { color: {{ $p.fg_bright }}; }
+#custom-cava  { padding: 0 6px; font-size: 14px; }
+#temperature  { color: {{ $p.orange }}; padding: 0 8px; }
+#custom-gpu   { color: {{ $p.aqua }}; padding: 0 8px; }
+#disk         { color: {{ $p.blue }}; padding: 0 8px; }
+#idle_inhibitor           { color: {{ $p.muted }}; padding: 0 8px; }
+#idle_inhibitor.activated { color: {{ $p.yellow }}; }
+#custom-dnd     { color: {{ $p.fg }}; padding: 0 8px; }
+#custom-dnd.on  { color: {{ $p.warn }}; }
+#custom-power   { color: {{ $p.red }}; padding: 0 10px 0 8px; }
+#custom-power:hover { color: {{ $p.warn }}; }
+#cpu.critical, #memory.critical, #disk.critical,
+#temperature.critical, #custom-gpu.critical { color: {{ $p.warn }}; font-weight: bold; }
+
+/* The flyouts from the launcher and power buttons. */
+menu {
+  background: {{ $p.bg }};
+  border: 1px solid {{ $p.overlay }};
+  border-radius: {{ .theme.radius }}px;
+  padding: 6px;
+}
+menuitem { color: {{ $p.fg }}; padding: 4px 10px; border-radius: 6px; }
+menuitem:hover { background: {{ $p.surface }}; color: {{ $p.accent }}; }
+menuitem label.shortcut { color: {{ $p.comment }}; }
+menuitem:hover label.shortcut { color: {{ $p.fg }}; }
+menuitem label.header { color: {{ $p.yellow }}; font-weight: bold; font-size: 13px; }
+menu separator { background: {{ $p.overlay }}; margin: 4px 0; min-height: 1px; }
 
 tooltip {
   background: {{ $p.bg }};

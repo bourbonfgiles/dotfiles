@@ -149,6 +149,7 @@ end
 ################################################################################
 if OS.linux?
   brew "k3d"
+  brew "spicetify-cli"
   brew "wl-clipboard"
   brew "xclip"
 end
