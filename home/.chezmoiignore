@@ -14,6 +14,9 @@
 .local/bin/waybar-cava
 .local/bin/waybar-art
 .local/bin/waybar-gpu
+.local/bin/waybar-net
+.local/bin/waybar-os
+.local/bin/waybar-sunset
 .local/bin/waybar-dnd
 .local/bin/hypr-exit
 .local/bin/hypr-keys
