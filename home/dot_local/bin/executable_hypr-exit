@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Leave Hyprland only on a second press within 3 seconds; the first warns.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+mark=${XDG_RUNTIME_DIR:-/tmp}/hypr-exit
+
+if [[ -f $mark ]] && (($(date +%s) - $(stat -c %Y "$mark") < 3)); then
+  rm -f "$mark"
+  hyprctl dispatch 'hl.dsp.exit()' >/dev/null
+else
+  touch "$mark"
+  notify-send -u critical -t 3000 -h string:x-canonical-private-synchronous:exit \
+    "Log out?" "Press Alt key + Shift + E again to leave Hyprland"
+fi

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# The keybind cheat sheet: every bind with a description, read live from
+# Hyprland so it can't drift from the config. Named by the physical keys
+# (kb_options swaps left Alt and Super). Any key closes it.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+
+hyprctl -j binds | jq -r '
+  def mods: [ (if . % 128 >= 64 then "Alt key" else empty end),
+              (if . % 16 >= 8 then "Win key" else empty end),
+              (if . % 8 >= 4 then "Ctrl" else empty end),
+              (if . % 2 == 1 then "Shift" else empty end) ];
+  def key: {"grave": "`", "slash": "/", "Return": "Enter", "space": "Space",
+            "left": "←", "right": "→", "up": "↑", "down": "↓",
+            "mouse:272": "left drag", "mouse:273": "right drag"}[.] // .;
+  .[] | select(.has_description)
+  | (.description | test(" 1-0$")) as $all
+  | [((.modmask | mods) + [if $all then "1…0" else (.key | key) end] | join(" + ")),
+     (.description | sub(" 1-0$"; ""))] | @tsv' |
+  awk -F'\t' '{ printf "  \033[1;34m%-26s\033[0m %s\n", $1, $2 }'
+printf '\n  \033[2many key closes this\033[0m'
+read -rsn1
