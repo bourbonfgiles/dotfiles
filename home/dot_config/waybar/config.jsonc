@@ -1,8 +1,40 @@
-// Hyprland's bar. waybar's own default config is for Sway.
+// Hyprland's bar. waybar's own default config is for Sway. Colours: style.css.
 {
   "layer": "top",
-  "modules-left": ["hyprland/workspaces"],
-  "modules-center": ["hyprland/window"],
-  "modules-right": ["tray", "pulseaudio", "clock"],
-  "clock": { "format": "{:%a %d %b  %H:%M}" }
+  "height": 30,
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "spacing": 6,
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "network", "pulseaudio", "tray"],
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": { "default": "", "active": "", "empty": "" },
+    "persistent-workspaces": { "*": 4 }
+  },
+  "hyprland/window": { "max-length": 60, "separate-outputs": true },
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "cpu": { "format": "  {usage}%", "interval": 5 },
+  "memory": { "format": "  {percentage}%", "interval": 5 },
+  "network": {
+    "format-ethernet": "󰈀",
+    "format-wifi": "  {signalStrength}%",
+    "format-disconnected": "󰈂",
+    "tooltip-format": "{ifname}  {ipaddr}"
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "  muted",
+    "format-icons": { "default": ["", "", ""] },
+    "tooltip-format": "{desc}\nClick: switch output · Right-click: mute",
+    "on-click": "~/.local/bin/audio-switch",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "tray": { "spacing": 8 }
 }

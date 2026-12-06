@@ -1,0 +1,49 @@
+{{- $p := index .palettes .theme.palette -}}
+/* {{ $p.name }}: floating pills over a clear bar. */
+* {
+  font-family: "{{ .theme.font }}";
+  font-size: 13px;
+  min-height: 0;
+  border: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: {{ $p.fg }};
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background: alpha({{ $p.bg }}, 0.75);
+  border: 1px solid {{ $p.overlay }};
+  border-radius: {{ .theme.radius }}px;
+  padding: 0 6px;
+}
+
+#workspaces button {
+  color: {{ $p.muted }};
+  padding: 0 6px;
+  background: transparent;
+  border-radius: {{ .theme.radius }}px;
+}
+#workspaces button.active { color: {{ $p.accent }}; }
+#workspaces button.urgent { color: {{ $p.warn }}; }
+#workspaces button:hover  { background: {{ $p.surface }}; color: {{ $p.fg }}; }
+
+#window   { color: {{ $p.comment }}; padding: 0 8px; }
+#clock    { color: {{ $p.fg_bright }}; padding: 0 10px; }
+#cpu      { color: {{ $p.green }};  padding: 0 8px; }
+#memory   { color: {{ $p.yellow }}; padding: 0 8px; }
+#network  { color: {{ $p.aqua }};   padding: 0 8px; }
+#network.disconnected { color: {{ $p.warn }}; }
+#pulseaudio       { color: {{ $p.purple }}; padding: 0 8px; }
+#pulseaudio.muted { color: {{ $p.muted }}; }
+#tray     { padding: 0 8px; }
+
+tooltip {
+  background: {{ $p.bg }};
+  border: 1px solid {{ $p.overlay }};
+  border-radius: {{ .theme.radius }}px;
+}
+tooltip label { color: {{ $p.fg }}; }
