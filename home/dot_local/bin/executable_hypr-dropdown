@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# hypr-dropdown NAME CLASS CMD...: show or hide Hyprland's special:NAME, and
+# start CMD there first if no window of CLASS is open. on_created_empty can't
+# do this: an emptied dropdown left on screen is never created again.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+name=$1 class=$2
+shift 2
+
+toggle() { hyprctl dispatch "hl.dsp.workspace.toggle_special(\"$name\")" >/dev/null; }
+shown=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
+open=$(hyprctl -j clients | jq --arg c "$class" '[.[] | select(.class == $c)] | length')
+
+if ((open == 0)); then
+  [[ $shown == "special:$name" ]] || toggle
+  setsid -f "$@" >/dev/null 2>&1 </dev/null
+else
+  toggle
+fi
