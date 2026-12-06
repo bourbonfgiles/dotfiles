@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Switch the default audio output to the next one (monitor HDMI <-> line out).
+# Playing streams follow the default. System tools only: Hyprland's PATH may lack brew.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+
+mapfile -t sinks < <(pw-dump | jq -r '.[] | select(.info.props["media.class"] == "Audio/Sink")
+  | "\(.id)\t\(.info.props["node.name"])\t\(.info.props["node.description"])"')
+((${#sinks[@]})) || { notify-send -u critical "Audio" "No outputs found"; exit 1; }
+
+current=$(wpctl inspect @DEFAULT_AUDIO_SINK@ | sed -n '1s/^id \([0-9]*\),.*/\1/p')
+next=${sinks[0]}
+for i in "${!sinks[@]}"; do
+  if [[ ${sinks[i]%%$'\t'*} == "$current" ]]; then
+    next=${sinks[(i + 1) % ${#sinks[@]}]}
+  fi
+done
+
+IFS=$'\t' read -r id name desc <<<"$next"
+case $name in
+  *hdmi*) label="Monitor (HDMI)" ;;
+  *analog*) label="Line out" ;;
+  *) label=$desc ;;
+esac
+wpctl set-default "$id"
+notify-send -h string:x-canonical-private-synchronous:audio -i audio-speakers "Audio output" "$label"
