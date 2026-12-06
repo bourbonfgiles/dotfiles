@@ -1,19 +1,39 @@
 #!/usr/bin/env bash
-# hypr-dropdown NAME CLASS CMD...: show or hide Hyprland's special:NAME, and
-# start CMD there first if no window of CLASS is open. on_created_empty can't
-# do this: an emptied dropdown left on screen is never created again.
+# hypr-dropdown NAME CLASS CMD...: the pop-out shortcut for an app. With a CLASS
+# window in special:NAME it shows or hides it; with one on a workspace it pops
+# the most recently used out; with none it starts CMD and pops that out.
+# Windows opened any other way (Albert, links) tile as usual.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
 name=$1 class=$2
 shift 2
 
-toggle() { hyprctl dispatch "hl.dsp.workspace.toggle_special(\"$name\")" >/dev/null; }
-shown=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
-open=$(hyprctl -j clients | jq --arg c "$class" '[.[] | select(.class == $c)] | length')
+d() { hyprctl dispatch "$1" >/dev/null; }
+show() { [[ $shown == "special:$name" ]] || d "hl.dsp.workspace.toggle_special(\"$name\")"; }
+popout() {
+  d "hl.dsp.window.move({ workspace = \"special:$name\", window = \"address:$1\", follow = false })"
+  show
+  d "hl.dsp.focus({ window = \"address:$1\" })"
+}
+windows() { hyprctl -j clients | jq -r --arg c "$class" --arg w "special:$name" "$1"; }
 
-if ((open == 0)); then
-  [[ $shown == "special:$name" ]] || toggle
-  setsid -f "$@" >/dev/null 2>&1 </dev/null
-else
-  toggle
+shown=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
+inside=$(windows '[.[] | select(.class == $c and .workspace.name == $w)] | length')
+if ((inside > 0)); then
+  d "hl.dsp.workspace.toggle_special(\"$name\")"
+  exit
 fi
+
+out=$(windows '[.[] | select(.class == $c)] | sort_by(.focusHistoryID) | .[0].address // empty')
+if [[ -n $out ]]; then
+  popout "$out"
+  exit
+fi
+
+setsid -f "$@" >/dev/null 2>&1 </dev/null
+for _ in $(seq 150); do
+  sleep 0.2
+  out=$(windows '[.[] | select(.class == $c)] | .[0].address // empty')
+  [[ -z $out ]] || { popout "$out"; exit; }
+done
+exit 1

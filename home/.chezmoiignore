@@ -5,5 +5,11 @@
 .config/mako
 .local/bin/audio-switch
 .local/bin/hypr-dropdown
+.local/bin/waybar-weather
+.local/bin/waybar-kube
+.local/bin/waybar-flux
+.local/bin/hypr-exit
+.local/bin/hypr-keys
+.local/bin/screenshot
 .config/systemd/user/ibus-portal.service.d
 {{ end }}
