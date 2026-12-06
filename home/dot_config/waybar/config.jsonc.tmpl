@@ -1,0 +1,244 @@
+{{- $p := index .palettes .theme.palette -}}
+// Hyprland's bar. waybar's own default config is for Sway. Colours: style.css.
+// Icons are \u escapes: Nerd Font glyphs pasted in get lost.
+{
+  "layer": "top",
+  "height": 34,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 6,
+  // Each group is its own pill (style.css).
+  "modules-left": ["group/nav", "group/cluster"],
+  "modules-center": ["clock", "group/media"],
+  "modules-right": ["custom/weather", "group/hardware", "network", "group/controls", "group/session"],
+
+  "group/nav": { "orientation": "inherit", "modules": ["custom/launcher", "hyprland/workspaces"] },
+  "group/cluster": { "orientation": "inherit", "modules": ["custom/kube", "custom/flux"] },
+  "group/media": { "orientation": "inherit", "modules": ["custom/cava", "image#art", "mpris"] },
+  // CPU shows; hover it and temperature, GPU, memory and disk slide out.
+  "group/hardware": {
+    "orientation": "inherit",
+    "drawer": { "transition-duration": 300, "transition-left-to-right": false },
+    "modules": ["cpu", "temperature", "custom/gpu", "memory", "disk"]
+  },
+  "group/controls": { "orientation": "inherit", "modules": ["systemd-failed-units", "pulseaudio", "idle_inhibitor", "custom/dnd"] },
+  "group/session": { "orientation": "inherit", "modules": ["tray", "custom/power"] },
+
+  // A failed user service (waybar, mako, hyprpaper...): red, names in the
+  // tooltip. Hidden when all is well. System units are left out: Silverblue's
+  // systemd-remount-fs always fails, harmlessly.
+  "systemd-failed-units": {
+    "hide-on-ok": true,
+    "system": false,
+    "user": true,
+    "format": "\uf071 {nr_failed}"
+  },
+
+  // Every custom command in one flyout (menu.xml); right-click for Albert.
+  "custom/launcher": {
+    "format": "\uf30a",
+    "tooltip-format": "Click: commands · Right-click: Albert",
+    "menu": "on-click",
+    "menu-file": "$HOME/.config/waybar/menu.xml",
+    "menu-actions": {
+      "dropdown": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"dropdown\")'",
+      "zen": "~/.local/bin/hypr-dropdown zen app.zen_browser.zen flatpak run app.zen_browser.zen",
+      "neovide": "~/.local/bin/hypr-dropdown neovide neovide flatpak run dev.neovide.neovide",
+      "files": "~/.local/bin/hypr-dropdown files org.gnome.Nautilus nautilus --new-window",
+      "spotify": "~/.local/bin/hypr-dropdown spotify spotify flatpak run com.spotify.Client",
+      "office": "~/.local/bin/hypr-dropdown office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors",
+      "calendar": "~/.local/bin/hypr-dropdown calendar org.gnome.Calendar flatpak run org.gnome.Calendar",
+      "signal": "~/.local/bin/hypr-dropdown signal org.signal.Signal flatpak run org.signal.Signal",
+      "whatsapp": "~/.local/bin/hypr-dropdown whatsapp com.rtosta.zapzap flatpak run com.rtosta.zapzap",
+      "sofka": "~/.local/bin/hypr-dropdown sofka ghostty.sofka ghostty --class=ghostty.sofka --gtk-single-instance=false -e $SHELL -ic sofka",
+      "albert": "albert toggle",
+      "shot": "sleep 0.3; ~/.local/bin/screenshot",
+      "shot-save": "sleep 0.3; ~/.local/bin/screenshot save",
+      "picker": "sleep 0.3; hyprpicker -a",
+      "audio": "~/.local/bin/audio-switch",
+      "cava": "~/.local/bin/hypr-dropdown cava ghostty.cava ghostty --class=ghostty.cava --gtk-single-instance=false -e $SHELL -ic cava",
+      "dnd": "~/.local/bin/waybar-dnd toggle",
+      "keys": "~/.local/bin/hypr-dropdown keys ghostty.keys ghostty --class=ghostty.keys --gtk-single-instance=false -e ~/.local/bin/hypr-keys",
+      "reload": "pkill -SIGUSR2 waybar",
+      "theme-wave": "~/.local/bin/theme kanagawa-wave",
+      "theme-dragon": "~/.local/bin/theme kanagawa-dragon",
+      "theme-gruvbox": "~/.local/bin/theme gruvbox-material"
+    },
+    "on-click-right": "albert toggle"
+  },
+  "hyprland/workspaces": {
+    "format": "{icon} {windows}",
+    "format-icons": { "default": "\uf10c", "active": "\uf111", "empty": "\uf10c" },
+    "persistent-workspaces": { "*": 4 },
+    "window-rewrite-default": "\uf2d0",
+    "window-rewrite": {
+      "class<ghostty.*>": "\uf489",
+      "class<app.zen_browser.zen>": "\uf269",
+      "class<neovide>": "\ue62b",
+      "class<org.gnome.Nautilus>": "\uf07b",
+      "class<spotify>": "\uf1bc",
+      "class<ONLYOFFICE>": "\uf15c",
+      "class<org.gnome.Calendar>": "\uf073",
+      "class<org.signal.Signal>": "\uf0e6",
+      "class<com.rtosta.zapzap>": "\uf232"
+    }
+  },
+  // Hover for the month, scroll to change it, right-click for the year;
+  // click opens GNOME Calendar.
+  "clock": {
+    "format": "\uf073  {:%a %d %b  \uf017  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='{{ $p.fg_bright }}'><b>{}</b></span>",
+        "days": "<span color='{{ $p.fg }}'>{}</span>",
+        "weeks": "<span color='{{ $p.aqua }}'>W{}</span>",
+        "weekdays": "<span color='{{ $p.yellow }}'><b>{}</b></span>",
+        "today": "<span color='{{ $p.warn }}'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_down",
+      "on-scroll-down": "shift_up"
+    },
+    "on-click": "~/.local/bin/hypr-dropdown calendar org.gnome.Calendar flatpak run org.gnome.Calendar"
+  },
+  // Live spectrum of whatever is playing, flat when it's quiet. Click for
+  // the full visualizer.
+  "custom/cava": {
+    "exec": "~/.local/bin/waybar-cava",
+    "tooltip": false,
+    "on-click": "~/.local/bin/hypr-dropdown cava ghostty.cava ghostty --class=ghostty.cava --gtk-single-instance=false -e $SHELL -ic cava"
+  },
+  // The playing track's cover; click play/pause.
+  "image#art": {
+    "exec": "~/.local/bin/waybar-art",
+    "size": 22,
+    "interval": 2,
+    "on-click": "playerctl play-pause"
+  },
+  // Whatever is playing (Spotify, Zen): click play/pause, middle-click
+  // previous, right-click next, scroll for its volume.
+  "mpris": {
+    "format": "{player_icon}  {dynamic}",
+    "format-paused": "{status_icon}  {dynamic}",
+    "dynamic-order": ["artist", "title", "position", "length"],
+    "dynamic-len": 70,
+    "interval": 1,
+    "player-icons": { "default": "\uf04b", "spotify": "\uf1bc" },
+    "status-icons": { "paused": "\uf04c" },
+    "tooltip-format": "{player}: {title}\n{artist} · {album}",
+    "on-scroll-up": "playerctl volume 0.05+",
+    "on-scroll-down": "playerctl volume 0.05-"
+  },
+  // Which cluster kubectl points at: green for k3d/kind, red for anything else.
+  "custom/kube": {
+    "exec": "~/.local/bin/waybar-kube",
+    "return-type": "json",
+    "interval": 5,
+    "on-click": "~/.local/bin/hypr-dropdown sofka ghostty.sofka ghostty --class=ghostty.sofka --gtk-single-instance=false -e $SHELL -ic sofka"
+  },
+  // That cluster up or down, and how many Flux Kustomizations and
+  // HelmReleases are Ready, or failing (names in the tooltip). Click for the
+  // Flux web UI in Zen's pop-out.
+  "custom/flux": {
+    "exec": "~/.local/bin/waybar-flux",
+    "return-type": "json",
+    "interval": 30,
+    "on-click": "~/.local/bin/zen-open https://flux.kube.internal/"
+  },
+  "custom/weather": {
+    "exec": "~/.local/bin/waybar-weather",
+    "return-type": "json",
+    "interval": 1800,
+    "on-click": "pkill -RTMIN+8 waybar",
+    "signal": 8
+  },
+  // A bar per core, then the total.
+  "cpu": {
+    "format": "\uf4bc  {icons} {usage}%",
+    "format-icons": ["\u2581", "\u2582", "\u2583", "\u2584", "\u2585", "\u2586", "\u2587", "\u2588"],
+    "interval": 2,
+    "states": { "critical": 85 }
+  },
+  // Tctl on the Ryzen (k10temp); the path is this machine's.
+  "temperature": {
+    "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 85,
+    "format": "\uf2c9 {temperatureC}°",
+    "interval": 5
+  },
+  "custom/gpu": {
+    "exec": "~/.local/bin/waybar-gpu",
+    "return-type": "json",
+    "interval": 5
+  },
+  "memory": {
+    "format": "\uefc5  {percentage}%",
+    "tooltip-format": "{used:0.1f} of {total:0.1f} GiB used\nSwap {swapUsed:0.1f} of {swapTotal:0.1f} GiB",
+    "interval": 5,
+    "states": { "critical": 90 }
+  },
+  // /var holds home and containers on Silverblue; / is read-only.
+  "disk": {
+    "paths": ["/var"],
+    "format": "\uf0a0  {percentage_used}%",
+    "tooltip-format": "{used} of {total} used on {path}",
+    "interval": 60,
+    "states": { "critical": 90 }
+  },
+  // en*, or it picks a k3d veth.
+  "network": {
+    "interface": "en*",
+    "interval": 2,
+    "format-ethernet": "\udb80\ude00  \u2193{bandwidthDownBytes} \u2191{bandwidthUpBytes}",
+    "format-wifi": "\uf1eb  {signalStrength}%",
+    "format-disconnected": "\udb80\ude02",
+    "tooltip-format": "{ifname}  {ipaddr}"
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "\ueee8  muted",
+    "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
+    "tooltip-format": "{desc}\nClick: switch output · Right-click: mute",
+    "on-click": "~/.local/bin/audio-switch",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  // Keeps hypridle from locking or blanking the screen while on.
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": { "activated": "\uf0f4", "deactivated": "\uf186" },
+    "tooltip-format-activated": "Staying awake",
+    "tooltip-format-deactivated": "Idle lock on"
+  },
+  // mako's do-not-disturb mode; right-click dismisses everything.
+  "custom/dnd": {
+    "exec": "~/.local/bin/waybar-dnd",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 9,
+    "on-click": "~/.local/bin/waybar-dnd toggle",
+    "on-click-right": "makoctl dismiss --all"
+  },
+  "tray": { "spacing": 8 },
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip-format": "Session",
+    "menu": "on-click",
+    "menu-file": "$HOME/.config/waybar/power.xml",
+    "menu-actions": {
+      "lock": "loginctl lock-session",
+      "logout": "hyprctl dispatch 'hl.dsp.exit()'",
+      "suspend": "systemctl suspend",
+      "reboot": "systemctl reboot",
+      "poweroff": "systemctl poweroff"
+    }
+  }
+}

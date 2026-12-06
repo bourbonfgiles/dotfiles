@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# theme [PALETTE]: switch the whole desktop to a palette from .chezmoidata.toml.
+# The choice goes in this machine's chezmoi.toml ([data.theme] palette), which
+# overrides the repo's default, so Git doesn't change. Then chezmoi apply and
+# live reloads. With no argument, lists the palettes.
+set -euo pipefail
+export PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
+conf=${XDG_CONFIG_HOME:-$HOME/.config}/chezmoi/chezmoi.toml
+log=${XDG_RUNTIME_DIR:-/tmp}/theme.log
+
+palettes=$(chezmoi data | jq -r '.palettes | keys[]')
+current=$(chezmoi data | jq -r '.theme.palette')
+if [[ -z ${1:-} ]]; then
+  sed "s/^$current\$/$current (current)/" <<<"$palettes"
+  exit 0
+fi
+grep -qx "$1" <<<"$palettes" || { echo "No palette '$1'. One of:" >&2; echo "$palettes" >&2; exit 1; }
+[[ $1 == "$current" ]] && { notify-send -a theme "Already on $1"; exit 0; }
+
+# Set palette in [data.theme], adding the section or the key as needed.
+awk -v p="$1" '
+  /^\[/ { if (in_t && !done) { print "palette = \"" p "\""; done = 1 } in_t = ($0 == "[data.theme]") }
+  in_t && /^palette *=/ { print "palette = \"" p "\""; done = 1; next }
+  { print }
+  END {
+    if (in_t && !done) print "palette = \"" p "\""
+    else if (!done) printf "\n[data.theme]\npalette = \"%s\"\n", p
+  }' "$conf" >"$conf.new" && mv "$conf.new" "$conf"
+
+notify-send -a theme "Switching to $1…"
+if ! chezmoi apply --no-tty >"$log" 2>&1; then
+  notify-send -a theme -u critical "Theme: chezmoi apply failed" "See $log"
+  exit 1
+fi
+
+hyprctl reload >/dev/null
+systemctl --user reload-or-restart waybar mako
+pkill -USR2 -x ghostty || true
+notify-send -a theme "Now $(chezmoi data | jq -r --arg p "$1" '.palettes[$p].name')" \
+  "Neovim, Zen, Spotify and GTK apps change when reopened."
