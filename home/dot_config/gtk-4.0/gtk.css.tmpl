@@ -1,0 +1,45 @@
+{{- $p := index .palettes .theme.palette -}}
+/* {{ $p.name }} for GTK 4 and libadwaita apps (Files, Calendar, Ghostty's
+   chrome). Only libadwaita's documented colour variables, no widget CSS, so
+   a GNOME release can't break it. Delete this file to go back to Adwaita. */
+:root {
+  --accent-color: {{ $p.accent }};
+  --accent-bg-color: {{ $p.accent }};
+  --accent-fg-color: {{ $p.bg }};
+
+  --destructive-color: {{ $p.warn }};
+  --destructive-bg-color: {{ $p.red }};
+  --success-color: {{ $p.green }};
+  --success-bg-color: {{ $p.green }};
+  --warning-color: {{ $p.yellow }};
+  --warning-bg-color: {{ $p.yellow }};
+  --error-color: {{ $p.warn }};
+  --error-bg-color: {{ $p.red }};
+
+  --window-bg-color: {{ $p.bg }};
+  --window-fg-color: {{ $p.fg }};
+  --view-bg-color: {{ $p.bg_dim }};
+  --view-fg-color: {{ $p.fg }};
+
+  --headerbar-bg-color: {{ $p.bg }};
+  --headerbar-fg-color: {{ $p.fg }};
+  --headerbar-backdrop-color: {{ $p.bg }};
+  --headerbar-border-color: {{ $p.overlay }};
+
+  --sidebar-bg-color: {{ $p.bg_dim }};
+  --sidebar-fg-color: {{ $p.fg }};
+  --sidebar-backdrop-color: {{ $p.bg_dim }};
+  --sidebar-border-color: {{ $p.overlay }};
+  --secondary-sidebar-bg-color: {{ $p.bg }};
+  --secondary-sidebar-fg-color: {{ $p.fg }};
+  --secondary-sidebar-backdrop-color: {{ $p.bg }};
+
+  --card-bg-color: {{ $p.surface }};
+  --card-fg-color: {{ $p.fg }};
+  --dialog-bg-color: {{ $p.surface }};
+  --dialog-fg-color: {{ $p.fg }};
+  --popover-bg-color: {{ $p.surface }};
+  --popover-fg-color: {{ $p.fg }};
+  --thumbnail-bg-color: {{ $p.surface }};
+  --thumbnail-fg-color: {{ $p.fg }};
+}
