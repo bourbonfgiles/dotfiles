@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Waybar: is the current context's cluster up, and are its Flux Kustomizations
+# and HelmReleases Ready? Read-only; short timeouts so a dead cluster is quick.
+set -euo pipefail
+export PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
+
+out() { jq -nc --arg t "$1" --arg c "$2" --arg tip "$3" '{text: $t, class: $c, tooltip: $tip}'; }
+
+ctx=$(kubectl config current-context 2>/dev/null) || { out "󰒍" down "No current context"; exit 0; }
+k() { kubectl --context "$ctx" --request-timeout=5s "$@"; }
+
+k get --raw /readyz >/dev/null 2>&1 || { out "󰒍 down" down "$ctx: API server unreachable"; exit 0; }
+
+json=$(k get kustomizations.kustomize.toolkit.fluxcd.io,helmreleases.helm.toolkit.fluxcd.io -A -o json 2>/dev/null) ||
+  { out "󰒋 up" ok "$ctx: up, no Flux"; exit 0; }
+
+jq -c --arg ctx "$ctx" '
+  [.items[] | {
+      name: "\(.kind) \(.metadata.namespace)/\(.metadata.name)",
+      suspended: (.spec.suspend // false),
+      ready: ([.status.conditions[]? | select(.type == "Ready")][0] // {status: "Unknown", message: "no status yet"})
+  }] as $all
+  | [$all[] | select(.ready.status != "True" and (.suspended | not))] as $bad
+  | [$all[] | select(.suspended)] as $off
+  | if ($bad | length) > 0 then
+      {text: "󰒋 \($bad | length) failing", class: "failing",
+       tooltip: ("\($ctx): Flux not Ready\n\n" + ([$bad[] | "\(.name)\n  \(.ready.message | .[0:120])"] | join("\n")))}
+    else
+      {text: "󰒋 \($all | length - ($off | length))", class: "ok",
+       tooltip: ("\($ctx): \($all | length - ($off | length)) Flux objects Ready"
+                 + (if ($off | length) > 0 then "\nSuspended: " + ([$off[].name] | join(", ")) else "" end))}
+    end' <<<"$json"

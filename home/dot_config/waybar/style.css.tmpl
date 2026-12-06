@@ -33,6 +33,17 @@ window#waybar {
 
 #window   { color: {{ $p.comment }}; padding: 0 8px; }
 #clock    { color: {{ $p.fg_bright }}; padding: 0 10px; }
+#mpris    { color: {{ $p.green }};  padding: 0 10px; }
+#mpris.paused { color: {{ $p.muted }}; }
+#custom-kube        { padding: 0 8px; }
+#custom-kube.local  { color: {{ $p.green }}; }
+#custom-kube.remote { color: {{ $p.bg }}; background: {{ $p.warn }}; border-radius: {{ .theme.radius }}px; font-weight: bold; }
+#custom-kube.none   { color: {{ $p.muted }}; }
+#custom-flux         { padding: 0 8px; }
+#custom-flux.ok      { color: {{ $p.aqua }}; }
+#custom-flux.failing { color: {{ $p.warn }}; font-weight: bold; }
+#custom-flux.down    { color: {{ $p.muted }}; }
+#custom-weather { color: {{ $p.blue }}; padding: 0 8px; }
 #cpu      { color: {{ $p.green }};  padding: 0 8px; }
 #memory   { color: {{ $p.yellow }}; padding: 0 8px; }
 #network  { color: {{ $p.aqua }};   padding: 0 8px; }

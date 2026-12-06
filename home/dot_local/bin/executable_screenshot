@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# screenshot: copy a selected region. screenshot save: also keep it in
+# ~/Pictures/Screenshots. wl-copy is brew's, which the session PATH lacks.
+set -euo pipefail
+export PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
+
+region=$(slurp) || exit 0 # Esc cancels
+if [[ ${1:-} == save ]]; then
+  dir=$(xdg-user-dir PICTURES)/Screenshots
+  mkdir -p "$dir"
+  file=$dir/$(date +%F_%H-%M-%S).png
+  grim -g "$region" "$file"
+  wl-copy --type image/png <"$file"
+  notify-send -i "$file" "Screenshot saved and copied" "${file/#$HOME/\~}"
+else
+  grim -g "$region" - | wl-copy --type image/png
+  notify-send -t 2000 "Screenshot copied"
+fi
