@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Waybar: the current kube context and namespace. Local clusters (k3d, kind)
+# are green; anything else, such as EKS, is red. Reads kubeconfig only.
+set -euo pipefail
+export PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
+
+ctx=$(kubectl config current-context 2>/dev/null) ||
+  { echo '{"text": "󱃾 none", "class": "none", "tooltip": "No current context"}'; exit 0; }
+ns=$(kubectl config view --minify -o jsonpath='{..namespace}' 2>/dev/null)
+ns=${ns:-default}
+server=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}' 2>/dev/null)
+
+case $ctx in
+  k3d-* | kind-*) class=local name=$ctx ;;
+  # arn:aws:eks:REGION:ACCOUNT:cluster/NAME reads as NAME (REGION).
+  arn:aws:eks:*) class=remote name="${ctx##*/} ($(cut -d: -f4 <<<"$ctx"))" ;;
+  *) class=remote name=$ctx ;;
+esac
+
+jq -nc --arg t "󱃾 $name · $ns" --arg c "$class" \
+  --arg tip "Context: $ctx"$'\n'"Namespace: $ns"$'\n'"Server: $server"$'\n\n'"Click: sofka" \
+  '{text: $t, class: $c, tooltip: $tip}'
