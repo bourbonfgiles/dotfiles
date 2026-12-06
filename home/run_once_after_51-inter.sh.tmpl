@@ -1,0 +1,15 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+# Inter, the bar's UI font (theme.ui_font): the variable fonts from the
+# release zip, user-installed like JetBrains Mono in 50-fonts.
+set -eu
+fc-list | grep -qi 'Inter Variable\|InterVariable' && exit 0
+
+dir="$HOME/.local/share/fonts/Inter"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$dir"
+curl -fsSL -o "$tmp/inter.zip" https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+unzip -qjo "$tmp/inter.zip" 'InterVariable*.ttf' -d "$dir"
+fc-cache -f
+{{ end -}}
