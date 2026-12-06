@@ -2,4 +2,8 @@
 .var
 .config/hypr
 .config/waybar
+.config/mako
+.local/bin/audio-switch
+.local/bin/hypr-dropdown
+.config/systemd/user/ibus-portal.service.d
 {{ end }}

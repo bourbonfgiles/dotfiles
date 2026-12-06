@@ -14,6 +14,8 @@ font_size = { linux = 10, darwin = 13 }
 # Tiling Shell gaps and window corners, in px. No gaps: tiles use every pixel.
 gap = 0
 radius = 12
+# Hyprland wallpaper (hyprpaper) and lock screen: GNOME's own, so both match.
+wallpaper = "/usr/share/backgrounds/f45/default/f45-01-night.jxl"
 
 # Roles, not hues, so templates never care which palette is active:
 # bg_dim < bg < surface < overlay are the dark layers; muted is borders and

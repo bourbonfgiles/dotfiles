@@ -7,8 +7,10 @@ general {
 
 background {
     monitor =
-    path = screenshot
+    path = {{ .theme.wallpaper }}
     blur_passes = 3
+    blur_size = 8
+    brightness = 0.6
 }
 
 input-field {
@@ -39,4 +41,26 @@ label {
     position = 0, 160
     halign = center
     valign = center
+}
+
+label {
+    monitor =
+    text = cmd[update:60000] date +"%A %-d %B"
+    color = rgb({{ trimPrefix "#" $p.accent }})
+    font_size = 22
+    font_family = {{ .theme.font }}
+    position = 0, 60
+    halign = center
+    valign = center
+}
+
+label {
+    monitor =
+    text = 󰀄  $USER
+    color = rgb({{ trimPrefix "#" $p.comment }})
+    font_size = 14
+    font_family = {{ .theme.font }}
+    position = 0, 40
+    halign = center
+    valign = bottom
 }
