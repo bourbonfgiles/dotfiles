@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # hypr-dropdown NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
-# app, or for several side by side (one CLASS CMD... per app, split by --).
-# With any of their windows in special:NAME it shows or hides it; otherwise it
-# pops each app's most recently used window out, starting the apps that have
-# none, in the order given. Windows opened any other way (Albert, links) tile
-# as usual.
+# app, or for several side by side (one CLASS CMD... per window, split by --;
+# the same CLASS twice means two of its windows). With every window already in
+# special:NAME it shows or hides it. Otherwise it fills the pop-out in order, so
+# the first lands on the left: each slot takes the app's most recently used
+# window, starting the app if it has none, or running CMD again for a new
+# window if it is running with none to spare. Windows opened any other way
+# (Albert, links) tile as usual.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
 name=$1
@@ -20,24 +22,55 @@ add
 d() { hyprctl dispatch "$1" >/dev/null; }
 toggle() { d "hl.dsp.workspace.toggle_special(\"$name\")"; }
 move() { d "hl.dsp.window.move({ workspace = \"special:$name\", window = \"address:$1\", follow = false })"; }
-windows() { hyprctl -j clients | jq -r --arg c "$1" --arg w "special:$name" "$2"; }
-latest() { windows "$1" '[.[] | select(.class == $c)] | sort_by(.focusHistoryID) | .[0].address // empty'; }
+start() { setsid -f sh -c "exec $1" >/dev/null 2>&1 </dev/null; }
+# A class's windows, those already popped out first, then most recently used:
+# one "ADDRESS WORKSPACE" per line.
+windows() {
+  hyprctl -j clients | jq -r --arg c "$1" --arg w "special:$name" \
+    '[.[] | select(.class == $c)] | sort_by([.workspace.name != $w, .focusHistoryID]) | .[] | "\(.address) \(.workspace.name)"'
+}
 
-for c in "${classes[@]}"; do
-  inside=$(windows "$c" '[.[] | select(.class == $c and .workspace.name == $w)] | length')
-  if ((inside > 0)); then toggle; exit; fi
+# Complete: as many of each class popped out as asked for.
+declare -A want=()
+for c in "${classes[@]}"; do want[$c]=$((${want[$c]:-0} + 1)); done
+complete=1
+for c in "${!want[@]}"; do
+  inside=$(windows "$c" | grep -c " special:$name\$" || true)
+  ((inside >= want[$c])) || complete=0
 done
+if ((complete)); then toggle; exit; fi
 
-# Start the missing apps together, then move every window in order, so the
-# first app lands on the left.
+# Start the apps with no window at all together, once each.
+started=()
+declare -A launched=()
 for i in "${!classes[@]}"; do
-  [[ -n $(latest "${classes[i]}") ]] || setsid -f sh -c "exec ${cmds[i]}" >/dev/null 2>&1 </dev/null
+  c=${classes[i]}
+  started[i]=0
+  if [[ -z ${launched[$c]:-} && -z $(windows "$c") ]]; then
+    start "${cmds[i]}"
+    launched[$c]=1 started[i]=1
+  fi
 done
-moved=
-for c in "${classes[@]}"; do
+
+# Fill the slots in order. A slot whose app is running with every window taken
+# runs its command again, for a new window.
+taken=" " moved=
+for i in "${!classes[@]}"; do
+  c=${classes[i]}
   for _ in $(seq 150); do
-    w=$(latest "$c")
-    [[ -z $w ]] || { move "$w"; moved=$w; break; }
+    w=
+    while read -r addr ws; do
+      [[ -n $addr && $taken != *" $addr "* ]] && { w=$addr; break; }
+    done < <(windows "$c")
+    if [[ -n $w ]]; then
+      [[ $ws == "special:$name" ]] || move "$w"
+      taken+="$w " moved=$w
+      break
+    fi
+    if ((!started[i])) && [[ -n $(windows "$c") ]]; then
+      start "${cmds[i]}"
+      started[i]=1
+    fi
     sleep 0.2
   done
 done
