@@ -8,7 +8,8 @@ import QtQuick
 
 // The top bar: pills of chips over a clear strip, full width (the panels'
 // space is reserved below it, Zone.qml). Left: commands, workspaces, the
-// cluster. Centre: the clock. Right: audio and toggles, then the session.
+// cluster. Right: audio and toggles, then the session. The date and time are
+// on the right panel.
 PanelWindow {
     id: bar
     WlrLayershell.namespace: "quickshell-bar"
@@ -80,19 +81,6 @@ PanelWindow {
                 onClicked: Theme.run(bar.bin + "zen-open https://flux.kube.internal/")
                 Script { id: flux; name: "bar-flux"; interval: 30 }
             }
-        }
-    }
-
-    // ── Centre ──
-    Pill {
-        anchors.horizontalCenter: parent.horizontalCenter
-        Chip {
-            SystemClock { id: clock; precision: SystemClock.Minutes }
-            text: Theme.glyph(0xf073) + "  " + Qt.formatDateTime(clock.date, "ddd dd MMM")
-                + "  " + Theme.glyph(0xf017) + "  " + Qt.formatDateTime(clock.date, "HH:mm")
-            color: Theme.bright
-            tip: Qt.formatDateTime(clock.date, "dddd d MMMM yyyy") + "\nClick: Calendar"
-            onClicked: Theme.run(bar.calendar)
         }
     }
 
