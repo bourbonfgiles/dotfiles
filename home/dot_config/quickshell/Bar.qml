@@ -225,7 +225,7 @@ PanelWindow {
         items: [
             { header: "Apps" },
             { label: "Terminals (quake)", key: "Alt+`", cmd: "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"dropdown\")'" },
-            { label: "Browser (Zen)", key: "Alt+B", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
+            { label: "Browser (Zen, two windows)", key: "Alt+B", cmd: bar.bin + "zen-open" },
             { label: "Work (Neovide, sofka)", key: "Alt+W", cmd: bar.work },
             { label: "Files", key: "Alt+E", cmd: bar.popout("files org.gnome.Nautilus nautilus --new-window") },
             { label: "Music (Spotify)", key: "Alt+S", cmd: bar.popout("spotify spotify flatpak run com.spotify.Client") },

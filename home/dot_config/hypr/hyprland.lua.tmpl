@@ -162,7 +162,7 @@ hl.workspace_rule({
 key(mod .. " + grave", hl.dsp.workspace.toggle_special("dropdown"), "Terminals (quake)")
 
 -- Apps on the Alt key, by initial; Win key is for moving windows.
-popout("zen",      mod .. " + B", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)")
+popout("zen",      mod .. " + B", "app.zen_browser.zen", "flatpak run app.zen_browser.zen -- app.zen_browser.zen flatpak run app.zen_browser.zen --new-window", "Browser (Zen, two windows)", "dwindle")
 popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
 popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
 -- ONLYOFFICE opens each document in its own window (Settings, Open file: in a
