@@ -157,6 +157,14 @@ PanelWindow {
                 onRightClicked: Theme.run("makoctl dismiss --all")
                 Script { id: dnd; name: "bar-dnd"; interval: 30 }
             }
+            // Notifications you may have missed: a count while there are unseen ones.
+            Chip {
+                id: missed
+                text: Theme.glyph(0xf1da) + (history.unseen > 0 ? " " + history.unseen : "")
+                color: history.unseen > 0 ? Theme.accent : Theme.dim
+                tip: history.unseen > 0 ? `${history.unseen} new since you last looked` : "Notification history"
+                onClicked: history.toggle()
+            }
         }
 
         Pill {
@@ -238,6 +246,10 @@ PanelWindow {
             { label: "Kanagawa Dragon", cmd: bar.bin + "theme kanagawa-dragon" },
             { label: "Gruvbox Material", cmd: bar.bin + "theme gruvbox-material" }
         ]
+    }
+    History {
+        id: history
+        button: missed
     }
     Menu {
         id: session
