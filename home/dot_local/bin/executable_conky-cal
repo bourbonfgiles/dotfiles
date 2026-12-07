@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -uo pipefail
-export PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
-# This month, today in yellow.
+export PATH=/usr/bin:$HOME/.local/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
+# This month: today in yellow, days with events (conky-events) in blue.
 day=$(date +%-d)
-cal | sed -E '/^ *$/d; 1s/^ */${color1}/; 1s/$/${color}/; 2s/^/${color2}/; 2s/$/${color}/' |
-  sed -E "3,\$ s/(^| )($day)( |\$)/\1\${color5}\2\${color}\3/" | sed 's/^/${goto 150}/'
+mark() { sed -E "3,\$ s/(^| )($1)( |\$)/\1\${$2}\2\${color}\3/"; }
+out=$(cal | sed -E '/^ *$/d; 1s/^ */${color1}/; 1s/$/${color}/; 2s/^/${color2}/; 2s/$/${color}/' | mark "$day" color5)
+for d in $(conky-events days); do
+  [[ $d == "$day" ]] || out=$(mark "$d" color1 <<<"$out")
+done
+sed 's/^/${goto 150}/' <<<"$out"
