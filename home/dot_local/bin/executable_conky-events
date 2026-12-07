@@ -1,0 +1,70 @@
+#!/usr/bin/python3 -I
+"""Upcoming events for Conky, from Evolution Data Server (GNOME Calendar's
+store, so its online accounts and colours). Next 14 days, grouped by day,
+each with a dot in its calendar's colour. `conky-events days` prints this
+month's days that have events (for conky-cal), from the last run's cache."""
+import json
+import os
+import sys
+import time
+
+CACHE = os.path.join(os.environ.get('XDG_RUNTIME_DIR', '/tmp'), 'conky', 'events.json')
+DAYS, LIMIT, WIDTH = 14, 9, 44
+
+if sys.argv[1:] == ['days']:
+    try:
+        events = json.load(open(CACHE))
+    except (OSError, ValueError):
+        sys.exit()
+    month = time.strftime('%Y-%m')
+    print(' '.join(sorted({str(int(time.strftime('%d', time.localtime(e['t']))))
+                           for e in events if time.strftime('%Y-%m', time.localtime(e['t'])) == month})))
+    sys.exit()
+
+import gi  # noqa: E402
+gi.require_version('EDataServer', '1.2')
+gi.require_version('ECal', '2.0')
+gi.require_version('ICalGLib', '3.0')
+from gi.repository import ECal, EDataServer  # noqa: E402
+
+day0 = int(time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1)))  # midnight today
+events = []
+registry = EDataServer.SourceRegistry.new_sync(None)
+for source in registry.list_enabled(EDataServer.SOURCE_EXTENSION_CALENDAR):
+    colour = (source.get_extension(EDataServer.SOURCE_EXTENSION_CALENDAR).get_color() or '#7e9cd8')
+    try:
+        client = ECal.Client.connect_sync(source, ECal.ClientSourceType.EVENTS, 1, None)  # 1 s: EDS keeps online calendars synced, so read its copy (0 waits forever)
+    except Exception:
+        continue
+
+    def add(comp, start, end, *_):
+        tz = start.get_timezone()
+        t = start.as_timet_with_zone(tz) if tz and not start.is_date() else start.as_timet()
+        if start.is_date():  # all-day dates are local midnight, not UTC
+            t = int(time.mktime((start.get_year(), start.get_month(), start.get_day(), 0, 0, 0, 0, 0, -1)))
+        events.append({'t': t, 'allday': bool(start.is_date()), 'colour': colour.lstrip('#')[:6],
+                       'title': (comp.get_summary() or '(no title)').strip()})
+        return True
+
+    client.generate_instances_sync(day0, day0 + DAYS * 86400, None, add)
+
+events.sort(key=lambda e: (e['t'], not e['allday']))
+os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+json.dump(events, open(CACHE, 'w'))
+
+now = time.time()
+shown = [e for e in events if e['allday'] or e['t'] >= now - 3600][:LIMIT]
+if not shown:
+    print('${color2}Nothing in the next two weeks${color}')
+last = None
+for e in shown:
+    day = time.strftime('%Y-%m-%d', time.localtime(e['t']))
+    if day != last:
+        diff = (time.mktime(time.strptime(day, '%Y-%m-%d')) - day0) // 86400
+        label = 'Today' if diff == 0 else 'Tomorrow' if diff == 1 else time.strftime('%a %d %b', time.localtime(e['t']))
+        print(('${voffset 6}' if last else '') + '${color1}' + label + '${color}')
+        last = day
+    when = 'all day' if e['allday'] else time.strftime('%H:%M', time.localtime(e['t']))
+    title = e['title'] if len(e['title']) <= WIDTH else e['title'][:WIDTH - 1] + '…'
+    title = title.replace('$', '$$')  # Conky would read $ as a variable
+    print('${goto 40}${color2}%s${color}${goto 130}${color %s}●${color} %s' % (when, e['colour'], title))
