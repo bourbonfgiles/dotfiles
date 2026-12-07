@@ -209,11 +209,11 @@ hl.window_rule({
     opacity = 0.80,
 })
 
--- hyprpaper and the Quickshell panels share the background layer, and hyprpaper
+-- The wallpaper and the panels share the background layer, and the wallpaper
 -- otherwise draws over the panels. A higher order draws first, underneath.
 hl.layer_rule({
     name  = "wallpaper-under",
-    match = { namespace = "^hyprpaper$" },
+    match = { namespace = "^quickshell-wallpaper$" },
     order = 10,
 })
 
