@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# hypr-snap left|right|up: Win + arrow. With other tiled windows the layout
-# moves the window (up: to the middle). Alone, the layout keeps it in the
-# middle, so left/right float it into that side's column instead; up, or the
-# arrow back towards the middle, tiles it again. Pop-outs keep the layout's moves.
+# hypr-snap left|right|up: Win + arrow. Left/right first ask the layout to move
+# the window; when it can't (nothing tiled on that side, as with one or two
+# windows), the window floats into that side's column instead. Up, or the arrow
+# back towards the middle from a floated column, tiles it again (up on a tiled
+# window: to the middle). Pop-outs and the dropdown keep the layout's moves.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
 d() { hyprctl dispatch "$1" >/dev/null; }
@@ -10,18 +11,12 @@ dir=$1
 
 w=$(hyprctl -j activewindow)
 [[ $(jq -r '.address // empty' <<<"$w") ]] || exit 0
-read -r addr ws mon floating x width < <(jq -r '[.address, .workspace.id, .monitor, .floating, .at[0], .size[0]] | @tsv' <<<"$w")
-tiled=$(hyprctl -j clients | jq --argjson ws "$ws" '[.[] | select(.workspace.id == $ws and (.floating | not))] | length')
+read -r addr wsname mon floating x width < <(jq -r '[.address, .workspace.name, .monitor, .floating, .at[0], .size[0]] | @tsv' <<<"$w")
 win="window = 'address:$addr'"
+centre=$((x + width / 2))
 
-layout_move() {
-  if [[ $dir == up ]]; then d 'hl.dsp.layout("swapwithmaster")'
-  else d "hl.dsp.window.move({ direction = '$dir' })"; fi
-}
-
-# Pop-outs and the dropdown (special workspaces), and tiled windows with company.
-if (( ws < 0 )) || { [[ $floating == false ]] && (( tiled > 1 )); }; then
-  layout_move
+if [[ $wsname == special:* ]]; then
+  [[ $dir == up ]] && d 'hl.dsp.layout("swapwithmaster")' || d "hl.dsp.window.move({ direction = '$dir' })"
   exit 0
 fi
 
@@ -30,26 +25,37 @@ read -r mx my mw mh rl rt rr rb < <(hyprctl -j monitors |
 opt() { hyprctl -j getoption "$1" | jq -r '.int // .float // (.css | split(" ")[0])'; }
 go=$(opt general:gaps_out) gi=$(opt general:gaps_in) b=$(opt general:border_size)
 mfact=$(opt master:mfact)
-# The usable area, then a side column as the layout would draw it.
+# The usable area, then the side columns as the layout draws them.
 ux=$((mx + rl + go)) uy=$((my + rt + go))
 uw=$((mw - rl - rr - 2 * go)) uh=$((mh - rt - rb - 2 * go))
 side=$(jq -n "$uw * (1 - $mfact) / 2 | floor")
 cw=$((side - gi - 2 * b)) ch=$((uh - 2 * b)) cy=$((uy + b))
 left_x=$((ux + b)) right_x=$((ux + uw - side + gi + b))
+left_edge=$((ux + side)) right_edge=$((ux + uw - side))
+
+snap() {
+  [[ $dir == left ]] && cx=$left_x || cx=$right_x
+  [[ $floating == true ]] || d "hl.dsp.window.float({ action = 'enable', $win })"
+  d "hl.dsp.window.resize({ x = $cw, y = $ch, $win })"
+  d "hl.dsp.window.move({ x = $cx, y = $cy, $win })"
+}
 
 if [[ $floating == true ]]; then
   # Back towards the middle (or up): tile again. Otherwise snap to that side.
-  centre=$((x + width / 2)) mid=$((mx + mw / 2))
-  if [[ $dir == up ]] || { [[ $dir == right ]] && (( centre < mid )); } ||
-     { [[ $dir == left ]] && (( centre > mid )); }; then
+  if [[ $dir == up ]] || { [[ $dir == right ]] && (( centre < left_edge )); } ||
+     { [[ $dir == left ]] && (( centre > right_edge )); }; then
     d "hl.dsp.window.float({ action = 'disable', $win })"
-    exit 0
+  else
+    snap
   fi
-elif [[ $dir == up ]]; then
-  exit 0 # alone and tiled: already in the middle
+  exit 0
 fi
 
-[[ $dir == left ]] && cx=$left_x || cx=$right_x
-d "hl.dsp.window.float({ action = 'enable', $win })"
-d "hl.dsp.window.resize({ x = $cw, y = $ch, $win })"
-d "hl.dsp.window.move({ x = $cx, y = $cy, $win })"
+[[ $dir == up ]] && { d 'hl.dsp.layout("swapwithmaster")'; exit 0; }
+# Already in that side's column: nothing further to go.
+{ [[ $dir == left ]] && (( centre < left_edge )); } && exit 0
+{ [[ $dir == right ]] && (( centre > right_edge )); } && exit 0
+d "hl.dsp.window.move({ direction = '$dir' })"
+sleep 0.15
+# The layout moved it if its position changed; otherwise that side was empty.
+[[ $(hyprctl -j clients | jq -r --arg a "$addr" '.[] | select(.address == $a) | .at[0]') != "$x" ]] || snap
