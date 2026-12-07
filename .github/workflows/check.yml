@@ -29,9 +29,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
+      # A fixed release, checked against its SHA-256, not get.chezmoi.io's script.
       - name: Install chezmoi
-        run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+        env:
+          CHEZMOI_VERSION: 2.74.2
+          SHA256_linux_amd64: 5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb
+          SHA256_darwin_arm64: fa14debabd557a9bb88a35c2950be6f5a8adf12e1c8cc26a9e0ee62fe0bdef2b
+        run: |
+          set -euo pipefail
+          platform=$([[ $RUNNER_OS == macOS ]] && echo darwin_arm64 || echo linux_amd64)
+          sha_var="SHA256_$platform"
+          tarball="chezmoi_${CHEZMOI_VERSION}_${platform}.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/twpayne/chezmoi/releases/download/v${CHEZMOI_VERSION}/$tarball"
+          echo "${!sha_var}  $RUNNER_TEMP/$tarball" | shasum -a 256 -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$HOME/.local/bin" chezmoi
 
       # An empty destination: some templates look at what is already there.
       - name: Render every template
