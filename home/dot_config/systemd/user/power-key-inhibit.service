@@ -1,0 +1,12 @@
+# Takes the power key from logind while Hyprland runs, so a press only turns
+# the screens on (hyprland.lua) instead of shutting down. GDM, GNOME and the
+# text console keep logind's normal power-key handling.
+[Unit]
+Description=Hold the power key for Hyprland
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/systemd-inhibit --what=handle-power-key --mode=block --who=Hyprland --why="The power key turns the screens on" sleep infinity
+Restart=on-failure

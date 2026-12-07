@@ -1,0 +1,69 @@
+---
+# The Hyprland config must load on the published os_build image, the Hyprland
+# this machine boots. os_build checks the reverse: that a new image doesn't
+# break this config.
+name: Hyprland
+on:
+  pull_request:
+    paths:
+      - 'home/dot_config/hypr/**'
+      - 'home/.chezmoidata.toml'
+      - '.github/workflows/hyprland.yml'
+  push:
+    branches:
+      - master
+    paths:
+      - 'home/dot_config/hypr/**'
+      - 'home/.chezmoidata.toml'
+      - '.github/workflows/hyprland.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/bourbonfgiles/os_build:latest
+
+jobs:
+  verify:
+    name: Verify on the os_build image
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # The image is about 4.5 GB compressed.
+      - name: Maximize build space
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+
+      - name: Install chezmoi
+        env:
+          CHEZMOI_VERSION: 2.74.2
+          CHEZMOI_SHA256: 5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb
+        run: |
+          set -euo pipefail
+          tarball="chezmoi_${CHEZMOI_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/twpayne/chezmoi/releases/download/v${CHEZMOI_VERSION}/$tarball"
+          echo "${CHEZMOI_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$HOME/.local/bin" chezmoi
+
+      - name: Verify the config
+        run: |
+          set -euxo pipefail
+          : > "$RUNNER_TEMP/empty.toml"
+          "$HOME/.local/bin/chezmoi" --source . --config "$RUNNER_TEMP/empty.toml" \
+            execute-template < home/dot_config/hypr/hyprland.lua.tmpl > "$RUNNER_TEMP/hyprland.lua"
+          podman pull "$IMAGE"
+          # Hyprland refuses to run as root.
+          podman run --rm --pull=never --user 65534:65534 -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp \
+            -v "$RUNNER_TEMP/hyprland.lua:/hyprland.lua:ro" "$IMAGE" \
+            Hyprland --verify-config -c /hyprland.lua
