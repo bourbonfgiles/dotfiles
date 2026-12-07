@@ -31,9 +31,10 @@ Variants {
 
         // 30 fps, not the monitor's 240: the motion is slow. Time wraps at the
         // shader's LOOP (60 s), where every motion is back where it started.
+        // Stops under a fullscreen window, like the panels.
         Timer {
             readonly property real start: Date.now()
-            interval: 33; running: true; repeat: true
+            interval: 33; running: !Hypr.paused; repeat: true
             onTriggered: fx.time = ((Date.now() - start) / 1000) % 60
         }
     }
