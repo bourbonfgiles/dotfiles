@@ -17,21 +17,6 @@ hl.env("NVD_BACKEND", "direct")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
--- Screen capture only for these; anything else asks first (Hyprland's prompt),
--- so no Wayland client can read the screen unseen. Flatpaks capture through
--- the portal, which shows its own picker. No plugins. Read at startup only:
--- log out and back in after changing these.
-hl.config({ ecosystem = { enforce_permissions = true } })
-for _, bin in ipairs({
-    "/usr/bin/grim",                           -- screenshot
-    "/usr/bin/hyprpicker",                     -- colour picker
-    "/usr/bin/hyprlock",                       -- lock screen background
-    "/usr/libexec/xdg-desktop-portal-hyprland", -- screen sharing
-}) do
-    hl.permission({ binary = bin, type = "screencopy", mode = "allow" })
-end
-hl.permission({ binary = ".*", type = "plugin", mode = "deny" })
-
 -- The session's daemons are systemd user units, so a crash restarts them and
 -- `systemctl --user --failed` (and the bar) shows what's broken. Hyprland's
 -- hyprland-session.target wants them all (systemd/user/hyprland-session.target.d)
