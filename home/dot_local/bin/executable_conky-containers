@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -uo pipefail
+export PATH=/usr/bin:$PATH
+# Your own (rootless) Podman containers; k3d's are root's, shown under CLUSTER.
+podman ps --format '{{.Names}}\t{{.Image}}\t{{.RunningFor}}' 2>/dev/null |
+  while IFS=$'\t' read -r name image age; do
+    printf '${color4}●${color} %s ${color2}%s${alignr}%s${color}\n' "$name" "${image##*/}" "$age"
+  done | head -6 | grep . || echo '${color2}None running${color}'
