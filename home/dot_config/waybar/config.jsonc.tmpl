@@ -22,8 +22,8 @@
     "drawer": { "transition-duration": 300, "transition-left-to-right": false },
     "modules": ["cpu", "temperature", "custom/gpu", "memory", "disk"]
   },
-  "group/controls": { "orientation": "inherit", "modules": ["custom/os", "systemd-failed-units", "wireplumber#mic", "pulseaudio", "custom/sunset", "idle_inhibitor", "custom/dnd"] },
-  "group/session": { "orientation": "inherit", "modules": ["tray", "custom/power"] },
+  "group/controls": { "orientation": "inherit", "modules": ["systemd-failed-units", "wireplumber#mic", "pulseaudio", "custom/sunset", "idle_inhibitor", "custom/dnd"] },
+  "group/session": { "orientation": "inherit", "modules": ["tray", "custom/os", "custom/power"] },
 
   // A failed user service (waybar, mako, hyprpaper...): red, names in the
   // tooltip. Hidden when all is well. System units are left out: Silverblue's
