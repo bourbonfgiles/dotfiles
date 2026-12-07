@@ -208,9 +208,10 @@ key(mod .. " + left",  hl.dsp.focus({ direction = "left" }),  "Focus left")
 key(mod .. " + right", hl.dsp.focus({ direction = "right" }), "Focus right")
 hl.bind(mod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + down",  hl.dsp.focus({ direction = "down" }))
-key(win .. " + left",  hl.dsp.window.move({ direction = "left" }),  "Move window left")
-key(win .. " + right", hl.dsp.window.move({ direction = "right" }), "Move window right")
-key(win .. " + up",    hl.dsp.layout("swapwithmaster"),            "Window to the middle")
+-- hypr-snap: a lone window still moves (floats into a side column).
+key(win .. " + left",  hl.dsp.exec_cmd(bin .. "hypr-snap left"),  "Move window left")
+key(win .. " + right", hl.dsp.exec_cmd(bin .. "hypr-snap right"), "Move window right")
+key(win .. " + up",    hl.dsp.exec_cmd(bin .. "hypr-snap up"),    "Window to the middle")
 key(win .. " + down",  hl.dsp.exec_cmd([[hyprctl dispatch "hl.dsp.window.move({ workspace = $(hyprctl -j activeworkspace | jq .id) })"]]), "Pop-out back onto the workspace")
 -- Alt key + 1..0 switches workspace; with Shift it moves the window there.
 for i = 1, 10 do
