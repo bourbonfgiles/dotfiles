@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -uo pipefail
+export PATH=/usr/bin:$PATH
+# conky-gpu util: a 0-100 number for the gauge. conky-gpu: the summary line.
+q=$(nvidia-smi --query-gpu=utilization.gpu,memory.used,memory.total,power.draw --format=csv,noheader,nounits 2>/dev/null) || { echo 0; exit 0; }
+IFS=', ' read -r util used total power <<<"$q"
+[[ ${1:-} == util ]] && { echo "$util"; exit 0; }
+awk -v u="$used" -v t="$total" -v p="$power" 'BEGIN { printf "GPU memory ${color5}%.1f${color} / %.0f GiB   ${color2}%.0f W${color}\n", u / 1024, t / 1024, p }'
