@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -uo pipefail
+export PATH=/usr/bin:$PATH
+# Temperatures by sensor name, not hwmon number (which can change at boot).
+t() { local h; for h in /sys/class/hwmon/hwmon*; do
+  [[ $(cat "$h/name") == "$1" && ( -z ${3:-} || $(readlink -f "$h/device") == *"$3"* ) ]] || continue
+  for l in "$h"/temp*_label; do [[ $(cat "$l") == "$2" ]] && { echo $(( $(cat "${l%_label}_input") / 1000 )); return; }; done
+done; echo '?'; }
+gpu=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | awk '{printf "%.0f", $1}')
+row() { printf '%s${goto 150}${color5}%s°${color}${goto 340}%s${goto 470}${color5}%s°${color}\n' "$@"; }
+row CPU "$(t k10temp Tctl)" GPU "$gpu"
+row "NVMe 0" "$(t nvme Composite nvme0)" "NVMe 1" "$(t nvme Composite nvme1)"
+row Chipset "$(t asusec Chipset)" Board "$(t asusec Motherboard)"

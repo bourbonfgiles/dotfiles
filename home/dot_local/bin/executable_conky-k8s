@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -uo pipefail
+export PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
+# k3d-dev health: nodes, Flux Kustomizations and HelmReleases Ready (green when
+# all are), then pods that aren't healthy or have restarted, worst first.
+k() { timeout 8 kubectl --context k3d-dev get "$@" -o json 2>/dev/null; }
+ready='[.items[] | .status.conditions // [] | map(select(.type == "Ready"))[0].status == "True"]
+  | "\(map(select(.)) | length) \(length)"'
+line() {
+  read -r ok all < <(k "$2" -A | jq -r "$ready")
+  [[ -n ${all:-} ]] || return 1
+  [[ $ok == "$all" ]] && c='${color4}' || c='${color6}'
+  printf '%s${alignr}%s%s/%s${color}\n' "$1" "$c" "$ok" "$all"
+}
+line Nodes nodes || { echo '${color2}k3d-dev not running${color}'; exit 0; }
+line Kustomizations kustomizations.kustomize.toolkit.fluxcd.io
+line HelmReleases helmreleases.helm.toolkit.fluxcd.io
+k pods -A | jq -r '
+  .items[] | select(.status.phase != "Succeeded")
+  | { ns: .metadata.namespace, name: .metadata.name,
+      restarts: ([.status.containerStatuses[]?.restartCount] | add // 0),
+      bad: (.status.phase != "Running" or ([.status.containerStatuses[]?.ready] | all | not)),
+      why: ([.status.containerStatuses[]?.state.waiting.reason // empty][0] // .status.phase) }
+  | select(.bad or .restarts > 0) | [(if .bad then 1 else 0 end), .restarts, .ns, .name, .why] | @tsv' |
+  sort -t$'\t' -k1,1nr -k2,2nr | head -5 |
+  while IFS=$'\t' read -r bad restarts ns name why; do
+    (( bad )) && c='${color6}' || c='${color5}'
+    (( ${#name} > 34 )) && name="${name:0:33}…"
+    printf '${color2}%s/${color}%s${alignr}%s%s ↻%s${color}\n' "$ns" "$name" "$c" "$( ((bad)) && echo "$why " )" "$restarts"
+  done
