@@ -4,7 +4,8 @@ set -eu
 
 key="$HOME/.ssh/id_ed25519"
 if [ ! -f "$key" ]; then
-  mkdir -p -m 700 "$HOME/.ssh"
+  mkdir -p "$HOME/.ssh"
+  chmod 700 "$HOME/.ssh"
   ssh-keygen -t ed25519 -C {{ .git.email | quote }} -f "$key"
   echo "Add this key to https://github.com/settings/keys:"
   cat "$key.pub"
