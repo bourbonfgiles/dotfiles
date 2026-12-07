@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-set -uo pipefail
-export PATH=/usr/bin:$PATH
-# Round trip to the router and to 1.1.1.1. conky-ping net: just the latter, for the graph.
-ms() { ping -nqc1 -W1 "$1" 2>/dev/null | awk -F/ '/^rtt/ {printf "%.1f", $5}'; }
-gw=$(ip route show default | awk '{print $3; exit}')
-[[ ${1:-} == net ]] && { v=$(ms 1.1.1.1); echo "${v:-0}"; exit 0; }
-printf 'Latency   router ${color4}%s${color} ms   internet ${color4}%s${color} ms\n' "$(ms "$gw" || true)" "$(ms 1.1.1.1 || true)"

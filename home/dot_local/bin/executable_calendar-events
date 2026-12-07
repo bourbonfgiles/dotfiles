@@ -1,0 +1,38 @@
+#!/usr/bin/python3 -I
+"""The next 14 days' events as JSON, for the right Quickshell panel, from
+Evolution Data Server (GNOME Calendar's store, so its online accounts and
+colours): a list of {t, allday, colour, title}, sorted by start."""
+import json
+import time
+
+import gi
+gi.require_version('EDataServer', '1.2')
+gi.require_version('ECal', '2.0')
+gi.require_version('ICalGLib', '3.0')
+from gi.repository import ECal, EDataServer  # noqa: E402
+
+DAYS = 14
+
+day0 = int(time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1)))  # midnight today
+events = []
+registry = EDataServer.SourceRegistry.new_sync(None)
+for source in registry.list_enabled(EDataServer.SOURCE_EXTENSION_CALENDAR):
+    colour = (source.get_extension(EDataServer.SOURCE_EXTENSION_CALENDAR).get_color() or '#7e9cd8')
+    try:
+        client = ECal.Client.connect_sync(source, ECal.ClientSourceType.EVENTS, 1, None)  # 1 s: EDS keeps online calendars synced, so read its copy (0 waits forever)
+    except Exception:
+        continue
+
+    def add(comp, start, end, *_):
+        tz = start.get_timezone()
+        t = start.as_timet_with_zone(tz) if tz and not start.is_date() else start.as_timet()
+        if start.is_date():  # all-day dates are local midnight, not UTC
+            t = int(time.mktime((start.get_year(), start.get_month(), start.get_day(), 0, 0, 0, 0, 0, -1)))
+        events.append({'t': t, 'allday': bool(start.is_date()), 'colour': colour.lstrip('#')[:6],
+                       'title': (comp.get_summary() or '(no title)').strip()})
+        return True
+
+    client.generate_instances_sync(day0, day0 + DAYS * 86400, None, add)
+
+events.sort(key=lambda e: (e['t'], not e['allday']))
+print(json.dumps(events))

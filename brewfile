@@ -73,7 +73,6 @@ brew "pipes-sh"
 # Cloud CLIs & scripting
 brew "awscli"
 brew "awscli-local"
-brew "aws-vault"
 brew "iann0036/iamlive/iamlive"
 cask "azure-cli"
 brew "azure/kubelogin/kubelogin"

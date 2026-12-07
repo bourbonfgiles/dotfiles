@@ -1,0 +1,11 @@
+# Albert, the launcher, for Hyprland (GNOME starts it from autostart instead).
+[Unit]
+Description=Albert launcher
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/albert
+Restart=on-failure
+Slice=app.slice

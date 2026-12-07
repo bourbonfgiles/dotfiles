@@ -7,7 +7,7 @@ name = {{ .name | quote }}
 email = {{ .email | quote }}
 {{- end }}
 {{- /* Machine-only data, kept out of Git and kept by init: the weather town
-       (waybar-weather), and a palette picked with `theme` when it isn't the
+       (the Quickshell panel), and a palette picked with `theme` when it isn't the
        repo's default. */ -}}
 {{- with dig "weather" "location" "" . }}
 

@@ -1,0 +1,2 @@
+{{/* The weather town, from [data.weather] in the machine's chezmoi.toml, kept out of Git. */ -}}
+{{ dig "weather" "location" "" . | toJson }}
