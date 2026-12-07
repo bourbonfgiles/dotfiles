@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
-# Waybar night light (hyprsunset). hyprsunset can't report its temperature, so
+# The bar's night light (hyprsunset). hyprsunset can't report its temperature, so
 # the last one set is kept in $XDG_RUNTIME_DIR. Profiles in hypr/hyprsunset.conf
 # call "day" and "night" when they switch; click toggles, scroll warms/cools.
-# Each change refreshes the bar (signal 10).
 set -euo pipefail
 export PATH=/usr/bin:$PATH
-state=$XDG_RUNTIME_DIR/waybar-sunset night=4500 min=2500 max=6000 step=250
+state=$XDG_RUNTIME_DIR/bar-sunset night=4500 min=2500 max=6000 step=250
 
-refresh() { pkill -RTMIN+10 waybar || true; }
-set_temp() { hyprctl -q hyprsunset temperature "$1"; echo "$1" >"$state"; refresh; }
+set_temp() { hyprctl -q hyprsunset temperature "$1"; echo "$1" >"$state"; }
 current() {
   [[ -f $state ]] && { cat "$state"; return; }
   local h=$((10#$(date +%H)))
@@ -16,11 +14,11 @@ current() {
 }
 
 case ${1:-} in
-  day) echo off >"$state"; refresh; exit 0 ;;
-  night) echo "$night" >"$state"; refresh; exit 0 ;;
+  day) echo off >"$state"; exit 0 ;;
+  night) echo "$night" >"$state"; exit 0 ;;
   toggle)
     if [[ $(current) == off ]]; then set_temp "$night"
-    else hyprctl -q hyprsunset identity; echo off >"$state"; refresh; fi
+    else hyprctl -q hyprsunset identity; echo off >"$state"; fi
     exit 0 ;;
   warmer | cooler)
     t=$(current); [[ $t == off ]] && t=$max

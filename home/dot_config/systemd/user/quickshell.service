@@ -1,0 +1,11 @@
+# The desktop panels either side (quickshell/), for Hyprland.
+[Unit]
+Description=Quickshell desktop panels
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/qs
+Restart=on-failure
+Slice=app.slice

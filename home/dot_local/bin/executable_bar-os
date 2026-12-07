@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Waybar OS image: hidden while the booted image is the newest. Shows while uupd
+# The bar's OS image: hidden while the booted image is the newest. Shows while uupd
 # is updating, then once an image is staged (reboot to apply). rpm-ostree, not
 # bootc, because bootc status needs root.
 set -euo pipefail

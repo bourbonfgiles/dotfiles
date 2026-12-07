@@ -1,0 +1,54 @@
+---
+# Renders every template, as chezmoi would on a fresh machine with no local
+# data, on Linux and macOS, then shellchecks the rendered scripts (warnings and
+# errors; style notes don't fail it).
+name: Check
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Render and lint (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install chezmoi
+        run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+
+      # An empty destination: some templates look at what is already there.
+      - name: Render every template
+        run: |
+          set -euxo pipefail
+          out=$RUNNER_TEMP/render
+          mkdir -p "$out/home" "$out/files"
+          : > "$out/empty.toml"
+          "$HOME/.local/bin/chezmoi" --source . --config "$out/empty.toml" \
+            --destination "$out/home" archive --output "$out/home.tar"
+          tar -xmf "$out/home.tar" -C "$out/files"
+
+      - name: Shellcheck the scripts
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/render/files"
+          mapfile -t scripts < <(grep -rlI -E '^#!(/usr/bin/env (ba)?sh|/(usr/)?bin/(ba)?sh)' .)
+          echo "${#scripts[@]} scripts"
+          shellcheck --severity=warning "${scripts[@]}"

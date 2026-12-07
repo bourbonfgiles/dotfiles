@@ -1,9 +1,11 @@
-# History
+# History: effectively unlimited, searched with fzf's Ctrl+R. Each command keeps
+# its date (`history -i` shows them) and only its latest use.
 HISTFILE="$HOME/.zsh_history"
-HISTSIZE=20000
-SAVEHIST=20000
+HISTSIZE=1000000
+SAVEHIST=1000000
 HISTORY_IGNORE='(cps*|cpe*|history|ll|ls|z|exit|k9s)'
-setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+setopt EXTENDED_HISTORY SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_SAVE_NO_DUPS
+setopt HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 
 # Keys
 # zsh binds none of these, so Delete prints "~". Both cursor-key modes are covered.
@@ -109,6 +111,9 @@ fi
 
 # tenv
 export TENV_AUTO_INSTALL=true
+
+# Granted: assume sets AWS credentials in this shell, so it must be sourced.
+command -v assume >/dev/null && alias assume='source assume'
 
 # sops: age key from the login keyring, never a file. One command, no pipes:
 # sops doesn't run it in a shell.
