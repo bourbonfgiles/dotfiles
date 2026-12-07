@@ -7,7 +7,7 @@ local terminal = "ghostty"
 local mod      = "SUPER" -- the physical left Alt key (kb_options swaps them)
 local win      = "ALT"   -- the physical Win key
 
-hl.monitor({ output = "HDMI-A-1", mode = "5120x1440@165", position = "0x0", scale = 1 })
+hl.monitor({ output = "HDMI-A-1", mode = "5120x1440@240", position = "0x0", scale = 1 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 -- NVIDIA: hardware video decoding, and its GL for Xwayland apps.
@@ -17,27 +17,32 @@ hl.env("NVD_BACKEND", "direct")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
--- The session's daemons as systemd user units, so a crash restarts them and
--- `systemctl --user --failed` (and the bar) shows what's broken. Started from
--- here, not enabled, so none of them start in GNOME. Waybar needs Hyprland's
--- instance signature, which systemd doesn't have until it's imported. Waybar
--- (Requisite=graphical-session.target) fails if started before GDM brings the
--- target up, so wait for it.
--- oo7-daemon: the keyring (Secret Service), which GNOME's session starts and
--- Hyprland doesn't; GDM hands it the login password for 120 s to unlock it.
--- polkit agent: password prompts. hypridle: lock and screen off. hyprpaper:
--- wallpaper. waybar: top bar. mako: notifications.
+-- Screen capture only for these; anything else asks first (Hyprland's prompt),
+-- so no Wayland client can read the screen unseen. Flatpaks capture through
+-- the portal, which shows its own picker. No plugins. Read at startup only:
+-- log out and back in after changing these.
+hl.config({ ecosystem = { enforce_permissions = true } })
+for _, bin in ipairs({
+    "/usr/bin/grim",                           -- screenshot
+    "/usr/bin/hyprpicker",                     -- colour picker
+    "/usr/bin/hyprlock",                       -- lock screen background
+    "/usr/libexec/xdg-desktop-portal-hyprland", -- screen sharing
+}) do
+    hl.permission({ binary = bin, type = "screencopy", mode = "allow" })
+end
+hl.permission({ binary = ".*", type = "plugin", mode = "deny" })
+
+-- The session's daemons are systemd user units, so a crash restarts them and
+-- `systemctl --user --failed` (and the bar) shows what's broken. Hyprland's
+-- hyprland-session.target wants them all (systemd/user/hyprland-session.target.d)
+-- and stops them at logout; nothing is enabled, so none start in GNOME. They
+-- need Hyprland's instance signature, which systemd doesn't have until it's
+-- imported, and units that require graphical-session.target fail if started
+-- before GDM brings it up, so wait for it.
 hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE && "
         .. "until systemctl --user -q is-active graphical-session.target; do sleep 0.2; done && "
-        .. "systemctl --user start oo7-daemon hyprpolkitagent hypridle hyprpaper waybar mako")
-    hl.exec_cmd("hyprsunset")                   -- night light, hypr/hyprsunset.conf
-    hl.exec_cmd("albert")                       -- launcher; GNOME starts it via autostart
-    -- Desktop panels either side (conky/), and the right one's visualiser feed.
-    hl.exec_cmd("~/.local/bin/conky-cava")
-    for _, panel in ipairs({ "left", "right" }) do
-        hl.exec_cmd("conky -c ~/.config/conky/" .. panel .. ".conf")
-    end
+        .. "systemctl --user start hyprland-session.target")
 end)
 
 hl.config({
@@ -45,6 +50,9 @@ hl.config({
         gaps_in     = {{ .theme.gap }},
         gaps_out    = {{ .theme.gap_outer }},
         border_size = 3,
+        -- Lets a window with the immediate rule (StarCraft II) skip vsync when
+        -- it is fullscreen, for lower input latency.
+        allow_tearing = true,
         col = {
             -- The palette's bright blue, violet and gold, turned by the
             -- borderangle animation below; blue at both ends so it loops cleanly.
@@ -76,6 +84,8 @@ hl.config({
     },
     misc = {
         force_default_wallpaper = 0,
+        -- Variable refresh for fullscreen windows only (games); the desktop stays fixed.
+        vrr                     = 2,
         disable_hyprland_logo   = true,
         background_color        = "rgb({{ trimPrefix "#" $p.bg }})",
         -- Off: a window asking for attention (a finished job in another
@@ -88,8 +98,8 @@ hl.config({
         kb_layout    = "gb",
         -- Left Alt and Super swapped, Mac-style: the thumb key is mod.
         kb_options   = "altwin:swap_lalt_lwin",
-        repeat_delay = 200,
-        repeat_rate  = 125,
+        repeat_delay = 175, -- ms: short for SC2 (corrosive bile and so on)
+        repeat_rate  = 150, -- per second
         follow_mouse = 1,
     },
 })
@@ -131,13 +141,14 @@ hl.animation({ leaf = "workspaces",       enabled = true, speed = 3,   bezier = 
 hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 3, bezier = "easeOutQuint", style = "slidevert" })
 hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slidefadevert -100%" })
 
--- Pop-outs: a special workspace per app, centred, 60% wide and 80% high (gaps
--- inside the 1400 px below the 40 px bar). The key pops the app out, starting
--- it if needed, then shows or hides it; opened any other way the app tiles as
--- usual. Monocle, so a second window stacks instead of splitting.
-local popout_gaps = { top = 140, right = 1024, bottom = 140, left = 1024 }
-local function popout(name, combo, class, cmd, desc)
-    hl.workspace_rule({ workspace = "special:" .. name, layout = "monocle", gaps_out = popout_gaps })
+-- Pop-outs: a special workspace per app. They fill the space between the side
+-- panels like any window, since the panels reserve their own (quickshell/,
+-- theme.panel in .chezmoidata.toml). The key pops the app out, starting it if
+-- needed, then shows or hides it; opened any other way the app tiles as usual.
+-- Monocle, so a second window stacks instead of splitting (except where a
+-- pop-out asks for dwindle).
+local function popout(name, combo, class, cmd, desc, layout)
+    hl.workspace_rule({ workspace = "special:" .. name, layout = layout or "monocle" })
     key(combo, hl.dsp.exec_cmd(bin .. "hypr-dropdown " .. name .. " " .. class .. " " .. cmd), desc)
 end
 
@@ -147,23 +158,38 @@ hl.workspace_rule({
     workspace        = "special:dropdown",
     on_created_empty = "sh -c '" .. terminal .. " & exec " .. terminal .. "'",
     layout           = "dwindle",
-    gaps_out         = popout_gaps,
 })
 key(mod .. " + grave", hl.dsp.workspace.toggle_special("dropdown"), "Terminals (quake)")
 
 -- Apps on the Alt key, by initial; Win key is for moving windows.
 popout("zen",      mod .. " + B", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)")
-popout("neovide",  mod .. " + N", "neovide",             "flatpak run dev.neovide.neovide",          "Neovide")
 popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
-popout("spotify",  mod .. " + M", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
-popout("office",   mod .. " + O", "ONLYOFFICE",          "flatpak run org.onlyoffice.desktopeditors", "ONLYOFFICE")
+popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
+-- ONLYOFFICE opens each document in its own window (Settings, Open file: in a
+-- new window), so they split side by side here instead of stacking.
+popout("office",   mod .. " + O", "ONLYOFFICE",          "flatpak run org.onlyoffice.desktopeditors", "ONLYOFFICE", "dwindle")
+hl.window_rule({ -- however it was opened (Files, a link), so documents always pair up there
+    name      = "office-popout",
+    match     = { class = "^ONLYOFFICE$" },
+    workspace = "special:office",
+})
 popout("calendar", mod .. " + C", "org.gnome.Calendar",  "flatpak run org.gnome.Calendar",           "Calendar (or click the clock)")
-popout("signal",   mod .. " + S", "org.signal.Signal",   "flatpak run org.signal.Signal",            "Signal")
-popout("whatsapp", mod .. " + W", "com.rtosta.zapzap",   "flatpak run com.rtosta.zapzap",            "WhatsApp (ZapZap)")
--- sofka in its own Ghostty class, apart from the terminals; $SHELL (brew's
--- zsh) -i for brew's PATH: kubectl, editor.
-popout("sofka",    mod .. " + K", "ghostty.sofka",       "ghostty --class=ghostty.sofka --gtk-single-instance=false -e $SHELL -ic sofka", "sofka (or click the kube context)")
--- The full cava visualizer, themed by cava/config; click the bar's spectrum too.
+-- Messaging: Signal and WhatsApp (ZapZap) side by side, Signal on the left.
+hl.workspace_rule({ workspace = "special:messaging", layout = "dwindle" })
+key(mod .. " + M", hl.dsp.exec_cmd(bin .. "hypr-dropdown messaging org.signal.Signal flatpak run org.signal.Signal"
+    .. " -- com.rtosta.zapzap flatpak run com.rtosta.zapzap"), "Messaging (Signal and WhatsApp)")
+-- Gaming: Discord and Steam side by side, Discord on the left. Games
+-- themselves still open as usual (StarCraft II on workspace 3).
+hl.workspace_rule({ workspace = "special:gaming", layout = "dwindle" })
+key(mod .. " + G", hl.dsp.exec_cmd(bin .. "hypr-dropdown gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam"), "Gaming: Discord and Steam")
+-- Work: Neovide and sofka side by side, Neovide on the left. sofka in its own
+-- Ghostty class, apart from the terminals; $SHELL (brew's zsh) -i for brew's
+-- PATH: kubectl, editor.
+hl.workspace_rule({ workspace = "special:work", layout = "dwindle" })
+key(mod .. " + W", hl.dsp.exec_cmd(bin .. "hypr-dropdown work neovide flatpak run dev.neovide.neovide"
+    .. " -- ghostty.sofka ghostty --class=ghostty.sofka --gtk-single-instance=false -e $SHELL -ic sofka"),
+    "Work: Neovide and sofka (or click the kube context)")
+-- The full cava visualizer, themed by cava/config.
 popout("cava",     mod .. " + A", "ghostty.cava",       "ghostty --class=ghostty.cava --gtk-single-instance=false -e $SHELL -ic cava", "Visualizer (cava)")
 -- The cheat sheet: every described bind, live from Hyprland. Any key closes it.
 popout("keys",     win .. " + slash", "ghostty.keys",   "ghostty --class=ghostty.keys --gtk-single-instance=false -e " .. bin .. "hypr-keys", "This cheat sheet")
@@ -183,20 +209,42 @@ hl.window_rule({
     opacity = 0.80,
 })
 
+-- hyprpaper and the Quickshell panels share the background layer, and hyprpaper
+-- otherwise draws over the panels. A higher order draws first, underneath.
+hl.layer_rule({
+    name  = "wallpaper-under",
+    match = { namespace = "^hyprpaper$" },
+    order = 10,
+})
+
 -- Frosted glass behind the bar's pills; the clear gaps between them stay clear.
 hl.layer_rule({
-    name         = "waybar-blur",
-    match        = { namespace = "^waybar$" },
+    name         = "bar-blur",
+    match        = { namespace = "^quickshell-bar$" },
     blur         = true,
     ignore_alpha = 0.2,
 })
 
--- StarCraft II (Battle.net under Proton) alone on workspace 10 (Alt key + 0),
+-- StarCraft II (Battle.net under Proton) alone on workspace 3 (Alt key + 3),
 -- so nothing else there can take focus and drop it out of fullscreen.
 hl.window_rule({
     name      = "starcraft2",
     match     = { class = "^steam_app_\\d+$", title = "^StarCraft II$" },
-    workspace = "10",
+    workspace = "3",
+    immediate = true, -- tears instead of waiting for vsync (general.allow_tearing)
+    -- Windowed fullscreen, so the panels stay in view: SC2 can't do 32:9 and
+    -- opens 2560x1440 in the middle, so keep the pointer in it (SC2's own
+    -- confine option doesn't work under Wine) and the screen awake.
+    confine_pointer = true,
+    idle_inhibit    = "focus",
+})
+
+-- No idle lock or screen-off while any window is fullscreen: a game or a
+-- video doesn't count as activity to hypridle.
+hl.window_rule({
+    name         = "fullscreen-awake",
+    match        = { class = ".*" },
+    idle_inhibit = "fullscreen",
 })
 
 -- Albert floats, centred, and keeps focus: opened over the dropdown it would

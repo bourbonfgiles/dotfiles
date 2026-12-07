@@ -21,6 +21,12 @@ radius = 12
 # Hyprland wallpaper (hyprpaper) and lock screen (hyprlock): os_build's
 # synthwave, which GDM's login screen also shows.
 wallpaper = "/usr/share/backgrounds/os_build/synthwave.png"
+# Hyprland's desktop panels (Quickshell), either side, in px: width, distance
+# from the screen edge, and the gap between a panel and the windows beside it
+# (the panels reserve their space, so Hyprland tiles between them).
+panel = { width = 696, edge = 30, popout_gap = 20 }
+# The top bar, in px: its height and the space above it.
+bar = { height = 34, margin = 6 }
 
 # Roles, not hues, so templates never care which palette is active:
 # bg_dim < bg < surface < overlay are the dark layers; muted is borders and

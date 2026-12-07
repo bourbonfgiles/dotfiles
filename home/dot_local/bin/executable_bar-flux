@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Waybar: is the current context's cluster up, and are its Flux Kustomizations
+# The bar: is the current context's cluster up, and are its Flux Kustomizations
 # and HelmReleases Ready? Read-only; short timeouts so a dead cluster is quick.
 set -euo pipefail
 export PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH

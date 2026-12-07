@@ -1,6 +1,10 @@
 {{- $p := index .palettes .theme.palette -}}
-; {{ $p.name }}, generated from .chezmoidata.toml. Only colours: every other
-; setting is cava's default.
+; {{ $p.name }}, generated from .chezmoidata.toml. Colours and the frame rate:
+; every other setting is cava's default.
+
+[general]
+; The monitor's refresh rate, not cava's default 60.
+framerate = 165
 
 [color]
 ; Bottom to top: the quiet palette colours, then the loud one at the peaks.

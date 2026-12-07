@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Waybar: the current kube context and namespace. Local clusters (k3d, kind)
+# The bar: the current kube context and namespace. Local clusters (k3d, kind)
 # are green; anything else, such as EKS, is red. Reads kubeconfig only.
 set -euo pipefail
 export PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
