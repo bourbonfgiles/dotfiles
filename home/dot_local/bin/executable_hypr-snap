@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# hypr-snap left|right|up: Win + arrow. With other tiled windows the layout
+# moves the window (up: to the middle). Alone, the layout keeps it in the
+# middle, so left/right float it into that side's column instead; up, or the
+# arrow back towards the middle, tiles it again. Pop-outs keep the layout's moves.
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+d() { hyprctl dispatch "$1" >/dev/null; }
+dir=$1
+
+w=$(hyprctl -j activewindow)
+[[ $(jq -r '.address // empty' <<<"$w") ]] || exit 0
+read -r addr ws mon floating x width < <(jq -r '[.address, .workspace.id, .monitor, .floating, .at[0], .size[0]] | @tsv' <<<"$w")
+tiled=$(hyprctl -j clients | jq --argjson ws "$ws" '[.[] | select(.workspace.id == $ws and (.floating | not))] | length')
+win="window = 'address:$addr'"
+
+layout_move() {
+  if [[ $dir == up ]]; then d 'hl.dsp.layout("swapwithmaster")'
+  else d "hl.dsp.window.move({ direction = '$dir' })"; fi
+}
+
+# Pop-outs and the dropdown (special workspaces), and tiled windows with company.
+if (( ws < 0 )) || { [[ $floating == false ]] && (( tiled > 1 )); }; then
+  layout_move
+  exit 0
+fi
+
+read -r mx my mw mh rl rt rr rb < <(hyprctl -j monitors |
+  jq -r --argjson id "$mon" '.[] | select(.id == $id) | [.x, .y, .width, .height, .reserved[]] | @tsv')
+opt() { hyprctl -j getoption "$1" | jq -r '.int // .float // (.css | split(" ")[0])'; }
+go=$(opt general:gaps_out) gi=$(opt general:gaps_in) b=$(opt general:border_size)
+mfact=$(opt master:mfact)
+# The usable area, then a side column as the layout would draw it.
+ux=$((mx + rl + go)) uy=$((my + rt + go))
+uw=$((mw - rl - rr - 2 * go)) uh=$((mh - rt - rb - 2 * go))
+side=$(jq -n "$uw * (1 - $mfact) / 2 | floor")
+cw=$((side - gi - 2 * b)) ch=$((uh - 2 * b)) cy=$((uy + b))
+left_x=$((ux + b)) right_x=$((ux + uw - side + gi + b))
+
+if [[ $floating == true ]]; then
+  # Back towards the middle (or up): tile again. Otherwise snap to that side.
+  centre=$((x + width / 2)) mid=$((mx + mw / 2))
+  if [[ $dir == up ]] || { [[ $dir == right ]] && (( centre < mid )); } ||
+     { [[ $dir == left ]] && (( centre > mid )); }; then
+    d "hl.dsp.window.float({ action = 'disable', $win })"
+    exit 0
+  fi
+elif [[ $dir == up ]]; then
+  exit 0 # alone and tiled: already in the middle
+fi
+
+[[ $dir == left ]] && cx=$left_x || cx=$right_x
+d "hl.dsp.window.float({ action = 'enable', $win })"
+d "hl.dsp.window.resize({ x = $cw, y = $ch, $win })"
+d "hl.dsp.window.move({ x = $cx, y = $cy, $win })"

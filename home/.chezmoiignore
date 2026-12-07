@@ -21,6 +21,7 @@
 .local/bin/hypr-exit
 .local/bin/hypr-keys
 .local/bin/hypr-alttab
+.local/bin/hypr-snap
 .local/bin/screenshot
 .config/systemd/user/ibus-portal.service.d
 .config/systemd/user/hyprpaper.service

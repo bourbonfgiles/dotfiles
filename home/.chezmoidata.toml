@@ -18,8 +18,9 @@ font_size = { linux = 10, darwin = 13 }
 gap = 5
 gap_outer = 10
 radius = 12
-# Hyprland wallpaper (hyprpaper) and lock screen: GNOME's own, so both match.
-wallpaper = "/usr/share/backgrounds/gnome/adwaita-d.jxl"
+# Hyprland wallpaper (hyprpaper) and lock screen (hyprlock): os_build's
+# synthwave, which GDM's login screen also shows.
+wallpaper = "/usr/share/backgrounds/os_build/synthwave.png"
 
 # Roles, not hues, so templates never care which palette is active:
 # bg_dim < bg < surface < overlay are the dark layers; muted is borders and
