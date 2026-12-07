@@ -18,7 +18,7 @@ One chezmoi setup for macOS and Fedora Silverblue (the [os_build](https://github
 - **kubectl plugins** → `30-krew` installs `access-matrix` and `rbac-tool` for reading RBAC from the terminal.
 - **Linux system config** → the [os_build](https://github.com/bourbonfgiles/os_build) image: DNS over TLS, and k3d's rootful `podman.socket`, logging and `kube.internal` DNS. dotfiles writes `$HOME` there, plus two sudo steps: `70-login-shell` adds brew's zsh to `/etc/shells` and runs `chsh`, and `80-dns` sets wired connections to ignore DHCP DNS (`nmcli`, `resolvectl revert`).
 - **GNOME desktop** → Dash to Dock + Tiling Shell on Linux from `dconf/`, pinned apps, tray icons (AppIndicator), no suspend on AC (the KVM keyboard dies after resume); Hammerspoon on macOS.
-- **Hyprland** → a second session beside GNOME, installed by os_build. `~/.config/hypr/` (`hyprland.lua`, `hypridle.conf`, `hyprlock.conf`) and `~/.config/waybar/` are a small themed starting point: GNOME's keys where there's an equivalent (Albert on Super+Space, dropdown Ghostty on Alt+`), waybar in place of Dash to Dock, Space Bar and the tray.
+- **Hyprland** → a second session beside GNOME, installed by os_build. `~/.config/hypr/` (`hyprland.lua`, `hypridle.conf`, `hyprlock.conf`) and `~/.config/quickshell/` (the top bar and the desktop panels either side) are themed from `.chezmoidata.toml`: GNOME's keys where there's an equivalent (Albert on Super+Space, dropdown Ghostty on Alt+`), the bar in place of Dash to Dock, Space Bar and the tray.
 - **Theme** → one palette in `home/.chezmoidata.toml` colours the terminal, TUIs, Neovim, GNOME and Zen. See [Theme](#theme).
 
 Flatpak **overrides** are applied by chezmoi under `~/.local/share/flatpak/overrides/`.

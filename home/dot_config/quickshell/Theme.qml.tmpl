@@ -1,0 +1,66 @@
+{{- $p := index .palettes .theme.palette -}}
+pragma Singleton
+import Quickshell
+import Quickshell.Io
+import QtQuick
+
+// {{ $p.name }} and the panel sizes, from .chezmoidata.toml; plus the shared formatters.
+Singleton {
+    readonly property color bg: "#cc{{ trimPrefix "#" $p.bg_dim }}" // bg_dim at 80%
+    readonly property color fg: "{{ $p.fg }}"
+    readonly property color blue: "{{ $p.blue }}"      // headings, keys
+    readonly property color muted: "{{ $p.comment }}"  // labels, rules
+    readonly property color purple: "{{ $p.purple }}"  // bars
+    readonly property color green: "{{ $p.green }}"    // healthy
+    readonly property color yellow: "{{ $p.yellow }}"  // values
+    readonly property color red: "{{ $p.red }}"        // unhealthy
+    readonly property color aqua: "{{ $p.aqua }}"
+    readonly property color orange: "{{ $p.orange }}"
+    // The bar's pills and flyouts.
+    readonly property color pill: "#bf{{ trimPrefix "#" $p.bg }}" // bg at 75%
+    readonly property color solid: "{{ $p.bg }}"
+    readonly property color overlay: "{{ $p.overlay }}"     // borders
+    readonly property color surface: "{{ $p.surface }}"     // hover
+    readonly property color dim: "{{ $p.muted }}"           // off
+    readonly property color accent: "{{ $p.accent }}"
+    readonly property color warn: "{{ $p.warn }}"
+    readonly property color bright: "{{ $p.fg_bright }}"
+    readonly property int radius: {{ .theme.radius }}
+    readonly property string mono: "{{ .theme.font }}"
+    readonly property string ui: "{{ .theme.ui_font }}"
+    readonly property real size: 11 // points
+
+    // Each panel's size and place.
+    readonly property int panelWidth: {{ .theme.panel.width }}
+    readonly property int panelEdge: {{ .theme.panel.edge }}
+    readonly property int gapOuter: {{ .theme.gap_outer }}
+    // The bar (Bar.qml); the panels start below it.
+    readonly property int barHeight: {{ .theme.bar.height }}
+    readonly property int barMargin: {{ .theme.bar.margin }}
+    readonly property int barZone: barHeight + barMargin
+    // Space reserved beside each panel, so Hyprland tiles windows between them,
+    // popout_gap from the panel (its own gaps_out supplies gap_outer of that).
+    readonly property int panelZone: panelWidth + {{ .theme.panel.popout_gap }} - gapOuter
+
+    // Inside the test toolbox, host-only tools (nvidia-smi) go through flatpak-spawn.
+    // --watch-bus ends them when Quickshell exits.
+    readonly property var host: Quickshell.env("TOOLBOX_PATH") ? ["flatpak-spawn", "--host", "--watch-bus"] : []
+
+    // Starts an app or command from the bar in its own systemd scope, so
+    // restarting Quickshell doesn't take the app down with it.
+    function run(cmd) {
+        Quickshell.execDetached((Quickshell.env("TOOLBOX_PATH") ? ["flatpak-spawn", "--host"] : []).concat(
+            ["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice", "sh", "-c", cmd]))
+    }
+
+    function glyph(cp) { return String.fromCodePoint(cp) }
+
+    // Three significant figures, binary units: 0B, 3.29KiB, 62.7GiB, 246GiB.
+    function bytes(b) {
+        const u = ["B", "KiB", "MiB", "GiB", "TiB"];
+        let i = 0;
+        while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
+        if (i === 0) return Math.round(b) + "B";
+        return b.toFixed(b >= 100 ? 0 : b >= 10 ? 1 : 2) + u[i];
+    }
+}

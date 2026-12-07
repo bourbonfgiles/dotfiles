@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
-# Waybar do-not-disturb: mako's do-not-disturb mode (mako/config hides
-# notifications in it). "toggle" flips it and refreshes the bar (signal 9).
+# The bar's do-not-disturb: mako's do-not-disturb mode (mako/config hides
+# notifications in it). "toggle" flips it.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
 
 if [[ ${1:-} == toggle ]]; then
   makoctl mode -t do-not-disturb >/dev/null
-  pkill -RTMIN+9 waybar || true
   exit 0
 fi
 
-if makoctl mode | grep -qx do-not-disturb; then
+if grep -qx do-not-disturb <<<"$(makoctl mode)"; then
   printf '{"text": "%s", "tooltip": "Do not disturb: on", "class": "on"}\n' "$(printf '\uf1f6')"
 else
   printf '{"text": "%s", "tooltip": "Notifications on\\nRight-click: dismiss all", "class": "off"}\n' "$(printf '\uf0f3')"

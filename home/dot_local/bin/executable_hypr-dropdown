@@ -1,39 +1,48 @@
 #!/usr/bin/env bash
-# hypr-dropdown NAME CLASS CMD...: the pop-out shortcut for an app. With a CLASS
-# window in special:NAME it shows or hides it; with one on a workspace it pops
-# the most recently used out; with none it starts CMD and pops that out.
-# Windows opened any other way (Albert, links) tile as usual.
+# hypr-dropdown NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
+# app, or for several side by side (one CLASS CMD... per app, split by --).
+# With any of their windows in special:NAME it shows or hides it; otherwise it
+# pops each app's most recently used window out, starting the apps that have
+# none, in the order given. Windows opened any other way (Albert, links) tile
+# as usual.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
-name=$1 class=$2
-shift 2
+name=$1
+shift
+
+classes=() cmds=() app=()
+add() { classes+=("${app[0]}"); cmds+=("$(printf '%q ' "${app[@]:1}")"); app=(); }
+for a in "$@"; do
+  if [[ $a == -- ]]; then add; else app+=("$a"); fi
+done
+add
 
 d() { hyprctl dispatch "$1" >/dev/null; }
-show() { [[ $shown == "special:$name" ]] || d "hl.dsp.workspace.toggle_special(\"$name\")"; }
-popout() {
-  d "hl.dsp.window.move({ workspace = \"special:$name\", window = \"address:$1\", follow = false })"
-  show
-  d "hl.dsp.focus({ window = \"address:$1\" })"
-}
-windows() { hyprctl -j clients | jq -r --arg c "$class" --arg w "special:$name" "$1"; }
+toggle() { d "hl.dsp.workspace.toggle_special(\"$name\")"; }
+move() { d "hl.dsp.window.move({ workspace = \"special:$name\", window = \"address:$1\", follow = false })"; }
+windows() { hyprctl -j clients | jq -r --arg c "$1" --arg w "special:$name" "$2"; }
+latest() { windows "$1" '[.[] | select(.class == $c)] | sort_by(.focusHistoryID) | .[0].address // empty'; }
+
+for c in "${classes[@]}"; do
+  inside=$(windows "$c" '[.[] | select(.class == $c and .workspace.name == $w)] | length')
+  if ((inside > 0)); then toggle; exit; fi
+done
+
+# Start the missing apps together, then move every window in order, so the
+# first app lands on the left.
+for i in "${!classes[@]}"; do
+  [[ -n $(latest "${classes[i]}") ]] || setsid -f sh -c "exec ${cmds[i]}" >/dev/null 2>&1 </dev/null
+done
+moved=
+for c in "${classes[@]}"; do
+  for _ in $(seq 150); do
+    w=$(latest "$c")
+    [[ -z $w ]] || { move "$w"; moved=$w; break; }
+    sleep 0.2
+  done
+done
+[[ -n $moved ]] || exit 1
 
 shown=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
-inside=$(windows '[.[] | select(.class == $c and .workspace.name == $w)] | length')
-if ((inside > 0)); then
-  d "hl.dsp.workspace.toggle_special(\"$name\")"
-  exit
-fi
-
-out=$(windows '[.[] | select(.class == $c)] | sort_by(.focusHistoryID) | .[0].address // empty')
-if [[ -n $out ]]; then
-  popout "$out"
-  exit
-fi
-
-setsid -f "$@" >/dev/null 2>&1 </dev/null
-for _ in $(seq 150); do
-  sleep 0.2
-  out=$(windows '[.[] | select(.class == $c)] | .[0].address // empty')
-  [[ -z $out ]] || { popout "$out"; exit; }
-done
-exit 1
+[[ $shown == "special:$name" ]] || toggle
+d "hl.dsp.focus({ window = \"address:$moved\" })"

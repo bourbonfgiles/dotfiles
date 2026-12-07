@@ -34,7 +34,7 @@ if ! chezmoi apply --no-tty >"$log" 2>&1; then
 fi
 
 hyprctl reload >/dev/null
-systemctl --user reload-or-restart waybar mako
+systemctl --user reload-or-restart mako quickshell
 pkill -USR2 -x ghostty || true
 notify-send -a theme "Now $(chezmoi data | jq -r --arg p "$1" '.palettes[$p].name')" \
   "Neovim, Zen, Spotify and GTK apps change when reopened."

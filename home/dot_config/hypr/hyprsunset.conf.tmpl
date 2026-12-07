@@ -1,13 +1,13 @@
 # Night light: warm from 21:00, off from 07:00. Each switch tells the bar
-# (waybar-sunset keeps 4500 and these times too).
+# (bar-sunset keeps 4500 and these times too).
 profile {
     time = 7:00
     identity = true
-    on-switch = {{ .chezmoi.homeDir }}/.local/bin/waybar-sunset day
+    on-switch = {{ .chezmoi.homeDir }}/.local/bin/bar-sunset day
 }
 
 profile {
     time = 21:00
     temperature = 4500
-    on-switch = {{ .chezmoi.homeDir }}/.local/bin/waybar-sunset night
+    on-switch = {{ .chezmoi.homeDir }}/.local/bin/bar-sunset night
 }
