@@ -8,6 +8,8 @@ phase 0:00 Opening | Drone every larva | Overlords: your natural, then theirs | 
 phase 2:30 Early game | 3 bases, drone hard | Roaches, not banes, vs Protoss | Spore only if you see Stargate
 2:30 scout Ling at natural: Stargate or Twilight?
 2:30 read Cannons near your natural | hatch elsewhere; ravagers
+3:00 read Contained by cannons | macro hatch in main, 6 ravagers
+4:00 read Cannon rush broken | spores, Overseer: Stargate or DTs next
 2:43 tech 3rd hatch, 3rd queen, 2 overlords
 3:00 eco Drones 32
 3:20 tech 4th queen; drones back to gas
