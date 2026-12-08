@@ -1,13 +1,16 @@
 title: ZvZ
-phase 0:00 Opening | Drone, queens home early | Overlord to their natural | Lings by 1:40 = 12 pool
-1:20 read Early lings | pull drones, queens, spine
+phase 0:00 Opening | Assume early pool until you see otherwise | Overlord to their natural | Ling scout as soon as you have lings
+0:50 scout Overlord or drone: pool started? Natural hatch?
+1:00 read Pool before hatch, no natural | 12 pool: your pool now, cancel hatch
+1:20 read Gas and pool, no hatch | 13/12 banes: spine, queens, wall
+1:40 read Lings on the map at 1:40 | pull drones, queens, spine
 2:00 eco Drones 16 (pro 18), queens 2
-phase 2:00 Early game | Match their lings | Scout their wall | Compare drones at 3:50
-2:00 scout Lings: Baneling Nest? Roach Warren?
-2:30 read Baneling Nest | spine, queens, own banes
-3:00 eco Drones 24 (pro 28)
-3:30 read Roach Warren, few drones | roaches, spines
-3:30 eco Queens 4
+phase 2:00 Early game | Ling speed first, match their lings | Spine at the natural if unsure | Never send drones to a lost base
+2:00 scout Ling at their natural: drones? Bane Nest?
+2:30 read Baneling Nest | spine, own banes, split drones
+2:30 read Low drone count, lots of lings | all-in: drones mine, spines
+3:00 eco Drones 24 (pro 28), queens 4
+3:30 read Roach Warren, 1 base | roach rush: spines, own roaches
 3:50 scout Ling at their 3rd: fewer drones = all-in
 4:00 eco Drones 38 (pro 45)
 phase 5:00 Mid game | Roach-ravager or mutas, +1 | Scout every 90 s | Spores if they have Spire
