@@ -233,7 +233,7 @@ PanelWindow {
                                     readonly property bool done: at < panel.next
                                     readonly property bool isNext: at === panel.next
                                     readonly property bool justNow: done && Sc2.clock - modelData.t < 20
-                                    width: parent.width; height: Math.max(text.height, 40) + 8 + forks.height
+                                    width: parent.width; height: Math.max(text.height, 40) + 8
                                     radius: Theme.radius / 2
                                     color: Qt.alpha(tint, isNext || justNow ? 0.28 : panel.group(modelData) === "army" ? 0.2 : 0.1)
                                     opacity: section.current && done && !justNow ? 0.45 : 1
@@ -252,66 +252,6 @@ PanelWindow {
                                         anchors.right: parent.right; anchors.rightMargin: 6; y: 9
                                         color: Theme.accent
                                         text: "in " + Math.ceil(row.modelData.t - Sc2.clock) + "s"
-                                    }
-                                    // What the scout can find, in icons: their tech (captioned),
-                                    // "?" over the units it makes, then your answer.
-                                    Grid {
-                                        id: forks
-                                        x: 132; y: Math.max(text.height, 40) + 10
-                                        width: parent.width - x - 8
-                                        columns: 1; columnSpacing: 10; rowSpacing: 8
-                                        bottomPadding: children.length > 1 ? 8 : 0
-                                        Repeater {
-                                            // Folded away 90 s after the scout.
-                                            // A scout's forks show from 30 s before it to 60 s after, so two never stack.
-                                            model: Sc2.clock < row.modelData.t - 30 || Sc2.clock - row.modelData.t > 60 ? [] : row.modelData.branches
-                                            Item {
-                                                id: fork
-                                                required property var modelData
-                                                required property int index
-                                                width: forks.width; height: 84
-                                                Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
-                                                Item {
-                                                    x: 6; width: 120; height: parent.height
-                                                    Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 4; size: 52; name: fork.modelData.icon; color: Theme.yellow }
-                                                    Text {
-                                                        anchors.horizontalCenter: parent.horizontalCenter; y: 59
-                                                        width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
-                                                        font { family: Theme.mono; pointSize: Theme.size - 2 }
-                                                        color: Theme.yellow; text: fork.modelData.label
-                                                    }
-                                                }
-                                                Row {
-                                                    x: 134; y: 22; spacing: 6
-                                                    T { visible: fork.modelData.maybe.length > 0; y: 2; color: Theme.muted; text: "?" }
-                                                    Repeater {
-                                                        model: fork.modelData.maybe
-                                                        Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.muted; faded: true }
-                                                    }
-                                                }
-                                                Row {
-                                                    x: parent.width - width - 8; y: 2; spacing: 2
-                                                    T { y: 18; color: Theme.muted; text: Theme.glyph(0x2192) }
-                                                    Repeater {
-                                                        model: fork.modelData.answer
-                                                        Item {
-                                                            id: pick
-                                                            required property string modelData
-                                                            readonly property bool or: modelData === "or"
-                                                            width: or ? 30 : 80; height: 80
-                                                            T { visible: pick.or; anchors.centerIn: parent; anchors.verticalCenterOffset: -10; color: Theme.muted; text: "or" }
-                                                            Sc2Icon { id: answer; visible: !pick.or; anchors.horizontalCenter: parent.horizontalCenter; size: 54; name: pick.modelData; color: Theme.green }
-                                                            Text {
-                                                                visible: !pick.or
-                                                                anchors.horizontalCenter: parent.horizontalCenter; y: 59
-                                                                font { family: Theme.mono; pointSize: Theme.size - 2 }
-                                                                color: Theme.green; text: answer.label
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
                                     }
                                 }
                             }

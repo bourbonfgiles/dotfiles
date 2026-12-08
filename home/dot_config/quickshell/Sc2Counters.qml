@@ -19,6 +19,10 @@ PanelWindow {
     mask: Region {}
     visible: Sc2.onScreen && Sc2.inGame && Sc2.counters.length > 0
 
+    // Their side's width in the widest row, so every row's arrow and your
+    // answers start in the same column, in both charts.
+    readonly property int theirs: Math.max(0, ...Sc2.counters.map(c => (c.name !== "" ? 258 : 0) + c.them.length * 100))
+
     Column {
         x: 28; y: 20; width: panel.width - 56
         spacing: 10
@@ -45,6 +49,8 @@ PanelWindow {
                         color: "transparent"; border { width: 1; color: Theme.overlay }
                         Row {
                             x: 10; y: 6; spacing: 8
+                            Row {
+                            width: panel.theirs - 8; spacing: 8
                             Text {
                                 visible: row.modelData.name !== ""
                                 y: 18; width: 250; elide: Text.ElideRight
@@ -54,6 +60,7 @@ PanelWindow {
                             Repeater {
                                 model: row.modelData.them
                                 Pick { required property string modelData; name: modelData; tint: Theme.yellow }
+                            }
                             }
                             Text {
                                 y: 14; width: 36; horizontalAlignment: Text.AlignHCenter

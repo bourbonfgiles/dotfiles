@@ -24,50 +24,38 @@ phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:00 read Pylon at your natural | 4 drones per Pylon, kill it
 1:57 tech 2 queens, 2 lings, overlord; drones 20
-2:00 read No natural Nexus | 1-base all-in: 1 spine, 8 lings, scout again
+2:00 read No natural Nexus | all-in coming: spine, drones to 30, scout again
 2:12 tech Ling speed; pull drones off gas
 phase 2:30 Early game
 2:30 scout Ling at their natural
-- stargate Stargate | oracle phoenix voidray | spore queen | spore each base
-- twilight Twilight | stalker zealot dt | roach overseer | roaches by 5:00
-- robo Robo Facility | immortal colossus | ling hydra / muta
-- gateway 3+ gates | zealot stalker | spine roach | all-in: spines, roaches
+2:30 read 3+ gateways, no Nexus | all-in coming: spines, drones to 35
+2:30 read Stargate | a spore in each mineral line
 2:43 tech 3rd hatch, 3rd queen, 2 overlords
-3:00 read Contained by cannons | macro hatch in main, 6 ravagers
+3:00 read Contained by cannons | macro hatch in your main
 3:27 tech 1 spore per mining base; 4th queen
 4:35 tech Roach Warren, 10 lings
 4:00 scout Lings at their 3rd
-- nexus 3rd Nexus | | drone hatch | drone to 66, 4th hatch
-- gateway No 3rd | zealot stalker | roach ravager | stop drones, mass roaches
-- cannon Cannons | voidray dt | spore overseer | rush over: spores, drone
+4:00 read 3rd Nexus already | drone to 66, 4th hatch
 4:30 read 1-2 air units only | 1 spore per base, no more
 4:00 read Twilight, Dark Shrine | spore each base now, overseer
 5:15 tech Evo once they take a 3rd; Lair at 5:40
 phase 5:00 Mid game
-5:00 read Sentries | make 4+ ravagers: bile the Force Fields
 5:30 scout Overseer over their main
-- robobay Robo Bay | colossus disruptor | lurker ling / corruptor muta
-- archives Templar Archives | storm archon | roach ravager lurker
-- stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
-- shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
 5:30 tech Every larva roach-ling, no drones past 60: 31 army by 6:00
 6:00 read Fleet Beacon | attack with everything now, before the Mothership
 7:00 read 3rd Nexus, no battery | attack it at 40+ army, else raid
-7:00 read Templar Archives | roaches, lurkers; lings raid bases
-9:50 tech Hive: Ultras vs chargelot, archon; not vs immortals
+7:00 read Templar Archives | Lurker Den now; lings raid their bases
+9:50 tech Hive; +3 attack once it's done
 7:30 scout Lings at their 4th: kill it
 phase 8:00 Late game
 8:00 eco Overlords in pairs, remax nonstop: maxed by 9:00
 8:30 scout Overseer
-- beacon Fleet Beacon | carrier tempest | corruptor viper | attack now, before Carriers
-- archives Storm, Colossus | storm colossus | lurker ling / broodlord viper
-- stargate Void Rays | voidray | hydra queen
-- archon Chargelot, Archon | zealot archon storm | ultra lurker roach
 
 # Counters: single units until mid game (cheese, early pressure)
 counter adept | ling queen
 counter zealot | queen spine roach
 counter stalker | ling roach | muta
+counter sentry | ravager
 counter oracle | queen spore
 counter cannon | ling ravager
 counter voidray | queen spore hydra | corruptor

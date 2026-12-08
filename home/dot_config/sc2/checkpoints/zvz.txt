@@ -22,33 +22,24 @@ look 8:00 hive broodlord
 phase 0:00 Opening
 0:35 tech Hatch at 15, 2 gas tricks, pool at 1:00
 0:50 scout Overlord or drone
-- pool Pool first | ling | spine queen / ling
-- gas Pool and gas | bane ling | spine queen bane
-- hatch Hatch first | | drone hatch
+0:50 read Hatch first | drone hard, 3rd hatch
 1:40 read Their lings on the map | spine, queens front, drones fight
 1:48 tech 2 queens; drones 18
 phase 2:00 Early game
 3:00 tech Lings at home: 8 army by 3:00, 26 by 5:00
 2:00 scout Ling at their natural
-- banenest Bane Nest | bane | spine queen bane
-- roach Roach Warren | roach ravager | spine roach
-- ling Mass lings | ling | spine queen
-- lair Early Lair | muta | spore queen
+2:00 read Lair before 3:00 | mutas: spore each base by 4:30
 2:33 tech Lair, 3rd queen; drones 28
 3:14 tech Evo, Roach Warren, 3 gas
 3:32 tech Spire
 3:50 scout Ling at their 3rd
-- hatch 3rd hatch | | drone roach
-- roach No 3rd, roaches | roach ravager | spine roach
+3:50 read No 3rd hatch | roach attack coming: spine, stop drones
 3:55 tech +1 missile; stop drones at 45
 4:05 tech 6 roaches
 phase 4:30 Mid game
 4:43 tech 5 mutas
 5:03 tech 3rd hatch, roach speed; drones 66
 5:30 scout Overseer
-- spire Spire | muta corruptor | spore hydra
-- hydra Hydra Den | hydra lurker | roach ravager
-- roach Mass roaches | roach ravager | roach ravager / lurker
 6:05 tech +2 missile, +1 armour
 7:00 tech Ravagers; max out, attack on upgrades
 
