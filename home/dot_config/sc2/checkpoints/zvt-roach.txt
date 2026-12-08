@@ -38,9 +38,10 @@ phase 2:30 Early game
 4:29 tech Roaches nonstop: 18 by 7:00, lings with them
 4:00 scout Lings on their side
 - factory 2+ Factories | tank hellion mine | roach ravager
-- armory Early Armory | tank thor cyclone | roach ravager
+- armory Early Armory | hellbat cyclone tank | roach queen ravager
 - barracks Bio, Medivacs | marine marauder medivac | ling bane muta / hydra
 - marauder Marauders | marauder | ling bane
+4:30 read Armory before 4:30 | hellbats: roaches, queens, spines
 4:50 tech Spore in each mineral line
 5:30 read 12+ roaches, no tanks yet | push: kill the 3rd CC
 5:36 tech Lair; roach speed
@@ -72,6 +73,7 @@ phase 8:00 Late game
 counter reaper | ling queen
 counter marine | ling queen spine bane
 counter hellion | queen roach spine | ling
+counter hellbat | roach queen spine | ling bane
 counter banshee | spore queen
 counter mine | overseer spore | muta
 counter cyclone | ling roach

@@ -13,7 +13,7 @@ Item {
     property real size: 24
     property bool faded: false   // the game's art, dimmed (a "maybe")
     // Its name, for captions.
-    readonly property string label: ({ voidray: "Void Ray", dt: "DT", robobay: "Robo Bay", archives: "Templar Archives",
+    readonly property string label: ({ voidray: "Void Ray", dt: "DT", robo: "Robo Facility", robobay: "Robo Bay", hellbat: "Hellbat", archives: "Templar Archives",
         broodlord: "Brood Lord", beacon: "Beacon", speed: "Speed", eco: "Workers", cc: "CC", fusion: "Fusion Core",
         ebay: "Ebay", mine: "Widow Mine", bc: "BC", swarmhost: "Swarm Host", banenest: "Bane Nest", ht: "High Templar" })[name]
         || name.charAt(0).toUpperCase() + name.slice(1)
@@ -82,7 +82,7 @@ Item {
         id: art
         anchors.fill: parent
         source: ["", "or", "eco", "scout", "read", "tech", "done"].includes(icon.name) ? ""
-            : `file://${Quickshell.env("HOME")}/.cache/sc2/icons/${icon.name}.png`
+            : `file://${Quickshell.env("HOME")}/.cache/sc2/icons/${({ hellbat: "hellion" })[icon.name] || icon.name}.png`
         sourceSize { width: 96; height: 96 }
         smooth: true; mipmap: true
         visible: status === Image.Ready
