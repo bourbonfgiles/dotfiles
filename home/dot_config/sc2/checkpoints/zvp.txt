@@ -1,5 +1,5 @@
 title: ZvP · macro (5 pros: 99 games)
-# Pro targets (drones/queens/bases due by then) and what to scout for
+# Pro targets (drones/queens/bases due by then)
 macro 2:00 drones 20 queens 2 bases 2 army 5
 macro 3:00 drones 25 queens 2 bases 3 army 10
 macro 4:00 drones 37 queens 4 bases 3 army 16
@@ -7,11 +7,6 @@ macro 5:00 drones 52 queens 5 bases 3 army 21
 macro 6:00 drones 60 queens 6 bases 4 army 31
 macro 7:00 drones 67 queens 6 bases 4 army 50
 macro 8:00 drones 76 queens 6 bases 5 army 70
-look 0:00 pylon gateway forge
-look 2:30 stargate twilight robo gateway
-look 4:00 shrine robobay archives stargate
-look 6:00 archives robobay beacon shrine
-look 8:30 beacon archives stargate
 phase 0:00 Opening
 phase 2:30 Early game
 phase 5:00 Mid game
@@ -68,20 +63,26 @@ do 8:43 lurker Lurker Den
 do 9:32 hive Hive
 # If you see: m:ss icon What | do this
 if 1:00 pylon Pylon at natural | 4 drones kill it
+if 1:00 forge Forge first | Scout for cannons, keep droning
 if 2:00 nexus No natural Nexus | Spine, drones to 30
 if 2:30 gateway 3+ Gateways | Spines, drones to 35
 if 2:30 stargate Stargate | Queens home, spores 3:30
+if 2:30 robo Robo Facility | Overseer early, Spire later
 if 3:00 cannon Cannon contain | Macro hatch in main
-if 4:00 shrine Twilight, Dark Shrine | Spores, Overseer
 if 3:30 adept 4+ Adepts | Roach Warren, queens home
+if 4:00 shrine Twilight, Dark Shrine | Spores, Overseer
+if 4:00 nexus Early 3rd Nexus | Drone to 66, 4th hatch
 if 4:30 adept Glaive Adepts, 8+ | Warren now, 2 spines a base
+if 4:30 oracle 1-2 air units | 1 spore per base only
+if 4:30 robobay Robo Bay | Spire now
+if 6:00 beacon Fleet Beacon | Attack now
+if 6:00 stargate 2+ Stargates | Spore per base, Hydra Den
+if 6:00 shrine Dark Shrine | Overseer with your army
 if 6:15 blink Blink Stalkers | Spines at the front, army home
 if 7:00 zealot Charge | Fight on creep, spines at the front
-if 4:00 nexus Early 3rd Nexus | Drone to 66, 4th hatch
-if 4:30 oracle 1-2 air units | 1 spore per base only
-if 6:00 beacon Fleet Beacon | Attack now
 if 7:00 nexus 3rd Nexus, no battery | Attack at 40 army
 if 7:00 archives Templar Archives | Lurker Den; raid bases
+if 8:30 beacon Carriers | Spire, Hydra Den
 
 # Counters: single units until mid game (cheese, early pressure)
 counter adept | roach queen spine | ling

@@ -1,5 +1,5 @@
 title: ZvZ · ling-bane into roach (pros: 134 games)
-# Pro targets (drones/queens/bases due by then) and what to scout for
+# Pro targets (drones/queens/bases due by then)
 macro 2:00 drones 21 queens 2 bases 2 army 5
 macro 3:00 drones 25 queens 2 bases 3 army 8
 macro 4:00 drones 35 queens 2 bases 3 army 15
@@ -7,11 +7,6 @@ macro 5:00 drones 41 queens 3 bases 3 army 26
 macro 6:00 drones 46 queens 3 bases 3 army 41
 macro 7:00 drones 52 queens 3 bases 4 army 58
 macro 8:00 drones 58 queens 3 bases 4 army 76
-look 1:00 pool gas ling
-look 2:30 banenest roach lair
-look 4:00 roach banenest lair
-look 6:00 spire hydra lurker
-look 8:00 hive broodlord
 phase 0:00 Opening
 phase 2:00 Early game
 phase 4:30 Mid game
@@ -55,11 +50,16 @@ do 8:00 ling 3 ling pairs
 do 8:00 ravager 1 Ravager
 # If you see: m:ss icon What | do this
 if 0:50 hatch Hatch first | Drone hard
+if 1:00 pool Pool first | Queens, no 3rd hatch yet
 if 1:40 ling Their lings out | Spine, queens front
 if 2:00 banenest Early Bane Nest | Spine, queens wall
 if 2:00 lair Lair before 3:00 | Spore per base by 4:30
+if 2:30 roach Early Roach Warren | Spine, Roach Warren
 if 3:50 hatch No 3rd hatch | Spine, stop drones
 if 5:30 spire Spire | Spore per base
+if 6:00 hydra Hydra Den | Evo upgrades, your own Hydra Den
+if 6:00 lurker Lurker Den | Overseer with your army
+if 8:00 broodlord Greater Spire | Spire now
 
 # Counters: single units until mid game (cheese, early pressure)
 counter ling | queen spine bane

@@ -14,8 +14,8 @@ if 4:00 shrine Dark Shrine | Spores    # if you see: time it's likely, icon, wha
 ```
 
 The right side is all cards, read at a glance: DO NEXT (the next 8 steps in one row;
-done ones leave), SCOUT FOR (the `if` reads from 45 s before they're likely to
-2 minutes after, then the `look` tech with no read, marked "units: left") and NOW (the
+done ones leave), SCOUT FOR (the `if` reads, from 45 s before they're likely to
+2 minutes after; each says what to build or do, never which units: those are left) and NOW (the
 pro targets), fixed at the bottom. Your own build is by drone count (the opening's 13/16/18/17/19 are
 supply, the same number then), so it waits for you when you're behind; scouts and army are by time, as attacks are. Labels stay a word or two;
 nothing is greyed out. Unit answers are the `counter` and `army` lines, shown left of the
@@ -59,9 +59,8 @@ by whether the Roach Warren went down before 4:00.
 
 ## Now
 
-`macro m:ss drones N queens N bases N` (pro medians due by then) and `look m:ss <icons>`
-(buildings to scout for) fill the NOW card under the current phase: three big numbers and a
-row of icons, readable in a glance.
+`macro m:ss drones N queens N bases N army N` (pro medians due by then) fill the NOW card
+at the bottom: big numbers, readable in a glance.
 
 ## Report
 

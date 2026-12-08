@@ -5,7 +5,7 @@ import QtQuick
 // The StarCraft II matchup's plan (Sc2.qml), right beside the game window
 // while a game is on screen, all as cards to read at a glance: DO NEXT (the
 // next 8 steps: icon, a word or two, your drone count and the pro time, or a time),
-// SCOUT FOR (their likely tech, and what to do if you see it), then NOW (the
+// SCOUT FOR (their likely tech, and what to build or do if you see it), then NOW (the
 // pro targets) fixed at the bottom. Colours: green macro, orange army, purple
 // buildings, aqua your scouting, yellow what to scout for. Nothing is greyed
 // out: done steps leave.
@@ -47,12 +47,8 @@ PanelWindow {
     // The next 8 steps; a step just done stays 8 s, ticked.
     readonly property var upcoming: dos.filter(d => d.t > Sc2.clock - 8).slice(0, 8)
     // Reads from 45 s before they're likely to 2 minutes after: you'll see them late.
-    readonly property var watching: ifs.filter(r => Sc2.clock >= r.t - 45 && Sc2.clock <= r.t + 120).slice(-4)
-    // What to scout for now: the reads, then their other likely tech (from 30 s
-    // ahead), whose answer is units: the counters left of the game.
-    readonly property var look: Sc2.looks.filter(l => l.t <= Sc2.clock + 30).pop() || Sc2.looks[0] || null
-    readonly property var scoutFor: watching.concat((look ? look.icons : [])
-        .filter(i => !watching.some(r => r.icon === i || r.what.toLowerCase().includes(i))).map(i => ({ icon: i, what: "", then: "units: left" }))).slice(0, 6)
+    readonly property var watching: ifs.filter(r => Sc2.clock >= r.t - 45 && Sc2.clock <= r.t + 120).slice(-6)
+    readonly property var scoutFor: watching
 
     // A sound as a scout, army step or read comes due, so your eyes can stay on the game.
     readonly property var chimes: ({ scout: "message-new-instant", read: "dialog-warning", army: "bell" })
@@ -198,7 +194,7 @@ PanelWindow {
                     Sc2Icon { id: seen; x: 12; anchors.verticalCenter: parent.verticalCenter; size: 84; name: read.modelData.icon; color: Theme.yellow }
                     Column {
                         x: 110; anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - 12; spacing: 4
-                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3; bold: true } color: Theme.yellow; text: read.modelData.what || seen.label }
+                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3; bold: true } color: Theme.yellow; text: read.modelData.what }
                         Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3 } color: Theme.fg; text: Theme.glyph(0x2192) + " " + read.modelData.then }
                     }
                 }

@@ -134,7 +134,6 @@ Singleton {
     property var checks: []   // { t, time, kind, text, then, branches }, by time
     property var counters: [] // { name, them: [icons], good: [icons], bad: [icons], army }
     property var macro: []    // pro targets: { t, time, drones, army, queens, bases }
-    property var looks: []    // what to scout for: { t, icons }
     property var dos: []      // what to do, in order: { t, time, supply (drones), icon, label }
     property var ifs: []      // if you see: { t, time, icon, what, then }
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
@@ -147,7 +146,7 @@ Singleton {
     }
     // See sc2/README.md for the format.
     function parse(s) {
-        let title = "", phases = [], checks = [], counters = [], macro = [], looks = [], dos = [], ifs = [];
+        let title = "", phases = [], checks = [], counters = [], macro = [], dos = [], ifs = [];
         for (const l of s.split("\n")) {
             let m;
             if ((m = l.match(/^title:\s*(.*)$/))) title = m[1];
@@ -175,8 +174,6 @@ Singleton {
                 const [what, then] = m[4].split("|").map(x => x.trim());
                 ifs.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], icon: m[3], what: what, then: then || "" });
             }
-            else if ((m = l.match(/^look\s+(\d+):(\d\d)\s+(.*)$/)))
-                looks.push({ t: +m[1] * 60 + +m[2], icons: m[3].split(/\s+/).filter(Boolean) });
             else if ((m = l.match(/^(\d+):(\d\d)\s+(eco|scout|read|tech)\s+(.*)$/))) {
                 const [text, then] = m[4].split(" | ");
                 checks.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], kind: m[3], text: text, then: then || "", branches: [] });
@@ -199,7 +196,6 @@ Singleton {
         sc2.checks = checks;
         sc2.counters = counters;
         sc2.macro = macro;
-        sc2.looks = looks;
         sc2.dos = dos;
         sc2.ifs = ifs;
     }
