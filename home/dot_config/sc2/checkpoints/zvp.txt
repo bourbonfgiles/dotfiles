@@ -11,8 +11,8 @@ phase 2:30 Early game | 3 bases, ling speed, drone hard | Roaches, not banes, vs
 4:00 eco Drones 50
 4:00 scout Lings: 3rd Nexus? Gate count? Probe count?
 4:30 read No 3rd, 5+ gates | all-in: stop drones, mass roaches
-phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s | Kill their 4th Nexus
-5:00 eco Drones 66, queens 6-8
+phase 5:00 Mid game | Drones to 66, unless all-in seen | Scout every 90 s | Kill their 4th Nexus
+5:00 eco Drones 66 if they took a 3rd, queens 6-8
 5:00 read Sentries, Stalkers | ravagers: bile Force Fields
 5:30 scout Overseer: Stargate, Robo Bay, Templar?
 6:00 eco 66 drones: make army now
