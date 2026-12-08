@@ -14,8 +14,9 @@ if 4:00 shrine Dark Shrine | Spores    # if you see: time it's likely, icon, wha
 ```
 
 The right side is all cards, read at a glance: DO NEXT (the next 8 steps in one row;
-done ones leave), IF YOU SEE (reads from 45 s before they're likely to 2 minutes
-after) and NOW, fixed at the bottom. Your own build is by supply, so it waits for you when
+done ones leave), SCOUT FOR (the `if` reads from 45 s before they're likely to
+2 minutes after, then the `look` tech with no read, marked "units: left") and NOW (the
+pro targets), fixed at the bottom. Your own build is by supply, so it waits for you when
 you're behind; scouts and army are by time, as attacks are. Labels stay a word or two;
 nothing is greyed out. Unit answers are the `counter` and `army` lines, shown left of the
 game, never on the right.

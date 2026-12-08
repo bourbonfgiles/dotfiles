@@ -3,12 +3,12 @@ import Quickshell.Wayland
 import QtQuick
 
 // The StarCraft II matchup's plan (Sc2.qml), right beside the game window
-// while a game is on screen, all as cards to read at a glance: the next
-// 8 steps to do (icon, a word or two, and the supply
-// or time), then what to do if you see their tech, then NOW (targets, what to
-// scout for) fixed at the bottom. Colours: green macro, orange army, purple
-// buildings, aqua scouting, yellow if you see. Nothing is greyed out: done
-// steps leave.
+// while a game is on screen, all as cards to read at a glance: DO NEXT (the
+// next 8 steps: icon, a word or two, the supply and pro time, or a time),
+// SCOUT FOR (their likely tech, and what to do if you see it), then NOW (the
+// pro targets) fixed at the bottom. Colours: green macro, orange army, purple
+// buildings, aqua your scouting, yellow what to scout for. Nothing is greyed
+// out: done steps leave.
 PanelWindow {
     id: panel
     WlrLayershell.layer: WlrLayer.Top
@@ -26,7 +26,7 @@ PanelWindow {
 
     // Each card's colour says what it is about: macro, army, buildings, scouting or a read.
     readonly property var colors: ({ macro: Theme.green, army: Theme.orange, building: Theme.purple, scout: Theme.aqua, read: Theme.yellow })
-    readonly property var groups: [["macro", "Macro"], ["army", "Army"], ["building", "Buildings"], ["scout", "Scout"], ["read", "If you see"]]
+    readonly property var groups: [["macro", "Macro"], ["army", "Army"], ["building", "Buildings"], ["scout", "Scout"], ["read", "Scout for"]]
     readonly property var macroIcons: ["hatch", "queen", "drone", "gas", "overlord", "eco"]
     readonly property var armyIcons: ["ling", "roach", "ravager", "hydra", "bane", "muta", "lurker", "ultra", "corruptor",
         "viper", "swarmhost", "broodlord", "overseer"]
@@ -48,6 +48,11 @@ PanelWindow {
     readonly property var upcoming: dos.filter(d => d.t > Sc2.clock - 8).slice(0, 8)
     // Reads from 45 s before they're likely to 2 minutes after: you'll see them late.
     readonly property var watching: ifs.filter(r => Sc2.clock >= r.t - 45 && Sc2.clock <= r.t + 120).slice(-4)
+    // What to scout for now: the reads, then their other likely tech (from 30 s
+    // ahead), whose answer is units: the counters left of the game.
+    readonly property var look: Sc2.looks.filter(l => l.t <= Sc2.clock + 30).pop() || Sc2.looks[0] || null
+    readonly property var scoutFor: watching.concat((look ? look.icons : [])
+        .filter(i => !watching.some(r => r.icon === i || r.what.toLowerCase().includes(i))).map(i => ({ icon: i, what: "", then: "units: left" }))).slice(0, 6)
 
     // A sound as a scout, army step or read comes due, so your eyes can stay on the game.
     readonly property var chimes: ({ scout: "message-new-instant", read: "dialog-warning", army: "bell" })
@@ -177,23 +182,23 @@ PanelWindow {
             }
         }
 
-        // If you see this, do that: the building or unit, then the action.
-        Heading { visible: panel.watching.length > 0; name: "IF YOU SEE"; detail: "" }
+        // Scout for this; if you see it, do that.
+        Heading { visible: panel.scoutFor.length > 0; name: "SCOUT FOR"; detail: "if you see it, do this" }
         Grid {
             id: reads
             columns: 2; columnSpacing: 10; rowSpacing: 10
             Repeater {
-                model: panel.watching
+                model: panel.scoutFor
                 Rectangle {
                     id: read
                     required property var modelData
-                    width: (reads.parent.width - reads.columnSpacing) / 2; height: 96
+                    width: (reads.parent.width - reads.columnSpacing) / 2; height: 110
                     radius: Theme.radius / 2
                     color: Qt.alpha(Theme.yellow, 0.1); border { width: 2; color: Qt.alpha(Theme.yellow, 0.6) }
-                    Sc2Icon { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 64; name: read.modelData.icon; color: Theme.yellow }
+                    Sc2Icon { id: seen; x: 12; anchors.verticalCenter: parent.verticalCenter; size: 84; name: read.modelData.icon; color: Theme.yellow }
                     Column {
-                        x: 92; anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - 12; spacing: 4
-                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3; bold: true } color: Theme.yellow; text: read.modelData.what }
+                        x: 110; anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - 12; spacing: 4
+                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3; bold: true } color: Theme.yellow; text: read.modelData.what || seen.label }
                         Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3 } color: Theme.fg; text: Theme.glyph(0x2192) + " " + read.modelData.then }
                     }
                 }
@@ -201,14 +206,12 @@ PanelWindow {
         }
     }
 
-    // NOW, always in the same place at the bottom: read in a glance. Left, this
-    // session's focus and the next pro targets as big numbers; right, the
-    // buildings to scout for (30 s ahead), large.
+    // NOW, always in the same place at the bottom: this session's focus and
+    // the next pro targets as big numbers.
     Column {
         id: glance
         readonly property var target: Sc2.macro.find(m => m.t >= Sc2.clock) || Sc2.macro[Sc2.macro.length - 1] || null
-        readonly property var look: Sc2.looks.filter(l => l.t <= Sc2.clock + 30).pop() || Sc2.looks[0] || null
-        visible: target !== null || look !== null
+        visible: target !== null
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 28; rightMargin: 28; bottomMargin: 24 }
         spacing: 8
         Heading { name: "NOW"; detail: glance.target ? "pro targets by " + glance.target.time : "" }
@@ -236,28 +239,6 @@ PanelWindow {
                             color: Qt.alpha(modelData[2], 0.12); border { width: 2; color: Qt.alpha(modelData[2], 0.6) }
                             Text { anchors.horizontalCenter: parent.horizontalCenter; y: 2; font { family: Theme.mono; pointSize: Theme.size + 14; bold: true } color: parent.modelData[2]; text: parent.modelData[1] }
                             Text { anchors.horizontalCenter: parent.horizontalCenter; y: 52; font { family: Theme.mono; pointSize: Theme.size - 2 } color: Theme.muted; text: parent.modelData[0] }
-                        }
-                    }
-                }
-            }
-            Column {
-                visible: glance.look !== null
-                width: (parent.width - parent.spacing) / 2
-                spacing: 6
-                Text { font { family: Theme.mono; pointSize: Theme.size + 6; bold: true } color: Theme.aqua; text: "SCOUT FOR" }
-                Row {
-                    spacing: 12
-                    Repeater {
-                        model: glance.look ? glance.look.icons : []
-                        Column {
-                            id: seek
-                            required property string modelData
-                            width: 140; spacing: 2
-                            Sc2Icon { id: seekIcon; anchors.horizontalCenter: parent.horizontalCenter; size: 96; name: seek.modelData; color: Theme.aqua }
-                            Text {
-                                width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-                                font { family: Theme.mono; pointSize: Theme.size + 1; bold: true } color: Theme.aqua; text: seekIcon.label
-                            }
                         }
                     }
                 }
