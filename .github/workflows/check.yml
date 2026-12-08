@@ -32,20 +32,19 @@ jobs:
         with:
           persist-credentials: false
 
-      # A fixed release, checked against its SHA-256, not get.chezmoi.io's script.
+      # The latest release, checked against its published checksums, not
+      # get.chezmoi.io's script.
       - name: Install chezmoi
-        env:
-          CHEZMOI_VERSION: 2.74.2
-          SHA256_linux_amd64: 5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb
-          SHA256_darwin_arm64: fa14debabd557a9bb88a35c2950be6f5a8adf12e1c8cc26a9e0ee62fe0bdef2b
         run: |
           set -euo pipefail
           platform=$([[ $RUNNER_OS == macOS ]] && echo darwin_arm64 || echo linux_amd64)
-          sha_var="SHA256_$platform"
-          tarball="chezmoi_${CHEZMOI_VERSION}_${platform}.tar.gz"
-          curl -fsSL -o "$RUNNER_TEMP/$tarball" \
-            "https://github.com/twpayne/chezmoi/releases/download/v${CHEZMOI_VERSION}/$tarball"
-          echo "${!sha_var}  $RUNNER_TEMP/$tarball" | shasum -a 256 -c -
+          url=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/twpayne/chezmoi/releases/latest)
+          tag=${url##*/}
+          base="https://github.com/twpayne/chezmoi/releases/download/$tag"
+          tarball="chezmoi_${tag#v}_${platform}.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" "$base/$tarball"
+          curl -fsSL "$base/chezmoi_${tag#v}_checksums.txt" | grep " $tarball\$" \
+            | (cd "$RUNNER_TEMP" && shasum -a 256 -c -)
           mkdir -p "$HOME/.local/bin"
           tar -xzf "$RUNNER_TEMP/$tarball" -C "$HOME/.local/bin" chezmoi
 
