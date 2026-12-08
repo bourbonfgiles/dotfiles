@@ -258,51 +258,67 @@ PanelWindow {
                         }
                     }
                 }
+                }
+            }
+        }
+    }
 
-                    // NOW, under the current phase: read in a glance. The next pro
-                    // targets as big numbers, and the buildings to scout for (30 s ahead).
-                    Column {
-                        id: glance
-                        readonly property var target: Sc2.macro.find(m => m.t >= Sc2.clock) || Sc2.macro[Sc2.macro.length - 1] || null
-                        readonly property var look: Sc2.looks.filter(l => l.t <= Sc2.clock + 30).pop() || Sc2.looks[0] || null
-                        visible: side.index === 0 && (target !== null || look !== null)
-                        width: parent.width
-                        spacing: 6
-                        topPadding: 10
-                        Heading { name: "NOW"; detail: glance.target ? "pro targets by " + glance.target.time : "" }
-                        // This session's focus, from the last game's report (Sc2Report.qml).
-                        Text {
-                            visible: Sc2.focus !== ""
-                            font { family: Theme.mono; pointSize: Theme.size + 6; bold: true }
-                            color: Theme.orange; text: "FOCUS: " + Sc2.focus
+    // NOW, always in the same place at the bottom: read in a glance. Left, this
+    // session's focus and the next pro targets as big numbers; right, the
+    // buildings to scout for (30 s ahead), large.
+    Column {
+        id: glance
+        readonly property var target: Sc2.macro.find(m => m.t >= Sc2.clock) || Sc2.macro[Sc2.macro.length - 1] || null
+        readonly property var look: Sc2.looks.filter(l => l.t <= Sc2.clock + 30).pop() || Sc2.looks[0] || null
+        visible: target !== null || look !== null
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 28; rightMargin: 28; bottomMargin: 24 }
+        spacing: 8
+        Heading { name: "NOW"; detail: glance.target ? "pro targets by " + glance.target.time : "" }
+        Row {
+            width: parent.width
+            spacing: 40
+            Column {
+                width: (parent.width - parent.spacing) / 2
+                spacing: 8
+                // This session's focus, from the last game's report (Sc2Report.qml).
+                Text {
+                    visible: Sc2.focus !== ""
+                    font { family: Theme.mono; pointSize: Theme.size + 6; bold: true }
+                    color: Theme.orange; text: "FOCUS: " + Sc2.focus
+                }
+                Row {
+                    visible: glance.target !== null
+                    spacing: 10
+                    Repeater {
+                        model: glance.target ? [["DRONES", glance.target.drones, Theme.green], ["ARMY SUPPLY", glance.target.army, Theme.orange],
+                            ["QUEENS", glance.target.queens, Theme.green], ["BASES", glance.target.bases, Theme.green]].filter(x => x[1] !== undefined) : []
+                        Rectangle {
+                            required property var modelData
+                            width: 130; height: 74; radius: Theme.radius / 2
+                            color: Qt.alpha(modelData[2], 0.12); border { width: 2; color: Qt.alpha(modelData[2], 0.6) }
+                            Text { anchors.horizontalCenter: parent.horizontalCenter; y: 2; font { family: Theme.mono; pointSize: Theme.size + 14; bold: true } color: parent.modelData[2]; text: parent.modelData[1] }
+                            Text { anchors.horizontalCenter: parent.horizontalCenter; y: 52; font { family: Theme.mono; pointSize: Theme.size - 2 } color: Theme.muted; text: parent.modelData[0] }
                         }
-                        Row {
-                            visible: glance.target !== null
-                            spacing: 10
-                            Repeater {
-                                model: glance.target ? [["DRONES", glance.target.drones, Theme.green], ["ARMY SUPPLY", glance.target.army, Theme.orange],
-                                    ["QUEENS", glance.target.queens, Theme.green], ["BASES", glance.target.bases, Theme.green]].filter(x => x[1] !== undefined) : []
-                                Rectangle {
-                                    required property var modelData
-                                    width: 130; height: 74; radius: Theme.radius / 2
-                                    color: Qt.alpha(modelData[2], 0.12); border { width: 2; color: Qt.alpha(modelData[2], 0.6) }
-                                    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 2; font { family: Theme.mono; pointSize: Theme.size + 14; bold: true } color: parent.modelData[2]; text: parent.modelData[1] }
-                                    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 52; font { family: Theme.mono; pointSize: Theme.size - 2 } color: Theme.muted; text: parent.modelData[0] }
-                                }
-                            }
-                        }
-                        T { visible: glance.look !== null; topPadding: 4; color: Theme.aqua; text: "SCOUT FOR" }
-                        Row {
-                            spacing: 14
-                            Repeater {
-                                model: glance.look ? glance.look.icons : []
-                                Column {
-                                    id: seek
-                                    required property string modelData
-                                    spacing: 2
-                                    Sc2Icon { id: seekIcon; anchors.horizontalCenter: parent.horizontalCenter; size: 60; name: seek.modelData; color: Theme.aqua }
-                                    Text { anchors.horizontalCenter: parent.horizontalCenter; font { family: Theme.mono; pointSize: Theme.size - 1 } color: Theme.aqua; text: seekIcon.label }
-                                }
+                    }
+                }
+            }
+            Column {
+                visible: glance.look !== null
+                width: (parent.width - parent.spacing) / 2
+                spacing: 6
+                Text { font { family: Theme.mono; pointSize: Theme.size + 6; bold: true } color: Theme.aqua; text: "SCOUT FOR" }
+                Row {
+                    spacing: 12
+                    Repeater {
+                        model: glance.look ? glance.look.icons : []
+                        Column {
+                            id: seek
+                            required property string modelData
+                            width: 140; spacing: 2
+                            Sc2Icon { id: seekIcon; anchors.horizontalCenter: parent.horizontalCenter; size: 96; name: seek.modelData; color: Theme.aqua }
+                            Text {
+                                width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                                font { family: Theme.mono; pointSize: Theme.size + 1; bold: true } color: Theme.aqua; text: seekIcon.label
                             }
                         }
                     }
