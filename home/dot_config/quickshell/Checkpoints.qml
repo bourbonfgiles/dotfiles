@@ -266,15 +266,19 @@ PanelWindow {
                 }
 
                     // Counters, always on: their units, your answers, and what not to build.
+                    // Single units (cheese, early pressure) until mid game, then whole armies.
                     // They sit opposite the current phase, whose scouting forks need the room.
                     Column {
-                        visible: side.index !== (Sc2.phaseIndex >= side.half ? 1 : 0) && Sc2.counters.length > 0
+                        id: chart
+                        readonly property bool armies: Sc2.phaseIndex >= side.half
+                        readonly property var rows: Sc2.counters.filter(c => c.army === armies)
+                        visible: side.index !== (armies ? 1 : 0) && rows.length > 0
                         width: parent.width
                         spacing: 4
                         topPadding: 6
-                        Heading { name: "COUNTERS"; detail: "their units: build, or don't" }
+                        Heading { name: chart.armies ? "ARMIES" : "COUNTERS"; detail: chart.armies ? "their army: build, or don't" : "their units: build, or don't" }
                         Repeater {
-                            model: Sc2.counters
+                            model: chart.rows
                             Item {
                                 id: counter
                                 required property var modelData
@@ -282,6 +286,7 @@ PanelWindow {
                                 Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
                                 Row {
                                     x: 8; y: 2; spacing: 4
+                                    T { visible: counter.modelData.name !== ""; y: 8; width: 130; elide: Text.ElideRight; color: Theme.yellow; text: counter.modelData.name }
                                     Repeater {
                                         model: counter.modelData.them
                                         Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.yellow }

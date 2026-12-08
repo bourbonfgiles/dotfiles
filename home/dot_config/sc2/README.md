@@ -52,7 +52,9 @@ by whether the Roach Warren went down before 4:00.
 
 ## Counters
 
-`counter <their icons> | <your answers> | <don't build>` draws an always-on chart at the
+`counter <their icons> | <your answers> | <don't build>` (single units, shown until mid
+game) and `army <Name> | <their icons> | <your answers> | <don't build>` (compositions, from
+mid game) draw an always-on chart at the
 bottom of the column opposite the current phase: their units in yellow, your answers in green, and the units
 not to build crossed out in red.
 

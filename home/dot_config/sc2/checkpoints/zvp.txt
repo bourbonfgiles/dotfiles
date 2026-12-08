@@ -52,12 +52,17 @@ phase 8:00 Late game
 - stargate Void Rays | voidray | hydra queen
 - archon Chargelot, Archon | zealot archon storm | ling lurker bane
 
-# Counters (always on): their units | build | don't build
-counter zealot archon storm | ling lurker bane roach
-counter immortal | ling hydra | roach
-counter colossus | lurker ling corruptor
-counter disruptor | ling ravager lurker
+# Counters: single units until mid game (cheese, early pressure)
+counter adept | ling queen
+counter zealot | queen spine roach
 counter stalker | ling roach | muta
-counter voidray | hydra queen | corruptor
-counter carrier tempest | corruptor viper | hydra
-counter oracle phoenix dt | queen spore overseer | muta
+counter oracle | queen spore
+counter cannon | ling ravager
+counter voidray | queen spore hydra | corruptor
+counter dt | overseer spore
+
+# Armies from mid game: Name | theirs | build | don't build (pro spending, 105 games)
+army Templar | zealot archon ht | ling lurker hydra roach
+army Robo | immortal colossus disruptor | roach ling lurker hydra
+army Skytoss | voidray carrier tempest | lurker hydra ling corruptor | roach
+army Stalkers | stalker | ling roach hydra

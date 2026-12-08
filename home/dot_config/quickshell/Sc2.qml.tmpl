@@ -94,7 +94,7 @@ Singleton {
     property var phases: []   // { t, name, goals }, by time
     property var checks: []   // { t, time, kind, text, then, branches }, by time
     property var route: []    // the build's tech path: { t, time, icon, label }
-    property var counters: [] // { them: [icons], good: [icons], bad: [icons] }
+    property var counters: [] // { name, them: [icons], good: [icons], bad: [icons], army }
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {
         id: load
@@ -113,9 +113,12 @@ Singleton {
                 const [name, ...goals] = m[3].split(" | ");
                 phases.push({ t: +m[1] * 60 + +m[2], name: name, goals: goals });
             }
-            else if ((m = l.match(/^counter\s+(.*)$/))) {
-                const [them, good, bad] = m[1].split("|").map(x => (x || "").trim().split(/\s+/).filter(Boolean));
-                counters.push({ them: them, good: good || [], bad: bad || [] });
+            // "counter them | good | bad": single units, early. "army Name | them | good | bad": compositions, later.
+            else if ((m = l.match(/^(counter|army)\s+(.*)$/))) {
+                const parts = m[2].split("|").map(x => x.trim());
+                const name = m[1] === "army" ? parts.shift() : "";
+                const [them, good, bad] = parts.map(x => (x || "").split(/\s+/).filter(Boolean));
+                counters.push({ name: name, them: them || [], good: good || [], bad: bad || [], army: m[1] === "army" });
             }
             else if ((m = l.match(/^path\s+(\d+):(\d\d)\s+(\w+)\s+(.*)$/)))
                 route.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], icon: m[3], label: m[4] });

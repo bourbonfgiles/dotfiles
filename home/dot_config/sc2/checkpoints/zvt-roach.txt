@@ -58,12 +58,17 @@ phase 8:00 Late game
 - ghost Ghosts | ghost | ultra ling
 10:00 read Mech moving out | counterattack its bases
 
-# Counters (always on): their units | build | don't build
-counter marine | bane ling | hydra
-counter marauder | ling hydra | roach
-counter tank | ravager swarmhost ling | roach
-counter thor | ling broodlord | muta
-counter hellion | roach queen | ling bane
-counter mine | overseer ling | muta bane
-counter liberator | hydra corruptor | ling
-counter bc | corruptor queen hydra | roach
+# Counters: single units until mid game (cheese, early pressure)
+counter reaper | ling queen
+counter marine | ling queen spine bane
+counter hellion | queen roach spine | ling
+counter banshee | spore queen
+counter mine | overseer spore | muta
+counter cyclone | ling roach
+counter marauder | ling | roach
+
+# Armies from mid game: Name | theirs | build | don't build (pro spending, 125 games)
+army Bio | marine marauder medivac | ling bane hydra | roach
+army Bio, Tanks | marine tank medivac | ling roach bane ravager
+army Mech | tank thor cyclone | ling roach ravager hydra | muta bane
+army Air | bc liberator banshee | corruptor queen hydra | roach

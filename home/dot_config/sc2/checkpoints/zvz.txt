@@ -38,10 +38,15 @@ phase 4:30 Mid game
 6:05 tech +2 missile, +1 armour
 7:00 tech Ravagers; max out, attack on upgrades
 
-# Counters (always on): their units | build | don't build
-counter ling | bane queen spine
-counter bane | roach | ling
-counter roach | ravager roach | ling bane
+# Counters: single units until mid game (cheese, early pressure)
+counter ling | queen spine bane
+counter bane | roach queen spine | ling
+counter roach | roach ravager spine | ling bane
 counter muta | spore queen hydra | roach
-counter lurker | ravager overseer | ling
-counter broodlord | corruptor | roach
+
+# Armies from mid game: Name | theirs | build | don't build (few pro games yet)
+army Roach | roach ravager | roach ravager lurker | ling bane
+army Ling, Bane | ling bane | roach bane queen
+army Muta | muta ling | hydra spore queen | roach
+army Lurker | lurker hydra | ravager overseer | ling
+army Brood Lords | broodlord corruptor | corruptor viper | roach
