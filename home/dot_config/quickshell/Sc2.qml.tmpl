@@ -87,7 +87,7 @@ Singleton {
     property string title: ""
     property var phases: []   // { t, name, goals }, by time
     property var checks: []   // { t, time, kind, text, then }, by time
-    readonly property var phase: { let p = null; for (const x of phases) if (x.t <= clock) p = x; return p }
+    readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {
         id: load
         command: ["sh", "-c", 'cat "$HOME/.config/sc2/checkpoints/$1.txt" 2>/dev/null', "sh", sc2.matchup]
