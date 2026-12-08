@@ -32,7 +32,7 @@ phase 2:30 Early game
 - marauder Marauders | marauder | ling bane
 4:27 tech Spores in main and natural
 4:36 tech 2 more gas, Lair
-4:45 tech 2 Evos: +1 attack, +1 carapace
+4:45 tech 2 Evos once they take a 3rd CC
 phase 5:00 Mid game
 5:00 eco Drones 66, queens 6-8
 5:00 read SCVs under 35, small army | they're behind: attack now
