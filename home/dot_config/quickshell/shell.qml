@@ -3,11 +3,10 @@ import QtQuick
 
 // The animated wallpaper, the top bar, the desktop panels either side (on the
 // background layer, under windows), the space they reserve (Zone.qml) and the
-// StarCraft II build order beside the game window (Builds.qml, Ask.qml).
+// StarCraft II checkpoints beside the game window (Checkpoints.qml).
 // One set per screen, rebuilt when a screen comes back (HDMI <-> DP swap).
 ShellRoot {
     Wallpaper {}
-    Ask {}
     Variants {
         model: Quickshell.screens
 
@@ -16,7 +15,7 @@ ShellRoot {
             Bar { screen: modelData }
             LeftPanel { screen: modelData }
             RightPanel { screen: modelData }
-            Builds { screen: modelData }
+            Checkpoints { screen: modelData }
             Zone { screen: modelData; side: "left" }
             Zone { screen: modelData; side: "right" }
         }

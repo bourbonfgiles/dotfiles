@@ -4,17 +4,15 @@ import Quickshell.Io
 import QtQuick
 
 // StarCraft II: the game clock and matchup from the client's own API
-// (localhost:6119/game, polled while SC2 is open); the build orders and cards
-// in ~/.config/sc2 (sc2/README.md), re-read at the start of each game; and
-// questions about what you scouted (Alt+X, typed in Ask.qml), answered by a matching card or by
-// Claude Code. Each game's questions go to ~/.local/state/sc2/games/.
+// (localhost:6119/game, polled while SC2 is open), and the matchup's
+// checkpoints from ~/.config/sc2/checkpoints/<matchup>.txt (sc2/README.md),
+// re-read at the start of each game.
 Singleton {
     id: sc2
     // Your in-game name, to tell you from the opponent in a ZvP: machine-only
     // data (.chezmoi.toml.tmpl), or else learnt from a game against the AI.
     // Without either, you are the Zerg or Protoss player.
     readonly property string configured: {{ dig "sc2" "name" "" . | quote }}
-    // Learnt in games against the AI, where you're the only human.
     property string learnt: ""
     readonly property string me: configured || learnt
     FileView {
@@ -33,62 +31,6 @@ Singleton {
     property real polled: -1
     property real polledAt: 0
     property bool ticking: false  // false while the game is paused
-    property bool vsComputer: false
-
-    property var builds: []
-    property int pick: 0
-    readonly property var choices: {
-        if (matchup.length !== 3) return [];
-        const mine = matchup[0], vs = matchup[2], order = { macro: 0, timing: 1, cheese: 2 };
-        if (vs === "r") // a Random opponent: every build of your race, macro first
-            return builds.filter(b => b.folder[0] === mine)
-                .sort((a, b) => (order[a.type] ?? 3) - (order[b.type] ?? 3));
-        return builds.filter(b => b.folder === matchup).concat(builds.filter(b => b.folder === mine + "vx"));
-    }
-    readonly property var build: choices.length ? choices[pick % choices.length] : null
-
-    function step(by) {
-        if (!choices.length) return;
-        pick = (pick + by + choices.length) % choices.length;
-        if (inGame) write("Build at " + time(clock) + ": " + build.name + "\n");
-    }
-    IpcHandler {
-        target: "builds"
-        function next(): void { sc2.step(1) }
-        function prev(): void { sc2.step(-1) }
-        function ask(): void { sc2.ask() }
-        function cancel(): void { sc2.asking = false }
-        function done(): void { sc2.advance(1) }
-        function undo(): void { sc2.advance(-1) }
-        function toggleAsk(): void { sc2.askOn = !sc2.askOn; sc2.notify(sc2.askOn ? "Ask on" : "Ask off") }
-    }
-
-    // The step you're on: the clock's next step, or after Alt+D your own pace,
-    // which waits for you (Alt+D done, Alt+Shift+D back, "auto" to follow the clock).
-    property int cursor: -1
-    readonly property int clockNext: {
-        const s = build ? build.steps : [];
-        const i = s.findIndex(x => x.t > clock);
-        return i < 0 ? s.length : i;
-    }
-    readonly property int current: cursor < 0 ? clockNext : cursor
-    function advance(by) {
-        if (!build) return;
-        // The first Alt+D only pins the highlight where it is.
-        cursor = cursor < 0 ? clockNext : Math.max(0, Math.min(build.steps.length, cursor + by));
-    }
-
-    // The build's supply at this moment, and its next worker goal.
-    readonly property int pace: {
-        const s = build ? build.steps.filter(x => x.supply !== "") : [];
-        const i = s.findIndex(x => x.t > clock);
-        if (i <= 0) return i === 0 ? 12 : (s.length ? +s[s.length - 1].supply : 0);
-        const a = s[i - 1], b = s[i];
-        return Math.round(+a.supply + (+b.supply - +a.supply) * (clock - a.t) / Math.max(1, b.t - a.t));
-    }
-    readonly property var workers: build ? (build.workers.find(w => w.t >= clock) || build.workers[build.workers.length - 1] || null) : null
-
-    function time(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0") }
 
     // ── The game ────────────────────────────────────────────────────────────
     Timer {
@@ -125,171 +67,46 @@ Singleton {
             learnt = humans[0].name;
             Quickshell.execDetached(["sh", "-c", 'mkdir -p "${1%/*}" && printf "%s\\n" "$2" > "$1"', "sh", meFile.path, learnt]);
         }
-        let self = humans.length === 1 ? humans[0] : players.find(p => sc2.me && p.name === sc2.me);
+        let self = humans.length === 1 ? humans[0] : players.find(p => me && p.name === me);
         if (!self) {
             const zp = players.filter(p => /^[zp]$/.test(race(p)));
             self = zp.length === 1 ? zp[0] : players[0];
         }
         const opp = players.find(p => p !== self);
         matchup = race(self) + "v" + race(opp);
-        vsComputer = opp.type === "computer";
-        askOn = vsComputer;
-        pick = 0;
-        cursor = -1;
-        answer = null;
-        history = [];
-        const d = new Date(), pad = n => String(n).padStart(2, "0");
-        logPath = `${Quickshell.env("HOME")}/.local/state/sc2/games/${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_` +
-            `${pad(d.getHours())}${pad(d.getMinutes())}-${matchup}.md`;
-        logged = false;
         load.running = true;
-        cardLoad.running = true;
     }
     Timer {
         interval: 100; repeat: true
         running: sc2.inGame
         onTriggered: sc2.clock = sc2.polled + (sc2.ticking ? Math.min(1.5, (Date.now() - sc2.polledAt) / 1000) : 0)
     }
+    function time(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0") }
 
-    // ── The builds ──────────────────────────────────────────────────────────
+    // ── The checkpoints ─────────────────────────────────────────────────────
+    property string title: ""
+    property var always: []   // macro reminders
+    property var checks: []   // { t, time, kind, text, then }, by time
     Process {
         id: load
-        running: true
-        command: ["sh", "-c", 'for f in "$HOME"/.config/sc2/builds/*/*.txt; do [ -f "$f" ] && printf "\\036%s\\n" "$f" && cat "$f"; done']
-        stdout: StdioCollector {
-            onStreamFinished: {
-                sc2.builds = text.split("\x1e").filter(s => s.trim()).map(sc2.parse);
-                if (sc2.inGame && !sc2.logged) sc2.write(""); // every game gets a log
+        command: ["sh", "-c", 'cat "$HOME/.config/sc2/checkpoints/$1.txt" 2>/dev/null', "sh", sc2.matchup]
+        stdout: StdioCollector { onStreamFinished: sc2.parse(text) }
+    }
+    // See sc2/README.md for the format.
+    function parse(s) {
+        let title = "", always = [], checks = [];
+        for (const l of s.split("\n")) {
+            let m;
+            if ((m = l.match(/^title:\s*(.*)$/))) title = m[1];
+            else if ((m = l.match(/^always:\s*(.*)$/))) always.push(m[1]);
+            else if ((m = l.match(/^(\d+):(\d\d)\s+(eco|scout|read|tech)\s+(.*)$/))) {
+                const [text, then] = m[4].split(" | ");
+                checks.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], kind: m[3], text: text, then: then || "" });
             }
         }
-    }
-    // See sc2/builds/README.md for the format.
-    function parse(s) {
-        const lines = s.split("\n"), path = lines.shift().split("/");
-        const b = { folder: path[path.length - 2], name: path[path.length - 1], type: "", source: "", workers: [], steps: [], adapt: [] };
-        for (const l of lines) {
-            let m;
-            if ((m = l.match(/^(name|type|source):\s*(.*)$/))) b[m[1]] = m[2];
-            else if ((m = l.match(/^workers:\s*(\d+)\s+by\s+(\d+):(\d\d)(?:\s+—\s+(.*))?$/)))
-                b.workers.push({ n: +m[1], t: +m[2] * 60 + +m[3], time: m[2] + ":" + m[3], note: m[4] || "" });
-            else if ((m = l.match(/^(\d+):(\d\d)\s+(\S+)\s+(.*)$/))) {
-                const [action, note] = m[4].split(" — ");
-                b.steps.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], supply: m[3] === "?" || m[3] === "-" ? "" : m[3],
-                    scout: m[3] === "?", action: action, note: note || "" });
-            } else if ((m = l.match(/^if (.*?):\s+(.*)$/))) b.adapt.push({ when: m[1], then: m[2] });
-        }
-        b.steps.sort((x, y) => x.t - y.t);
-        b.workers.sort((x, y) => x.t - y.t);
-        return b;
-    }
-
-    // ── Asking ──────────────────────────────────────────────────────────────
-    property bool askOn: false    // by itself against the AI; Alt+Shift+X otherwise
-    property bool asking: false   // the input is open
-    property var answer: null     // { at, q, mine, from, lines: [{ label, text }] }
-    property var history: []      // this game's questions and answers, for context
-    property string notice: ""
-    property string logPath: ""
-    property bool logged: false
-    property var cards: []
-
-    function notify(text) { notice = text; noticeTimer.restart() }
-    Timer { id: noticeTimer; interval: 2500; onTriggered: sc2.notice = "" }
-
-    function ask() {
-        if (!inGame) return;
-        if (!askOn) { notify("Ask is off: Alt+Shift+X turns it on"); return; }
-        asking = true; // Ask.qml opens its window
-    }
-    // "3 marauders / roach spine": what you scouted, then your own plan to judge.
-    // Or a build to switch to: "cheese", "build blink", "next", or "switch" to
-    // take the build the last answer suggested.
-    function submit(text) {
-        const [q, mine] = text.split("/").map(x => x.trim());
-        if (!q) return;
-        if (switchTo(q.toLowerCase())) return;
-        const card = mine ? null : cards.find(c => c.match.some(w => q.toLowerCase().includes(w)));
-        if (card) return answered({ at: time(clock), q: q, mine: "", from: "card", lines: card.lines });
-        if (asker.running) { notify("Still answering the last one"); return; }
-        answer = { at: time(clock), q: q, mine: mine || "", from: "claude", lines: [], thinking: true };
-        asker.command = Theme.host.concat([`${Quickshell.env("HOME")}/.local/bin/claude`, "-p", "--model", "claude-sonnet-5-5",
-            "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence",
-            "--disable-slash-commands", "--system-prompt", coach, context(q, mine)]);
-        asker.running = true;
-    }
-    function switchTo(q) {
-        if (q === "auto") { cursor = -1; notify("Following the clock"); return true; }
-        if (q === "next" || q === "prev") { step(q === "next" ? 1 : -1); return true; }
-        const m = q.match(/^(?:build|switch|play)\b\s*(.*)$/) || (/^(macro|timing|cheese)$/.test(q) ? [q, q] : null);
-        if (!m) return false;
-        const want = m[1] || (suggested() || "").toLowerCase();
-        const i = want ? choices.findIndex(b => want.split(/\s+/).every(w => (b.name + " " + b.type).toLowerCase().includes(w))) : -1;
-        if (i < 0) { notify(want ? `No ${matchup.toUpperCase().replace("V", "v")} build matches "${want}"` : "No build suggested yet"); return true; }
-        if (i !== pick) step(i - pick);
-        notify("Build: " + build.name);
-        return true;
-    }
-    function suggested() { const l = answer ? answer.lines.find(l => l.label === "Switch") : null; return l ? l.text : "" }
-    function lines(text) {
-        return text.split("\n").map(l => l.match(/^\s*(\w+):\s*(.*)$/)).filter(m => m).map(m => ({ label: m[1], text: m[2] }));
-    }
-    function answered(a) {
-        answer = a;
-        history = history.concat([a]);
-        write(`## ${a.at} ${a.q}${a.mine ? " / " + a.mine : ""} (${a.from})\n` + a.lines.map(l => `${l.label}: ${l.text}`).join("\n") + "\n");
-    }
-
-    readonly property string coach: "You are a StarCraft II coach whispering to a player mid-game (LotV, patch 5.0.17). " +
-        "They typed what they just scouted. Reply in exactly these lines, each under 15 words, no preamble:\n" +
-        "Means: what the opponent is most likely doing, and when it hits.\n" +
-        "Make: the units, tech or upgrades to counter it.\n" +
-        "Now: the one or two actions to take in the next 30 seconds.\n" +
-        "Scout: what to check next, and when.\n" +
-        "Only if they gave their own plan, add: Yours: whether it works, and what to change.\n" +
-        "Only if another of their listed builds fits clearly better now, add: Switch: its exact name.\n" +
-        "Be concrete and standard (what pros do). Keep maximum worker production unless a real threat requires cutting; " +
-        "say how many workers to aim for. Read the scouting against the game time: earlier than usual means aggression."
-    function context(q, mine) {
-        const race = { z: "Zerg", p: "Protoss", t: "Terran", r: "Random" };
-        const next = build ? build.steps.filter(x => x.t > clock).slice(0, 3).map(x => `${x.time} ${x.action}`).join("; ") : "";
-        return `Matchup: ${matchup.toUpperCase().replace("V", "v")} (you are ${race[matchup[0]]}; the opponent is ` +
-            `${race[matchup[2]]}, ${vsComputer ? "the AI" : "a human"}). Game time ${time(clock)}.\n` +
-            (build ? `Build: ${build.name} (${build.type}). Next steps: ${next || "none, the build is done"}.\n` +
-                `Their other builds for this matchup: ${choices.filter(b => b !== build).map(b => `${b.name} (${b.type})`).join("; ") || "none"}.\n` +
-                `The build has ${pace} supply now.` + (workers ? ` Worker goal: ${workers.n} by ${workers.time}.` : "") + "\n" : "") +
-            "Asked earlier this game:" + (history.length ? history.map(a => `\n- ${a.at} ${a.q}: ` +
-                a.lines.map(l => `${l.label}: ${l.text}`).join(" ")).join("") : " nothing") + "\n" +
-            `Just scouted: ${q}` + (mine ? `\nTheir own plan: ${mine}` : "");
-    }
-    Process {
-        id: asker
-        stdout: StdioCollector { id: reply }
-        onExited: code => {
-            const l = code === 0 ? sc2.lines(reply.text) : [];
-            const a = Object.assign({}, sc2.answer, { thinking: false });
-            a.lines = l.length ? l : [{ label: "Error", text: "No answer from claude -p (exit " + code + "); is it signed in?" }];
-            if (l.length) sc2.answered(a); else sc2.answer = a;
-        }
-    }
-
-    // ── Cards and the game log ──────────────────────────────────────────────
-    Process {
-        id: cardLoad
-        command: ["sh", "-c", 'cat "$HOME/.config/sc2/cards/$1.txt" 2>/dev/null', "sh", sc2.matchup]
-        stdout: StdioCollector {
-            onStreamFinished: sc2.cards = text.split(/\n\s*\n/).map(c => {
-                const m = c.trim().match(/^match:\s*(.*)\n([\s\S]*)$/);
-                return m ? { match: m[1].split(",").map(w => w.trim().toLowerCase()).filter(w => w), lines: sc2.lines(m[2]) } : null;
-            }).filter(c => c)
-        }
-    }
-    // The first write of a game starts its log with the matchup and build.
-    function write(text) {
-        if (!logged) {
-            text = `# ${matchup.toUpperCase().replace("V", "v")} against ${vsComputer ? "the AI" : "a human"}, ` +
-                `${new Date().toLocaleString(Qt.locale(), "yyyy-MM-dd HH:mm")}\n\nBuild: ${build ? build.name : "none"}\n\n` + text;
-            logged = true;
-        }
-        Quickshell.execDetached(["sh", "-c", 'mkdir -p "${1%/*}" && printf "%s\\n" "$2" >> "$1"', "sh", logPath, text]);
+        checks.sort((a, b) => a.t - b.t);
+        sc2.title = title;
+        sc2.always = always;
+        sc2.checks = checks;
     }
 }

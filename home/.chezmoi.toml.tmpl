@@ -14,7 +14,7 @@ email = {{ .email | quote }}
 [data.weather]
 location = {{ . | quote }}
 {{- end }}
-{{- /* Your StarCraft II name, so the build panel (quickshell/Sc2.qml) knows which
+{{- /* Your StarCraft II name, so the checkpoint panel (quickshell/Sc2.qml) knows which
        player you are; added here by hand, kept by init. */ -}}
 {{- with dig "sc2" "name" "" . }}
 

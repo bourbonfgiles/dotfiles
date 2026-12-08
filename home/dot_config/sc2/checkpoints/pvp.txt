@@ -1,0 +1,17 @@
+title: PvP
+always: Spend it: bank under 400 minerals, every Nexus making probes
+always: Pylon before every cap: never supply blocked
+always: Batteries before you need them
+0:00 eco 12 probes; pylon at 14, gate at 16
+0:40 scout Probe scout: gas count, Gateway count. No Gateway = proxy
+1:30 read Proxy gates (no Gateway in their main) | Zealot or Adept home, batteries, delay the Nexus
+2:00 eco About 20 probes
+2:30 scout Adept or Stalker at their natural: Nexus? Robo, Stargate or Twilight?
+3:00 eco About 25 probes; Nexus by about 2:55
+3:30 read 3+ gates on 1 base | all-in: batteries, Stalkers, hold the ramp
+4:00 scout Oracle or Observer over their main: tech?
+4:30 read Twilight, no Robo | blink all-in or DTs: Observer or Oracle detection by 5:00
+4:30 read Dark Shrine | Observer now, cannon in the mineral line
+5:00 eco About 40 probes; 3rd Nexus only if safe
+5:00 read Robo with Immortals | don't fight up their ramp; blink micro
+6:00 eco About 50 probes

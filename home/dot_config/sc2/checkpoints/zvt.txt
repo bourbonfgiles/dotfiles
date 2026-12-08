@@ -1,0 +1,27 @@
+title: ZvT
+always: Spend it: bank under 400 minerals, larva never sitting
+always: Overlord before every cap: never supply blocked
+always: Inject with every queen; spare energy into creep tumors
+0:00 eco 12 drones. Overlord 1 to their natural, overlord 2 toward their 3rd
+0:45 eco Natural hatch at 16; gas and pool by 1:10
+1:30 read Reaper in your base | 2 queens and lings hold it; don't chase with drones
+1:40 scout Overlord at their natural: CC down by about 1:40 is standard
+2:00 read no CC at their natural | 1 base: proxy rax, 3-rax or Banshee; roach warren, spine, queens
+2:00 eco 20 drones, 2 queens, ling speed started
+2:45 eco 3rd hatch; about 29 drones
+2:45 scout Lings to their natural and 3rd: 3rd CC? Count Barracks
+3:00 read 3rd CC by 3:00 | greedy Terran: drone hard, safety roaches only
+3:30 eco About 38 drones, 4 queens
+4:00 eco About 50 drones; spores in every mineral line by 4:30 against Banshee and Liberator
+4:00 scout Lings or overlord on their side: Factories, Starports, Armory
+4:00 read 2+ Factories or Tanks (mech) | roach-ravager into swarm hosts or vipers; take the 4th, don't attack into Tanks
+4:00 read 3+ Barracks with Medivacs (bio) | ling-bane-muta or roach-ravager-hydra; Baneling Nest by 4:30
+4:30 read no 3rd CC by 4:30 | big push or drop coming: roaches, spines at the 3rd, hold at about 44 drones
+4:40 tech Lair, +1 missile, overlord speed
+5:00 eco 66 drones (verthimax's ZvT standard)
+5:30 tech Bio with few Missile Turrets: Spire now for mutas
+5:30 scout Overseer over their main: Starport add-ons, Fusion Core?
+5:30 read Fusion Core | Battlecruisers from about 7:00: hydras, queens, corruptors; spores in every base
+6:00 read Liberators over your mineral lines | spores, queens, hydras
+6:30 read Thors in numbers | mutas lose: switch to roach-hydra or lings and banes on the ground
+8:00 eco 4 bases, about 80 drones

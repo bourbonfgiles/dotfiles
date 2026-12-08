@@ -1,0 +1,11 @@
+title: Pv Random
+always: Spend it: bank under 400 minerals, every Nexus making probes
+always: Pylon before every cap: never supply blocked
+0:00 eco 12 probes; pylon at 14, gate at 16
+0:40 scout Probe scout: find their race first
+1:30 read Terran | PvT: CC by 1:40 is standard; Reaper at 2:00
+1:30 read Zerg | PvZ: pool first or 12 pool means lings early; wall
+1:30 read Protoss | PvP: no Gateway in their main = proxy
+2:00 eco About 21 probes
+3:00 eco About 30 probes
+4:00 eco About 40 probes

@@ -1,0 +1,22 @@
+title: PvZ
+always: Spend it: bank under 400 minerals, every Nexus making probes
+always: Pylon before every cap: never supply blocked
+always: Chrono probes early, then Warp Gate and upgrades
+0:00 eco 12 probes; pylon at 14, gate at 16 (0:39)
+0:40 scout Probe to their natural: hatch first or pool first? Gas?
+1:20 read 12 pool or early lings | wall the natural, Zealot in the gap, batteries
+1:25 eco Nexus by 1:25; Cybernetics Core
+2:00 eco About 22 probes
+2:40 scout Shade Adepts into their main: Roach Warren? Baneling Nest? Ling count
+3:00 eco About 30 probes
+3:00 read Early Roach Warren, few drones | roach all-in: batteries, Immortal before the 3rd
+3:30 scout Oracle over their bases: drone count, 4th hatch, Lair
+3:30 read Lots of lings, Baneling Nest | ling-bane flood: wall, batteries, Adepts home
+4:00 eco 3rd Nexus (about 3:50); about 40 probes
+4:30 read Spire | Phoenix and Stalkers; a cannon in each mineral line
+5:00 eco About 50 probes
+5:00 read Hydra Den | storm or Colossus
+5:30 read Lurker Den | Observer with the army; Immortals or Disruptors
+5:30 read Swarm Hosts or Nydus | Oracle on the edges, cannons and batteries home
+6:00 eco About 60 probes
+6:00 read Ultralisks or Brood Lords coming (Hive) | Immortals and archons, or Tempests and Void Rays
