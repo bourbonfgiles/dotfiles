@@ -74,7 +74,7 @@ In game, a sound plays as a row comes due: scouting (message-new-instant), reads
 `counter <their icons> | <your answers> | <don't build>` (single units, shown until mid
 game) and `army <Name> | <their icons> | <your answers> | <don't build>` (compositions, from
 mid game) draw an always-on chart in a sidebar left of the
-game (Sc2Counters.qml): anti-cheese on top, armies below, the current stage lit: their units in yellow, your answers in green, and the units
+game (Sc2Counters.qml): anti-cheese on top, armies below, both lit: their units in yellow, your answers in green, and the units
 not to build crossed out in red.
 
 ## Patch facts the notes rely on (5.0.17)

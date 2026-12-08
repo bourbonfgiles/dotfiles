@@ -4,8 +4,7 @@ import QtQuick
 
 // The StarCraft II counters (Sc2.qml), left of the game window, mirroring
 // Checkpoints.qml on the right: anti-cheese (single units) on top, armies
-// (compositions) below. The one for this stage of the game is lit: single
-// units until mid game, armies from then on. Each row: their units in yellow,
+// (compositions) below, both always lit. Each row: their units in yellow,
 // your answers in green, what not to build crossed out in red.
 PanelWindow {
     id: panel
@@ -20,8 +19,6 @@ PanelWindow {
     mask: Region {}
     visible: Sc2.onScreen && Sc2.inGame && Sc2.counters.length > 0
 
-    readonly property bool armies: Sc2.phaseIndex >= Math.ceil(Sc2.phases.length / 2)
-
     Column {
         x: 28; y: 20; width: panel.width - 56
         spacing: 10
@@ -31,12 +28,9 @@ PanelWindow {
                 id: chart
                 required property bool modelData
                 readonly property var rows: Sc2.counters.filter(c => c.army === modelData)
-                readonly property bool lit: modelData === panel.armies
                 visible: rows.length > 0
                 width: parent.width
                 spacing: 6
-                opacity: lit ? 1 : 0.4
-                Behavior on opacity { NumberAnimation { duration: 400 } }
                 Heading {
                     name: chart.modelData ? "ARMIES" : "ANTI-CHEESE"
                     detail: chart.modelData ? "their army, from mid game" : "their units, early game"
