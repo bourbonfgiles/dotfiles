@@ -1,18 +1,18 @@
 {{- if eq .chezmoi.os "linux" -}}
 #!/bin/sh
-# macOS gets its Nerd Fonts from brew casks. Pinned: to bump, change the
-# version and take the JetBrainsMono.tar.xz line from the release's SHA-256.txt.
+# macOS gets its Nerd Fonts from brew casks. The latest release, checked
+# against the SHA-256.txt published with it.
 set -eu
-version=v3.5.1
-sha=04d5e8f903693f9dd13e16f867e994834e681eb3c72c0d337a770dcda09010cf
 fc-list | grep -qi 'JetBrainsMono Nerd Font' && exit 0
 
+url=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/ryanoasis/nerd-fonts/releases/latest)
+base="https://github.com/ryanoasis/nerd-fonts/releases/download/${url##*/}"
 dir="$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
-tar=$(mktemp)
-curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/download/$version/JetBrainsMono.tar.xz" -o "$tar"
-echo "$sha  $tar" | sha256sum -c --quiet -
+tmp=$(mktemp -d)
+curl -fsSL "$base/JetBrainsMono.tar.xz" -o "$tmp/JetBrainsMono.tar.xz"
+curl -fsSL "$base/SHA-256.txt" | grep ' JetBrainsMono.tar.xz$' | (cd "$tmp" && sha256sum -c --quiet -)
 mkdir -p "$dir"
-tar -xJf "$tar" -C "$dir"
-rm -f "$tar"
+tar -xJf "$tmp/JetBrainsMono.tar.xz" -C "$dir"
+rm -rf "$tmp"
 fc-cache -f
 {{ end -}}

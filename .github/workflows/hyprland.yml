@@ -43,16 +43,17 @@ jobs:
       - name: Maximize build space
         uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
 
+      # The latest release, checked against its published checksums.
       - name: Install chezmoi
-        env:
-          CHEZMOI_VERSION: 2.74.2
-          CHEZMOI_SHA256: 5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb
         run: |
           set -euo pipefail
-          tarball="chezmoi_${CHEZMOI_VERSION}_linux_amd64.tar.gz"
-          curl -fsSL -o "$RUNNER_TEMP/$tarball" \
-            "https://github.com/twpayne/chezmoi/releases/download/v${CHEZMOI_VERSION}/$tarball"
-          echo "${CHEZMOI_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          url=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/twpayne/chezmoi/releases/latest)
+          tag=${url##*/}
+          base="https://github.com/twpayne/chezmoi/releases/download/$tag"
+          tarball="chezmoi_${tag#v}_linux_amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" "$base/$tarball"
+          curl -fsSL "$base/chezmoi_${tag#v}_checksums.txt" | grep " $tarball\$" \
+            | (cd "$RUNNER_TEMP" && sha256sum -c -)
           mkdir -p "$HOME/.local/bin"
           tar -xzf "$RUNNER_TEMP/$tarball" -C "$HOME/.local/bin" chezmoi
 
