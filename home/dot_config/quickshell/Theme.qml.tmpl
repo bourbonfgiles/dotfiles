@@ -47,10 +47,12 @@ Singleton {
     readonly property var host: Quickshell.env("TOOLBOX_PATH") ? ["flatpak-spawn", "--host", "--watch-bus"] : []
 
     // Starts an app or command from the bar in its own systemd scope, so
-    // restarting Quickshell doesn't take the app down with it.
+    // restarting Quickshell doesn't take the app down with it. systemd-run
+    // would expand $HOME itself (badly): sh does it instead.
     function run(cmd) {
         Quickshell.execDetached((Quickshell.env("TOOLBOX_PATH") ? ["flatpak-spawn", "--host"] : []).concat(
-            ["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice", "sh", "-c", cmd]))
+            ["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice",
+             "--expand-environment=no", "sh", "-c", cmd]))
     }
 
     function glyph(cp) { return String.fromCodePoint(cp) }
