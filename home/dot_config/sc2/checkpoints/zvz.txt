@@ -18,7 +18,7 @@ phase 2:00 Early game | Ling speed first, match their lings | Spine at the natur
 2:00 scout Ling at their natural: what's coming?
 - banenest Bane Nest | bane | spine queen bane
 - roach Roach Warren | roach ravager | spine roach
-- ling Lings, few drones | ling | spine queen
+- ling Mass lings | ling | spine queen
 - lair Early Lair | muta | spore queen
 2:33 tech Lair, 3rd queen; drones 28
 3:14 tech Evo, Roach Warren, 3 gas

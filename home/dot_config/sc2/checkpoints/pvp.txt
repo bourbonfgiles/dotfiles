@@ -19,13 +19,13 @@ phase 2:30 Early game | Nexus at 3:26 behind Stalkers | Robo, Stargate or Twilig
 - robo Robo | immortal colossus | immortal
 - stargate Stargate | oracle voidray phoenix | stalker
 - twilight Twilight | stalker dt | observer
-- gateway 3+ gates, 1 base | stalker zealot | stalker
+- gateway 1 base gates | stalker zealot | stalker
 4:30 tech Twilight, Blink
 phase 5:00 Mid game | 3rd Nexus when safe | Scout every 90 s | Never fight up a ramp
 5:00 eco Probes 40
 5:30 scout Observer: their tech?
 - robobay Robo Bay | colossus disruptor | voidray stalker
-- archives Templar Archives | storm archon | immortal colossus
+- archives Templar Arch | storm archon | immortal colossus
 - shrine Dark Shrine | dt | observer cannon
 6:00 eco Probes 48
 7:00 eco Probes 55

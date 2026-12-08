@@ -17,7 +17,7 @@ phase 2:13 Early game | Oracles harass, Adepts scout | Roaches or banes? Scout t
 2:40 scout Adept shades in their main: what's coming?
 - roach Roach Warren | roach ravager | immortal stalker
 - banenest Bane Nest | bane ling | zealot adept
-- ling Lings, few drones | ling | zealot adept
+- ling Mass lings | ling | zealot adept
 3:05 tech 2 Oracles: hit drones, then scout
 3:45 scout Oracle over their bases: greedy or not?
 - hatch 4th hatch | | nexus oracle
