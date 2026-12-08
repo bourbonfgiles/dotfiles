@@ -2,10 +2,12 @@ title: ZvP
 phase 0:00 Opening | Drone every larva | Overlords: your natural, then theirs | Spend: no bank
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:57 tech 2 queens, 2 lings, overlord; drones 20
+1:00 read Probe and Pylon at your natural | 4 drones per Pylon, kill it
 2:00 read No natural Nexus | all-in: lings, spine
 2:12 tech Ling speed; pull drones off gas
 phase 2:30 Early game | 3 bases, drone hard | Roaches, not banes, vs Protoss | Spore only if you see Stargate
 2:30 scout Ling at natural: Stargate or Twilight?
+2:30 read Cannons near your natural | hatch elsewhere; ravagers
 2:43 tech 3rd hatch, 3rd queen, 2 overlords
 3:00 eco Drones 32
 3:20 tech 4th queen; drones back to gas
@@ -25,7 +27,7 @@ phase 5:00 Mid game | Drones to 66, unless all-in seen | Scout every 90 s | Kill
 6:00 read Robo Bay | corruptors, 2 per Colossus
 6:15 tech Hive
 6:30 read Templar Archives | attack before storm lands
-6:30 read 2+ Stargates | hydras, corruptors, spores
+6:30 read Void Rays | hydras, queens, spores; no corruptors
 7:30 scout Lings at their 4th: kill it
 phase 8:00 Late game | Hive, Vipers, 4-5 bases | Scout every 90 s | Bank a remax before fights
 8:00 eco Drones 75-80
