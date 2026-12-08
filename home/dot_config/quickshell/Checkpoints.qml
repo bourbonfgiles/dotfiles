@@ -69,7 +69,7 @@ PanelWindow {
     }
 
     Column {
-        x: 28; y: 20; width: Theme.panelWidth - 56
+        x: 28; y: 20; width: panel.width - 56
         spacing: 8
 
         Item {
@@ -198,11 +198,12 @@ PanelWindow {
                             }
                             // What the scout can find, in icons: their tech (captioned),
                             // "?" over the units it makes, then your answer.
-                            Column {
+                            Grid {
                                 id: forks
-                                x: 70; y: text.height + 4
-                                width: parent.width - x - 6
-                                bottomPadding: children.length > 1 ? 4 : 0
+                                x: 88; y: text.height + 6
+                                width: parent.width - x - 8
+                                columns: 2; columnSpacing: 10; rowSpacing: 8
+                                bottomPadding: children.length > 1 ? 8 : 0
                                 Repeater {
                                     // Folded away 90 s after the scout.
                                     model: Sc2.clock - row.modelData.t > 90 ? [] : row.modelData.branches
@@ -210,11 +211,11 @@ PanelWindow {
                                         id: fork
                                         required property var modelData
                                         required property int index
-                                        width: parent.width; height: 66
-                                        T { y: 16; color: Theme.overlay; text: fork.index === row.modelData.branches.length - 1 ? Theme.glyph(0x2514) : Theme.glyph(0x251C) }
+                                        width: (forks.width - forks.columnSpacing) / 2; height: 66
+                                        Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
                                         Item {
-                                            x: 20; width: 104; height: parent.height
-                                            Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 2; size: 38; name: fork.modelData.icon; color: Theme.yellow }
+                                            x: 6; width: 110; height: parent.height
+                                            Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 4; size: 38; name: fork.modelData.icon; color: Theme.yellow }
                                             Text {
                                                 anchors.horizontalCenter: parent.horizontalCenter; y: 43
                                                 width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
@@ -223,7 +224,7 @@ PanelWindow {
                                             }
                                         }
                                         Row {
-                                            x: 132; y: 9; spacing: 6
+                                            x: 124; y: 17; spacing: 6
                                             T { visible: fork.modelData.maybe.length > 0; y: 2; color: Theme.muted; text: "?" }
                                             Repeater {
                                                 model: fork.modelData.maybe
@@ -231,7 +232,7 @@ PanelWindow {
                                             }
                                         }
                                         Row {
-                                            x: 276; y: 1; spacing: 2
+                                            x: parent.width - width - 8; y: 2; spacing: 2
                                             T { y: 10; color: Theme.muted; text: Theme.glyph(0x2192) }
                                             Repeater {
                                                 model: fork.modelData.answer
