@@ -7,8 +7,9 @@ import QtQuick
 // path as icon cards, then the current phase and the next in two
 // columns, each with its checkpoints. The current phase is lit with a bar beside it;
 // past ones fade. Each row's icon
-// is the building or unit it names (Sc2Icon.qml), coloured by kind: green
-// workers, aqua scouting, yellow reads, purple tech.
+// is the building or unit it names (Sc2Icon.qml); its stripe and time are
+// coloured by what it is about: green macro, orange army, purple buildings,
+// aqua scouting, yellow reads.
 PanelWindow {
     id: panel
     WlrLayershell.layer: WlrLayer.Top
@@ -27,7 +28,18 @@ PanelWindow {
     readonly property var checks: Sc2.checks
     readonly property var phases: Sc2.phases
     readonly property int next: { const i = checks.findIndex(c => c.t > Sc2.clock); return i < 0 ? checks.length : i }
-    readonly property var colors: ({ eco: Theme.green, scout: Theme.aqua, read: Theme.yellow, tech: Theme.purple })
+    // Each row's colour says what it is about: macro, army, buildings, scouting or a read.
+    readonly property var colors: ({ macro: Theme.green, army: Theme.orange, building: Theme.purple, scout: Theme.aqua, read: Theme.yellow })
+    readonly property var groups: [["macro", "Macro"], ["army", "Army"], ["building", "Buildings"], ["scout", "Scout"], ["read", "Read"]]
+    readonly property var macroIcons: ["hatch", "queen", "drone", "gas", "overlord"]
+    readonly property var armyIcons: ["ling", "roach", "ravager", "hydra", "bane", "muta", "lurker", "ultra", "corruptor",
+        "viper", "swarmhost", "broodlord", "infestor", "overseer"]
+    function group(c) {
+        if (c.kind === "eco") return "macro";
+        if (c.kind !== "tech") return c.kind;
+        const i = iconFor(c);
+        return macroIcons.includes(i) ? "macro" : armyIcons.includes(i) ? "army" : "building";
+    }
 
     // A phase's checkpoints, from its start to the next phase's, and where
     // they start in checks (QML hands the Repeater copies, so no indexOf).
@@ -45,7 +57,7 @@ PanelWindow {
         [/pylon/i, "pylon"], [/nexus/i, "nexus"], [/stargate|phoenix|void ray/i, "stargate"],
         [/twilight|charge/i, "twilight"], [/blink/i, "blink"], [/forge/i, "forge"], [/robo|immortal|colossus/i, "robo"],
         [/oracle/i, "oracle"], [/cannon/i, "cannon"], [/\bgates?\b|gateway|adept|stalker/i, "gateway"], [/\bcore\b/i, "core"],
-        [/mutas?\b/i, "muta"], [/\bbanes?\b|baneling/i, "bane"], [/swarm host/i, "swarmhost"], [/ultra/i, "ultra"],
+        [/mutas?\b/i, "muta"], [/bane nest|bane speed/i, "banenest"], [/\bbanes?\b|baneling/i, "bane"], [/swarm host/i, "swarmhost"], [/ultra/i, "ultra"],
         [/barracks/i, "barracks"], [/factor(y|ies)/i, "factory"], [/starport/i, "starport"], [/armory/i, "armory"],
         [/fusion core/i, "fusion"], [/\btanks?\b/i, "tank"], [/\bthors?\b/i, "thor"], [/hellion/i, "hellion"],
         [/widow mine|\bmines\b/i, "mine"], [/banshee/i, "banshee"], [/liberator/i, "liberator"],
@@ -80,7 +92,21 @@ PanelWindow {
 
         Item {
             width: parent.width; height: clock.height
-            T { anchors.bottom: parent.bottom; color: Theme.blue; font.bold: true; text: Sc2.title }
+            T { id: title; anchors.bottom: parent.bottom; color: Theme.blue; font.bold: true; text: Sc2.title }
+            // The row colours' key.
+            Row {
+                anchors.left: title.right; anchors.leftMargin: 28; anchors.bottom: parent.bottom; anchors.bottomMargin: 3
+                spacing: 16
+                Repeater {
+                    model: panel.groups
+                    Row {
+                        required property var modelData
+                        spacing: 6
+                        Rectangle { y: 4; width: 14; height: 14; radius: 3; color: panel.colors[parent.modelData[0]] }
+                        Text { font { family: Theme.mono; pointSize: Theme.size - 1 } color: panel.colors[parent.modelData[0]]; text: parent.modelData[1] }
+                    }
+                }
+            }
             T { id: clock; anchors.right: parent.right; font.pointSize: Theme.size + 8; color: Theme.yellow; text: Sc2.time(Sc2.clock) }
         }
 
@@ -111,6 +137,11 @@ PanelWindow {
                         radius: Theme.radius / 2
                         color: step.isNext ? Theme.surface : "transparent"
                         border { width: 1; color: step.isNext ? Theme.accent : Theme.overlay }
+                        Rectangle {
+                            anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 1
+                            width: parent.width - 16; height: 3; radius: 2
+                            color: panel.colors[panel.macroIcons.includes(step.modelData.icon) ? "macro" : panel.armyIcons.includes(step.modelData.icon) ? "army" : "building"]
+                        }
                         opacity: step.done ? 0.45 : 1
                         Sc2Icon {
                             anchors.horizontalCenter: parent.horizontalCenter; y: 8
@@ -188,8 +219,10 @@ PanelWindow {
                                     color: justNow ? Theme.overlay : isNext ? Theme.surface : "transparent"
                                     opacity: section.current && done && !justNow ? 0.45 : 1
 
-                                    T { x: 6; y: 9; color: Theme.muted; text: row.modelData.time }
-                                    Sc2Icon { x: 80; y: 4; size: 40; name: panel.iconFor(row.modelData); color: panel.colors[row.modelData.kind] }
+                                    readonly property color tint: panel.colors[panel.group(modelData)]
+                                    Rectangle { x: 0; y: 4; width: 4; height: Math.max(text.height, 40); radius: 2; color: row.tint }
+                                    T { x: 12; y: 9; color: row.tint; opacity: 0.8; text: row.modelData.time }
+                                    Sc2Icon { x: 80; y: 4; size: 40; name: panel.iconFor(row.modelData); color: row.tint }
                                     T {
                                         id: text
                                         x: 132; y: 9; width: parent.width - x - (row.isNext ? 80 : 6)
