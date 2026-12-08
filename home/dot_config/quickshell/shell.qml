@@ -1,12 +1,21 @@
 import Quickshell
+import QtQuick
 
 // The animated wallpaper, the top bar, the desktop panels either side (on the
 // background layer, under windows) and the space they reserve (Zone.qml).
+// One set per screen, rebuilt when a screen comes back (HDMI <-> DP swap).
 ShellRoot {
     Wallpaper {}
-    Bar {}
-    LeftPanel {}
-    RightPanel {}
-    Zone { side: "left" }
-    Zone { side: "right" }
+    Variants {
+        model: Quickshell.screens
+
+        Scope {
+            required property var modelData
+            Bar { screen: modelData }
+            LeftPanel { screen: modelData }
+            RightPanel { screen: modelData }
+            Zone { screen: modelData; side: "left" }
+            Zone { screen: modelData; side: "right" }
+        }
+    }
 }
