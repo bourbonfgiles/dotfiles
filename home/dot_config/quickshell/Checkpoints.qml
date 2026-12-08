@@ -5,7 +5,7 @@ import QtQuick
 // The StarCraft II matchup's checkpoints (Sc2.qml), right beside the game
 // window (over the right panel) while a game is on screen: one section per
 // phase (opening to late game) with its goals and checkpoints. The current
-// phase is lit with a bar beside it, past ones shrink to their heading; in it, done checkpoints
+// phase is lit with a bar beside it, past ones fade, then scroll away two minutes into the next; in it, done checkpoints
 // fade and the next counts down. Dots: green workers, aqua scouting, yellow
 // reads, purple tech.
 PanelWindow {
@@ -66,18 +66,25 @@ PanelWindow {
                 required property int index
                 readonly property bool current: index === Sc2.phaseIndex
                 readonly property bool past: index < Sc2.phaseIndex
-                width: parent.width; height: col.height
+                // Two minutes into the next phase, a finished one scrolls away.
+                readonly property bool gone: past && Sc2.clock >= panel.phases[index + 1].t + 120
+                property real shift: gone ? col.height : 0
+                Behavior on shift { NumberAnimation { duration: 800; easing.type: Easing.InOutQuad } }
+                width: parent.width; height: col.height - shift
+                visible: height > 0.5
+                clip: shift > 0
                 opacity: past ? 0.35 : current ? 1 : 0.7
                 Behavior on opacity { NumberAnimation { duration: 400 } }
 
                 Rectangle { visible: section.current; x: -14; width: 3; height: parent.height; radius: 2; color: Theme.accent }
                 Column {
                     id: col
+                    y: -section.shift
                     width: parent.width
                     spacing: 3
                     Heading { name: section.modelData.name.toUpperCase(); detail: "from " + Sc2.time(section.modelData.t) }
                     Repeater {
-                        model: section.past ? [] : section.modelData.goals
+                        model: section.modelData.goals
                         T {
                             required property string modelData
                             width: parent.width
@@ -85,9 +92,9 @@ PanelWindow {
                             text: Theme.glyph(0x203A) + " " + panel.esc(modelData)
                         }
                     }
-                    Item { width: 1; height: section.past ? 0 : 4 }
+                    Item { width: 1; height: 4 }
                     Repeater {
-                        model: section.past ? [] : panel.within(section.index)
+                        model: panel.within(section.index)
                         Rectangle {
                             id: row
                             required property var modelData
