@@ -48,6 +48,7 @@ do 6:00 ling 6 ling pairs
 do 6:15 @68 gas Gas 6
 do 6:22 @69 evo +1 Melee
 do 6:51 @72 banenest Bane Speed
+do 6:56 @72 hatch Macro Hatch
 do 7:00 @73 infestor Infest. Pit
 do 7:00 scout Changeling
 do 7:00 ling 11 ling pairs
@@ -71,11 +72,13 @@ if 5:00 ling Lings run in free | Hit the 3rd CC
 if 5:30 fusion Fusion Core | Spire now
 if 5:30 starport 2+ Starports | Spores, Hydra Den
 if 5:30 ghost Ghost Academy | Hive, Ultralisk Cavern
+if 5:30 hatch Minerals 500+, no larvae | Macro Hatch at home
 if 6:30 cc No 3rd CC | 2 spines at the front
 if 7:00 tank Tanks sieged | Never run in: Infestation Pit, Vipers
 if 7:00 bc Battlecruisers | Spire now
 if 7:00 banshee Cloak Banshee | Spore per base, Overseer
 if 8:00 gas Gas over 1,000 | Spend: banes, mutas
+if 8:30 hatch Minerals 500+, no larvae | Macro Hatch at home
 if 10:00 factory Mech moving out | Hit its bases
 
 # Counters: single units until mid game (cheese, early pressure)

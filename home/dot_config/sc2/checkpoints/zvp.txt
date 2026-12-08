@@ -75,6 +75,7 @@ if 4:00 nexus Early 3rd Nexus | Drone to 66, 4th hatch
 if 4:30 adept Glaive Adepts, 8+ | Warren now, 2 spines a base
 if 4:30 oracle 1-2 air units | 1 spore per base only
 if 4:30 robobay Robo Bay | Spire now
+if 5:30 hatch Minerals 500+, no larvae | Macro Hatch at home
 if 6:00 beacon Fleet Beacon | Attack now
 if 6:00 stargate 2+ Stargates | Spore per base, Hydra Den
 if 6:00 shrine Dark Shrine | Overseer with your army
@@ -83,6 +84,7 @@ if 7:00 zealot Charge | Fight on creep, spines at the front
 if 7:00 nexus 3rd Nexus, no battery | Attack at 40 army
 if 7:00 archives Templar Archives | Lurker Den; raid bases
 if 8:30 beacon Carriers | Spire, Hydra Den
+if 8:30 hatch Minerals 500+, no larvae | Macro Hatch at home
 
 # Counters: single units until mid game (cheese, early pressure)
 counter adept | roach queen spine | ling

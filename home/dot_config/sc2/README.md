@@ -23,7 +23,10 @@ game, never on the right.
 
 Steps come from pro replays (12-worker patches): each building, gas, queen and upgrade at
 its median start, the drones pros had then (interpolated from their drones each minute), and
-army counts at each minute. Upgrades start at their completion less research time.
+army counts at each minute. Upgrades start at their completion less research time. Macro hatches are hatches pros
+built within 15 cells of another (expansions are 20+ away). Unit stats and research times are
+checked against BurnySc2's sc2-techtree data for 5.0.17 (extracted from the game; Liquipedia
+refuses scripted fetches).
 
 The Protoss files are still rows of text (`m:ss kind text`, `- icon` forks): the panel
 shows them as cards with their full text until they're rewritten as `do` and `if` lines.
