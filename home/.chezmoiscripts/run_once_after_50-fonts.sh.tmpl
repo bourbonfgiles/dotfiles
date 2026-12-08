@@ -1,11 +1,18 @@
 {{- if eq .chezmoi.os "linux" -}}
 #!/bin/sh
-# macOS gets its Nerd Fonts from brew casks.
+# macOS gets its Nerd Fonts from brew casks. Pinned: to bump, change the
+# version and take the JetBrainsMono.tar.xz line from the release's SHA-256.txt.
 set -eu
+version=v3.5.1
+sha=04d5e8f903693f9dd13e16f867e994834e681eb3c72c0d337a770dcda09010cf
 fc-list | grep -qi 'JetBrainsMono Nerd Font' && exit 0
 
 dir="$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+tar=$(mktemp)
+curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/download/$version/JetBrainsMono.tar.xz" -o "$tar"
+echo "$sha  $tar" | sha256sum -c --quiet -
 mkdir -p "$dir"
-curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz | tar -xJ -C "$dir"
+tar -xJf "$tar" -C "$dir"
+rm -f "$tar"
 fc-cache -f
 {{ end -}}

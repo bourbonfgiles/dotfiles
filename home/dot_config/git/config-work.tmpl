@@ -4,6 +4,12 @@
 [user]
 	name = {{ .git.work.name | quote }}
 	email = {{ .git.work.email | quote }}
+
+# The personal key doesn't sign work commits.
+[commit]
+	gpgsign = false
+[tag]
+	gpgsign = false
 {{- else }}
 # No work identity configured.
 # On this machine, add to ~/.config/chezmoi/chezmoi.toml then re-apply:

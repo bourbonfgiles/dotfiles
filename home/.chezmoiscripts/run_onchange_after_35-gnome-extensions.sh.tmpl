@@ -1,31 +1,42 @@
 {{- if eq .chezmoi.os "linux" -}}
 #!/bin/sh
-# Installs GNOME extensions for this user from extensions.gnome.org, at the
-# newest release for the running Shell. Re-runs when the list changes.
-# Per-user, so they change without an image rebuild; the cost is that one can
-# lag a GNOME upgrade, and GNOME disables it until its author catches up.
-# Shell updates user extensions on its own after that. 40-gnome enables them.
+# Installs GNOME extensions for this user from extensions.gnome.org, each
+# pinned to a release (version_tag) and checked against its SHA-256. Re-runs
+# when the list changes. Per-user, so they change without an image rebuild.
+# After a GNOME upgrade, bump each pin to its release for the new Shell:
+#   curl -s "https://extensions.gnome.org/extension-info/?uuid=UUID&shell_version=N"
+# gives version_tag; download it and take its sha256sum.
+# Shell's own updater can still move them forward between runs; a re-run
+# puts the pinned release back. 40-gnome enables them.
 set -eu
 command -v gnome-extensions >/dev/null || exit 0
 
 new=
-shell=$(gnome-shell --version | sed 's/[^0-9]*\([0-9]*\).*/\1/')
-for uuid in dash-to-dock@micxgx.gmail.com tilingshell@ferrarodomenico.com steal-my-focus-window@steal-my-focus-window \
-  blur-my-shell@aunetx just-perfection-desktop@just-perfection rounded-window-corners@fxgn space-bar@luchrioh \
-  quake-terminal@diegodario88.github.io appindicatorsupport@rgcjonas.gmail.com; do
-  [ -d "$HOME/.local/share/gnome-shell/extensions/$uuid" ] && continue
+# uuid version version_tag sha256
+while read -r uuid version tag sha; do
   [ -d "/usr/share/gnome-shell/extensions/$uuid" ] && continue
-  url=$(curl -fsS "https://extensions.gnome.org/extension-info/?uuid=$uuid&shell_version=$shell" \
-    | sed -n 's/.*"download_url": *"\([^"]*\)".*/\1/p') || url=
-  if [ -z "$url" ]; then
-    echo "GNOME extension $uuid has no release for GNOME $shell" >&2
+  meta="$HOME/.local/share/gnome-shell/extensions/$uuid/metadata.json"
+  [ -f "$meta" ] && grep -Eq "\"version\": *$version([,}[:space:]]|$)" "$meta" && continue
+  zip=$(mktemp --suffix=.zip)
+  curl -fsSL "https://extensions.gnome.org/download-extension/$uuid.shell-extension.zip?version_tag=$tag" -o "$zip"
+  if ! echo "$sha  $zip" | sha256sum -c --quiet -; then
+    echo "GNOME extension $uuid: checksum mismatch, not installed" >&2
+    rm -f "$zip"
     continue
   fi
-  zip=$(mktemp --suffix=.zip)
-  curl -fsSL "https://extensions.gnome.org$url" -o "$zip"
   gnome-extensions install --force "$zip"
   rm -f "$zip"
   new="$new $uuid"
-done
+done <<'EOF'
+dash-to-dock@micxgx.gmail.com 111 79422 570c4f6ffffee71c13c6f97bc3beddf0f0edc3d0cef01dbc79473ffa3b2c92fb
+tilingshell@ferrarodomenico.com 77 76684 17ab42f990d9b55f66009f50089ca172c62d206b03d0534ac5d9b63cf44e1cd1
+steal-my-focus-window@steal-my-focus-window 8 75224 ab49d93f6070618699b8969c975b8c68f5c46a8449009efdf52cf327f0f1b31c
+blur-my-shell@aunetx 78 78246 065d53b27dff3bbdd867deeab0316c030da7702c8c313c2a734d0eb05cf4f4a7
+just-perfection-desktop@just-perfection 37 74466 c54ccd627540d86e6baf06c699f624ba7d5229aedfc8b00b0dc7182c6538eda8
+rounded-window-corners@fxgn 26 78149 5c9e7b1b3def34c7fabb2054bb128a65394017eadd902f1606b0aedd506d8c2f
+space-bar@luchrioh 40 76085 13e025ba4ac95ec5f0795b159a4edf83b58b80e2db9d6d575be6f4e4a605b9d2
+quake-terminal@diegodario88.github.io 43 77206 bbd7d469111aed8119f9e15b227173737a7a8156fc5ab8b92fe107c493edf5a1
+appindicatorsupport@rgcjonas.gmail.com 66 75340 94fe0ef32b84f184fee0ce2bb0edca7020a99e48210c43bbfc0c884a5c4660de
+EOF
 [ -z "$new" ] || echo "Installed$new. They load after you log out and back in."
 {{ end -}}
