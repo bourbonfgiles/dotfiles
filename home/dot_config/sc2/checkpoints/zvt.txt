@@ -1,25 +1,25 @@
 title: ZvT
-phase 0:00 Opening | Drone every larva | Overlords to their natural and 3rd | Spend: no bank
-1:30 read Reaper | 2 queens and lings; drones stay mining
-2:00 eco Drones: aim 18, pro 20. Queens: 2
-2:00 read No CC at their natural | 1 base: roach warren, spine
-phase 2:30 Early game | 3 bases, ling speed, drone hard | Scout at 2:45 and 4:00: bio or mech? | Spores at 4:30 for Banshee and Liberator
-2:45 scout Lings at their natural and 3rd: Barracks or Factories?
-3:00 eco Drones: aim 28, pro 32
-3:30 eco Drones: aim 36, pro 42. Queens: 4
-4:00 eco Drones: aim 42, pro 50
-4:00 scout Lings on their side: Factory count? Armory? Starport add-on?
-4:00 read 2+ Factories or Tanks (mech) | swarm hosts, more bases
-4:00 read Barracks and Medivacs (bio) | ling-bane-muta or roach-ravager-hydra
-phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s: overseer or changeling | Never attack into sieged Tanks
-5:00 eco Drones: aim 58, pro 66. Queens: 6-8
-5:30 scout Overseer over their main: Fusion Core? Starport count?
-5:30 read Fusion Core | Battlecruisers soon: mass queens, then corruptors
-6:00 eco Drones: 66 now (pro). Stop and make army
+phase 0:00 Opening | Drone every larva | Overlords: their natural and 3rd | Spend: no bank
+1:30 read Reaper | queens and lings, drones mine
+2:00 eco Drones 18 (pro 20), queens 2
+2:00 read No CC at natural | 1 base: roaches, spine
+phase 2:30 Early game | 3 bases, ling speed, drone hard | Bio or mech? Scout to know | Spores at 4:30
+2:45 scout Lings: 3rd CC? Barracks or Factories?
+3:00 eco Drones 28 (pro 32)
+3:30 eco Drones 36 (pro 42), queens 4
+4:00 eco Drones 42 (pro 50)
+4:00 scout Lings: Factory count? Armory?
+4:00 read 2+ Factories (mech) | swarm hosts, more bases
+4:00 read Bio | ling-bane-muta or roach-hydra
+phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s | Never attack sieged Tanks
+5:00 eco Drones 58 (pro 66), queens 6-8
+5:30 scout Overseer: Fusion Core? Starports?
+5:30 read Fusion Core | mass queens, then corruptors
+6:00 eco 66 drones: make army now
 6:20 tech Hive
-7:00 scout Changeling: Factory and Starport count; Thors?
-7:00 read Mech sitting on 3 bases | swarm hosts at their 4th
-phase 8:00 Late game | Vipers, 5 bases, 80 drones | Scout every 90 s: where are the Tanks? | Hit two places at once
-8:30 scout Overseer: Battlecruiser count? 4th CC?
-9:00 read Thors and Battlecruisers | corruptors and vipers
-10:00 read Big mech army moving out | let it walk; counterattack its bases
+7:00 scout Changeling: Thors? Tank count?
+7:00 read Mech on 3 bases | swarm hosts at their 4th
+phase 8:00 Late game | Vipers, 5 bases, 80 drones | Scout every 90 s | Hit two places at once
+8:30 scout Overseer: Battlecruiser count?
+9:00 read Thors and BCs | corruptors and vipers
+10:00 read Mech moving out | counterattack its bases

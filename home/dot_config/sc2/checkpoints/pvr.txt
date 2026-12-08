@@ -1,5 +1,7 @@
 title: Pv Random
-phase 0:00 Opening | Probes non-stop | Probe scout: find their race | Spend: no bank
-1:30 read Terran | PvT: Reaper at 2:00
-1:30 read Zerg | PvZ: early lings means 12 pool, wall
-1:30 read Protoss | PvP: no Gateway in the main = proxy
+phase 0:00 Opening | Probes non-stop | Find their race | Spend: no bank
+0:40 scout Probe: their race?
+1:30 read Terran | Reaper at 2:00
+1:30 read Zerg | early lings = wall
+1:30 read Protoss | no Gateway = proxy
+2:00 eco Probes 18 (pro 21)

@@ -1,12 +1,16 @@
 title: ZvZ
-phase 0:00 Opening | Drone, but queens home early | Overlord to their natural | Watch for lings by 1:40 (12 pool)
-1:20 read Lings by 1:40 | pull drones, queens, spine
-phase 2:00 Early game | Scout their wall: Baneling Nest? Roach Warren? | Your own lings match theirs | Compare drone counts at 3:50
-2:30 read Baneling Nest | spine and queens, your own banes
-3:30 read Roach Warren, few drones | roach all-in: roaches, spines
-4:00 eco Drones: aim 38, pro 45
-phase 5:00 Mid game | Roach-ravager or mutas, +1 | 3rd base when safe | Spores if they have a Spire
-5:30 tech +1 done: roach-ravager timing or 3rd base
-6:00 eco Drones: aim 55, pro 66
-2:00 eco Queens: 2, on hold position
-3:30 eco Queens: 4
+phase 0:00 Opening | Drone, queens home early | Overlord to their natural | Lings by 1:40 = 12 pool
+1:20 read Early lings | pull drones, queens, spine
+2:00 eco Drones 16 (pro 18), queens 2
+phase 2:00 Early game | Match their lings | Scout their wall | Compare drones at 3:50
+2:00 scout Lings: Baneling Nest? Roach Warren?
+2:30 read Baneling Nest | spine, queens, own banes
+3:00 eco Drones 24 (pro 28)
+3:30 read Roach Warren, few drones | roaches, spines
+3:30 eco Queens 4
+3:50 scout Ling at their 3rd: fewer drones = all-in
+4:00 eco Drones 38 (pro 45)
+phase 5:00 Mid game | Roach-ravager or mutas, +1 | Scout every 90 s | Spores if they have Spire
+4:30 read Their Spire | spores and queens
+5:30 tech +1 done: attack or take 3rd
+6:00 eco Drones 55 (pro 66)

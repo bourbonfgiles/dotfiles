@@ -1,26 +1,24 @@
 title: PvZ
-phase 0:00 Opening | Probes non-stop, chrono them | Probe to their natural | Wall if lings come early
-0:40 scout Probe at their natural: hatch first or pool first? Gas?
-1:20 read Lings by 1:40 (12 pool) | wall, Zealot in the gap, battery
-2:00 eco Probes: aim 19, pro 22
-phase 2:30 Early game | 3rd Nexus by 4:00 | Scout at 2:40 and 3:30: roaches or banes? | Batteries at every base
-2:40 scout Adept shades: Roach Warren? Baneling Nest? Ling count?
-3:00 eco Probes: aim 26, pro 30
-3:00 read Roach Warren, few drones | batteries, Immortal before your 3rd
-3:30 scout Oracle over their bases: drones, Lair, 4th hatch
-3:30 read Lots of lings and banes | wall, batteries, Adepts home
-4:00 eco Probes: aim 34, pro 40
-phase 4:30 Mid game | Probes to 66, then army | Scout every 90 s: Observer or Oracle | Know their tech: build its answer
-4:30 scout Oracle or Observer: Hydra Den? Spire? Roach count?
-4:30 read Spire | Phoenix and Stalkers, cannon per mineral line
-5:00 eco Probes: aim 43, pro 50
-5:30 scout Observer: Lurker Den? Infestation Pit?
-5:30 read Lurker Den | Observer with the army; Immortals or Disruptors
-6:00 eco Probes: aim 51, pro 60
-6:30 scout Observer at their 5th and over their main: Hive yet?
-7:30 eco Probes: aim 56, pro 66. 4th Nexus
-phase 8:00 Late game | Archons, storm, then Carriers | Scout every 90 s: Ultras, Brood Lords, Vipers? | Cannons and batteries at every base
-8:30 scout Observer: Ultralisk Cavern? Greater Spire? Viper count?
-9:00 read Hive (Ultras, Brood Lords) | archons and storm, or Carriers
-10:00 scout Observer: where is their remax? How many bases?
-11:30 tech Fleet Beacon; Carriers from 12:30
+phase 0:00 Opening | Probes non-stop, chrono | Probe to their natural | Wall if lings come early
+0:40 scout Probe: hatch or pool first?
+1:20 read Early lings | wall, Zealot, battery
+2:00 eco Probes 19 (pro 22)
+phase 2:30 Early game | 3rd Nexus by 4:00 | Roaches or banes? Scout to know | Batteries at every base
+2:40 scout Shades: Roach Warren? Banes?
+3:00 eco Probes 26 (pro 30)
+3:00 read Roaches, few drones | batteries, Immortal
+3:30 scout Oracle: drones, Lair, 4th hatch?
+3:30 read Many lings and banes | wall, batteries
+4:00 eco Probes 34 (pro 40)
+phase 4:30 Mid game | Probes to 66, then army | Scout every 90 s | Build the answer to their tech
+4:30 scout Oracle: Hydra Den? Spire?
+4:30 read Spire | Phoenix, Stalkers, cannons
+5:00 eco Probes 43 (pro 50)
+5:30 read Lurker Den | Observer with the army
+6:00 eco Probes 51 (pro 60)
+6:30 scout Observer: their 5th? Hive?
+7:30 eco Probes 56 (pro 66), 4th Nexus
+phase 8:00 Late game | Archons, storm, then Carriers | Scout every 90 s | Cannons at every base
+8:30 scout Observer: Ultras? Brood Lords?
+9:00 read Hive tech | archons, storm or Carriers
+11:30 tech Fleet Beacon

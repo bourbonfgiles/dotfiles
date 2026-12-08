@@ -1,26 +1,24 @@
 title: PvT
-phase 0:00 Opening | Probes non-stop, chrono them | Probe scout at 0:50 | Spend: no bank
-0:50 scout Probe: Barracks and gas? No Barracks at home = proxy
-2:00 eco Probes: aim 18, pro 21
-2:00 read No CC at their natural | 1 base: batteries, Stalkers
-phase 2:30 Early game | 3rd Nexus by 4:00 | Scout at 2:45 and 4:00: bio or mech? | Stalkers home against drops
-2:45 scout Adept shade in their main: Barracks, Factory, Starport, add-ons?
-3:00 eco Probes: aim 26, pro 31
-3:30 read 3+ Barracks, no Factory | bio timing: batteries, Colossus or storm
-3:30 read Early Starport | mine drop or Banshee: Observer, Stalkers home
-4:00 eco Probes: aim 37, pro 43
-4:00 scout Stalker or Phoenix on their side: 3rd CC? Factory count?
-4:30 read No 3rd CC | big push: batteries, Immortals home
-phase 5:00 Mid game | Probes to 66, then army | Scout every 90 s: Observer or hallucination | Upgrades never idle
-5:00 eco Probes: aim 47, pro 55
-5:30 scout Observer over their main: Armory? Fusion Core? Ghost Academy?
-5:30 read Fusion Core | Battlecruisers soon: Void Rays, blink Stalkers
-6:00 eco Probes: aim 52, pro 60
-6:30 scout Hallucination: Tanks? Liberators? Starport count?
-6:30 read Mech (Tanks, Thors, Cyclones) | Immortals, Tempests or Carriers; more bases
-7:20 eco Probes: aim 58, pro 66. 3 Nexus, 8 gates
-7:30 scout Observer at their 4th CC and army path
-phase 8:00 Late game | 4th and 5th Nexus | Scout every 90 s: where is their army? | Drops while they push
-8:30 scout Observer: Battlecruiser count? Ghosts?
-9:00 read Mech parked on 3 bases | warp prism harass; take bases
-10:00 read Bio with Ghosts | storm and Colossus; spread against EMP
+phase 0:00 Opening | Probes non-stop, chrono | Probe scout at 0:50 | Spend: no bank
+0:50 scout Probe: Barracks? None = proxy
+2:00 eco Probes 18 (pro 21)
+2:00 read No CC at natural | batteries, Stalkers
+phase 2:30 Early game | 3rd Nexus by 4:00 | Bio or mech? Scout to know | Stalkers home vs drops
+2:45 scout Shade: Barracks, Factory, Starport?
+3:00 eco Probes 26 (pro 31)
+3:30 read 3+ Barracks | batteries, Colossus or storm
+3:30 read Early Starport | Observer, Stalkers home
+4:00 eco Probes 37 (pro 43)
+4:00 scout Stalker: 3rd CC? Factories?
+phase 5:00 Mid game | Probes to 66, then army | Scout every 90 s | Upgrades never idle
+5:00 eco Probes 47 (pro 55)
+5:30 scout Observer: Armory? Fusion Core?
+5:30 read Fusion Core | Void Rays, blink Stalkers
+6:00 eco Probes 52 (pro 60)
+6:30 scout Hallucination: Tanks? Liberators?
+6:30 read Mech | Immortals, Tempests, more bases
+7:20 eco Probes 58 (pro 66), 8 gates
+phase 8:00 Late game | 4th and 5th Nexus | Scout every 90 s | Drops while they push
+8:30 scout Observer: BCs? Ghosts?
+9:00 read Mech parked | prism harass, take bases
+10:00 read Ghosts | spread vs EMP

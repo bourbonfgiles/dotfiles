@@ -1,29 +1,27 @@
 title: ZvP
-phase 0:00 Opening | Drone every larva | Overlords to their natural and yours (cannons) | Spend: no bank
-2:00 eco Drones: aim 18, pro 20. Queens: 2
-2:00 read No Nexus at their natural | all-in: lings, queens, spine
-phase 2:30 Early game | 3 bases, ling speed, drone hard | Scout their tech at 2:30 and 4:00 | Spores the moment you see a Stargate
-2:30 scout Ling at their natural: gas count, Stargate or Twilight?
-3:00 eco Drones: aim 28, pro 32
-3:30 eco Drones: aim 36, pro 42. Queens: 4
-3:30 read Stargate | spore in every mineral line
-4:00 eco Drones: aim 42, pro 50
-4:00 scout Lings at their 3rd and natural: 3rd Nexus? Gate count?
-4:30 read No 3rd Nexus, lots of gates | all-in: roach-ravager, hold at 55 drones
-phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s: overseer or changeling | Kill their 4th Nexus
-5:00 eco Drones: aim 58, pro 66. Queens: 6-8
-5:00 read Sentries, Stalkers, Zealots | roach-ravager; bile the Force Fields; fight in the open
-5:30 scout Overseer over their main: Stargates? Robo Bay? Templar Archives?
-6:00 eco Drones: 66 now (pro). Stop and make army
-6:00 read Robo Bay (Colossus) | corruptors, about 2 per Colossus; no mass hydras
-6:30 scout Changeling or overseer: Colossus count? Storm researching? Fleet Beacon?
-6:30 read Templar Archives | storm in about a minute: attack before it lands, or bait it with lings
-6:30 read 2+ Stargates or Void Rays | skytoss coming: hydras, corruptors, spores at every base
-7:30 scout Lings at their 4th: kill it early. Overseer: Stargate count again
-phase 8:00 Late game | Hive, Vipers, 4-5 bases; Brood Lords against Colossus and storm | Scout every 90 s: what is their air count? | Bank a remax before every fight
-8:00 eco Drones: 75-80
-8:30 scout Overseer: Fleet Beacon? Carriers or Tempests in production?
-8:30 read Storm and Colossus army | Vipers Abduct Colossi; bile the High Templar; surround, never fight in a choke
-9:00 read Fleet Beacon | attack now, before 3-4 Carriers
-10:00 scout Overseer: Mothership? Tempest count?
-10:00 read Carriers out | corruptors, vipers, hydras; avoid cannons
+phase 0:00 Opening | Drone every larva | Overlords: their natural, your natural | Spend: no bank
+2:00 eco Drones 18 (pro 20), queens 2
+2:00 read No natural Nexus | all-in: lings, spine
+phase 2:30 Early game | 3 bases, ling speed, drone hard | Roaches, not banes, vs Protoss | Spore the moment you see Stargate
+2:30 scout Ling at natural: Stargate or Twilight?
+3:00 eco Drones 28 (pro 32)
+3:30 eco Drones 36 (pro 42), queens 4
+3:30 read Stargate | spore in every base
+4:00 eco Drones 42 (pro 50)
+4:00 scout Lings: 3rd Nexus? Gate count?
+4:30 read No 3rd, many gates | roaches, stop at 55
+phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s | Kill their 4th Nexus
+5:00 eco Drones 58 (pro 66), queens 6-8
+5:00 read Sentries, Stalkers | ravagers: bile Force Fields
+5:30 scout Overseer: Stargate, Robo Bay, Templar?
+6:00 eco 66 drones: make army now
+6:00 read Robo Bay | corruptors, 2 per Colossus
+6:30 read Templar Archives | attack before storm lands
+6:30 read 2+ Stargates | hydras, corruptors, spores
+7:30 scout Lings at their 4th: kill it
+phase 8:00 Late game | Hive, Vipers, 4-5 bases | Scout every 90 s | Bank a remax before fights
+8:00 eco Drones 75-80
+8:30 scout Overseer: Fleet Beacon? Colossus count?
+8:30 read Storm and Colossus | Brood Lords, Vipers, corruptors
+9:00 read Fleet Beacon | attack now, before Carriers
+10:00 read Carriers out | corruptors, vipers, hydras

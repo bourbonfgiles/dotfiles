@@ -1,5 +1,7 @@
 title: Zv Random
-phase 0:00 Opening | Drone every larva | Find their race: drone and overlord | Spend: no bank
-1:30 read Terran | ZvT: watch for a Reaper
-1:30 read Protoss | ZvP: overlord at your natural for cannons
-1:30 read Zerg | ZvZ: lings by 1:40 means 12 pool
+phase 0:00 Opening | Drone every larva | Find their race | Spend: no bank
+1:00 scout Drone and overlord: their race?
+1:30 read Terran | watch for a Reaper
+1:30 read Protoss | overlord at your natural
+1:30 read Zerg | lings by 1:40 = 12 pool
+2:00 eco Drones 18 (pro 20), queens 2
