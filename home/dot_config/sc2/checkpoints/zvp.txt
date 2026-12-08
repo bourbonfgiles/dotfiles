@@ -29,7 +29,7 @@ phase 0:00 Opening
 phase 2:30 Early game
 2:30 scout Ling at their natural
 2:30 read 3+ gateways, no Nexus | all-in coming: spines, drones to 35
-2:30 read Stargate | a spore in each mineral line
+2:30 read Stargate | queens at home, no spores before 3:30
 2:43 tech 3rd hatch, 3rd queen, 2 overlords
 3:00 read Contained by cannons | macro hatch in your main
 3:27 tech 1 spore per mining base; 4th queen
