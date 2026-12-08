@@ -9,7 +9,7 @@ shows `checkpoints/<matchup>.txt` beside the game window while you play: `zvt.tx
 title: ZvP
 phase 2:30 Early game | 3 bases | Scout their tech  # a phase and its overall goals
 4:00 eco Drones 50                                  # m:ss kind text
-2:30 scout Ling at natural: Stargate?               # kinds: eco, scout, read, tech
+2:30 scout Ling at natural: Stargate?               # kinds: eco, scout, read, tech (build)
 4:30 read No 3rd, many gates | roaches              # read: what you see | what to do
 ```
 
@@ -21,3 +21,20 @@ Worker targets came from well-rated Spawning Tool macro builds where a build sta
 from those builds' supply. Pro timings for Hive (about 6:15-6:25), Vipers (7:30), Protoss's 4th Nexus (7:50), Templar
 Archives (6:30-7:00) and Fleet Beacon (11:30) come from Spawning Tool pro builds; the rest is
 general matchup guidance, written on 2026-12-08 for patch 5.0.17. Correct it as you learn.
+
+## Builds
+
+The `tech` lines carry one sourced standard build per matchup, cut to its key steps: verthimax's
+ZvP, ZvT and ZvZ standards, Harstem's phoenix PvT, MaxPax's oracle-blink PvZ and Kenosua's
+3-gate PvP, all from Spawning Tool (patch 5.0.11, still valid on 5.0.17). The full orders are
+in this branch's first commit.
+
+## Replays
+
+`replay.py` summarises a replay (both players' 30-second stats and build orders) for review:
+
+```bash
+python3 -m venv /tmp/sc2-venv && /tmp/sc2-venv/bin/pip install s2protocol
+/tmp/sc2-venv/bin/python ~/.config/sc2/replay.py "<replay>.SC2Replay"
+```
+

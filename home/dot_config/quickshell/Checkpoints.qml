@@ -5,7 +5,7 @@ import QtQuick
 // The StarCraft II matchup's checkpoints (Sc2.qml), right beside the game
 // window (over the right panel) while a game is on screen: one section per
 // phase (opening to late game) with its goals and checkpoints. The current
-// phase is lit with a bar beside it, past ones fade; in it, done checkpoints
+// phase is lit with a bar beside it, past ones shrink to their heading; in it, done checkpoints
 // fade and the next counts down. Dots: green workers, aqua scouting, yellow
 // reads, purple tech.
 PanelWindow {
@@ -77,7 +77,7 @@ PanelWindow {
                     spacing: 3
                     Heading { name: section.modelData.name.toUpperCase(); detail: "from " + Sc2.time(section.modelData.t) }
                     Repeater {
-                        model: section.modelData.goals
+                        model: section.past ? [] : section.modelData.goals
                         T {
                             required property string modelData
                             width: parent.width
@@ -85,9 +85,9 @@ PanelWindow {
                             text: Theme.glyph(0x203A) + " " + panel.esc(modelData)
                         }
                     }
-                    Item { width: 1; height: 4 }
+                    Item { width: 1; height: section.past ? 0 : 4 }
                     Repeater {
-                        model: panel.within(section.index)
+                        model: section.past ? [] : panel.within(section.index)
                         Rectangle {
                             id: row
                             required property var modelData

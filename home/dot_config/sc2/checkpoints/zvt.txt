@@ -1,21 +1,30 @@
 title: ZvT
 phase 0:00 Opening | Drone every larva | Overlords: their natural and 3rd | Spend: no bank
+0:45 tech Hatch at 16, gas at 18, pool at 17
 1:30 read Reaper | queens and lings, drones mine
-2:00 eco Drones 20, queens 2
+1:57 tech 2 queens, 2 lings, overlord; drones 20
 2:00 read No CC at natural | 1 base: roaches, spine
-phase 2:30 Early game | 3 bases, ling speed, drone hard | Bio or mech? Scout to know | Spores at 4:30
-2:45 scout Lings: 3rd CC? Barracks or Factories?
+2:12 tech Ling speed; pull drones off gas
+phase 2:30 Early game | 3 bases, drone hard | Bio or mech? Scout to know | Spores at 4:30
+2:30 scout Lings: 3rd CC? Barracks or Factories?
+2:43 tech 3rd hatch, 3rd queen, 2 overlords
 3:00 eco Drones 32
+3:11 tech Roach Warren
+3:20 tech 4th queen, 4th gas; drones back to gas
 3:30 eco Drones 42, queens 4
+3:50 tech 4 safety roaches
 4:00 eco Drones 50
 4:00 scout Lings: Factory count? Armory?
 4:00 read 2+ Factories (mech) | swarm hosts, more bases
 4:00 read Bio | ling-bane-muta or roach-hydra
+4:27 tech Spores in main and natural
+4:36 tech 2 more gas, Lair
 phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s | Never attack sieged Tanks
 5:00 eco Drones 66, queens 6-8
 5:30 scout Overseer: Fusion Core? Starports?
 5:30 read Fusion Core | mass queens, then corruptors
-6:00 eco 66 drones: make army now
+6:00 eco Make army now
+6:00 read No 3rd CC | attack coming: roaches, spines
 6:20 tech Hive
 7:00 scout Changeling: Thors? Tank count?
 7:00 read Mech on 3 bases | swarm hosts at their 4th

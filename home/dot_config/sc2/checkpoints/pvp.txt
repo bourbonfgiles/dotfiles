@@ -1,18 +1,22 @@
 title: PvP
 phase 0:00 Opening | Probes non-stop | Probe scout: proxy? | Batteries early
-0:40 scout Probe: no Gateway = proxy
+0:40 tech Gate, 2 gas, 2nd gate 1:08
+0:45 scout Probe: no Gateway = proxy
+1:26 tech Core, Warp Gate
 1:30 read Proxy gates | units home, batteries
-2:00 eco Probes 20
-phase 2:30 Early game | Nexus about 2:55 | Robo, Stargate or Twilight? | Detection by 5:00
-2:30 scout Unit at natural: Nexus? Gates?
-3:00 eco Probes 25
-3:30 scout Hallucination: their tech?
-3:30 read 3+ gates, 1 base | hold the ramp
-4:00 eco Probes 32
+2:00 tech Stalkers non-stop; probes 20
+phase 2:30 Early game | Nexus at 3:26 behind Stalkers | Robo, Stargate or Twilight? | Detection by 5:00
+2:45 scout Stalker at natural: Nexus? Their tech?
+2:49 tech 3rd gate
+3:26 tech Nexus
+3:30 read 3+ gates, 1 base | hold the ramp, skip Nexus
+3:30 read Stargate | keep Stalkers home until 6
 4:30 read Dark Shrine | Observer, cannon now
+4:30 tech Twilight, Blink
 phase 5:00 Mid game | 3rd Nexus when safe | Scout every 90 s | Never fight up a ramp
 5:00 eco Probes 40
 5:30 scout Observer: Robo Bay? Templar?
+5:41 tech 4th gate
 6:00 eco Probes 48
 7:00 eco Probes 55
 7:30 scout Observer: Colossus or air?
