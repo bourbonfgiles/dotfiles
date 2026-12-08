@@ -55,26 +55,32 @@ Singleton {
             g.players.every(p => p.result === "Undecided");
         if (!live) { inGame = false; polled = -1; return; }
         if (!inGame || g.displayTime < polled - 1) start(g.players);
+        // Races can still read "random" at the start: follow the API until they settle.
+        else if (pick(g.players) !== matchup) { matchup = pick(g.players); load.running = true; }
         ticking = g.displayTime !== polled;
         polled = g.displayTime;
         polledAt = Date.now();
         inGame = true;
     }
     function start(players) {
-        const race = p => (p.race || "r")[0].toLowerCase(); // Terr, Zerg, Prot, random
         const humans = players.filter(p => p.type !== "computer");
         if (humans.length === 1 && humans[0].name !== learnt) {
             learnt = humans[0].name;
             Quickshell.execDetached(["sh", "-c", 'mkdir -p "${1%/*}" && printf "%s\\n" "$2" > "$1"', "sh", meFile.path, learnt]);
         }
+        matchup = pick(players);
+        load.running = true;
+    }
+    // "zvt": you, then the opponent.
+    function pick(players) {
+        const race = p => (p.race || "r")[0].toLowerCase(); // Terr, Zerg, Prot, random
+        const humans = players.filter(p => p.type !== "computer");
         let self = humans.length === 1 ? humans[0] : players.find(p => me && p.name === me);
         if (!self) {
             const zp = players.filter(p => /^[zp]$/.test(race(p)));
             self = zp.length === 1 ? zp[0] : players[0];
         }
-        const opp = players.find(p => p !== self);
-        matchup = race(self) + "v" + race(opp);
-        load.running = true;
+        return race(self) + "v" + race(players.find(p => p !== self));
     }
     Timer {
         interval: 100; repeat: true

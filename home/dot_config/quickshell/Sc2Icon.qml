@@ -81,7 +81,7 @@ Item {
     Image {
         id: art
         anchors.fill: parent
-        source: ["eco", "scout", "read", "tech", "done"].includes(icon.name) ? ""
+        source: ["", "or", "eco", "scout", "read", "tech", "done"].includes(icon.name) ? ""
             : `file://${Quickshell.env("HOME")}/.cache/sc2/icons/${icon.name}.png`
         sourceSize { width: 96; height: 96 }
         smooth: true; mipmap: true
