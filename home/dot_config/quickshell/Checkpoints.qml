@@ -45,7 +45,13 @@ PanelWindow {
         [/pylon/i, "pylon"], [/nexus/i, "nexus"], [/stargate|phoenix|void ray/i, "stargate"],
         [/twilight|charge/i, "twilight"], [/blink/i, "blink"], [/forge/i, "forge"], [/robo|immortal|colossus/i, "robo"],
         [/oracle/i, "oracle"], [/cannon/i, "cannon"], [/\bgates?\b|gateway|adept|stalker/i, "gateway"], [/\bcore\b/i, "core"],
-        [/mutas?\b/i, "spire"]]
+        [/mutas?\b/i, "muta"], [/\bbanes?\b|baneling/i, "bane"], [/swarm host/i, "swarmhost"], [/ultra/i, "ultra"],
+        [/barracks/i, "barracks"], [/factor(y|ies)/i, "factory"], [/starport/i, "starport"], [/armory/i, "armory"],
+        [/fusion core/i, "fusion"], [/\btanks?\b/i, "tank"], [/\bthors?\b/i, "thor"], [/hellion/i, "hellion"],
+        [/widow mine|\bmines\b/i, "mine"], [/banshee/i, "banshee"], [/liberator/i, "liberator"],
+        [/battlecruiser|\bBCs?\b/, "bc"], [/marine|\bbio\b/i, "marine"], [/medivac/i, "medivac"], [/cyclone/i, "cyclone"],
+        [/ghost/i, "ghost"], [/reaper/i, "reaper"], [/\bCCs?\b/, "cc"], [/overseer/i, "overseer"], [/corruptor/i, "corruptor"],
+        [/viper/i, "viper"], [/\blings?\b/i, "ling"], [/sentr(y|ies)/i, "sentry"], [/\bdrones?\b|\bprobes?\b/i, "drone"]]
     function iconFor(c) {
         if (c.kind === "eco" || c.kind === "scout") return c.kind;
         let best = null, at = 1e9;
