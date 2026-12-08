@@ -50,7 +50,7 @@ phase 5:00 Mid game
 - archives Templar Arch | storm archon | roach ravager lurker
 - stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
 - shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
-6:00 eco First fights from here
+6:00 eco 60 drones, 5 queens: stop, ~30 army, hit their 3rd
 6:00 read Fleet Beacon | attack now, before the Mothership
 6:30 read Probes under 40, no 3rd | army is small: attack now
 7:15 read 3rd Nexus, no battery | kill it; never fight at batteries

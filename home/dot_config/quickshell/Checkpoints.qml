@@ -307,56 +307,6 @@ PanelWindow {
                             }
                         }
                     }
-
-                    // Counters, always on: their units, your answers, and what not to build.
-                    // Single units (cheese, early pressure) until mid game, then whole armies.
-                    // They sit under the next phase (alone, in the last), away from the current one's forks.
-                    Column {
-                        id: chart
-                        readonly property bool armies: Sc2.phaseIndex >= side.half
-                        readonly property var rows: Sc2.counters.filter(c => c.army === armies)
-                        visible: side.index === 1 && rows.length > 0
-                        width: parent.width
-                        spacing: 4
-                        topPadding: 6
-                        Heading { name: chart.armies ? "ARMIES" : "COUNTERS"; detail: chart.armies ? "their army: build, or don't" : "their units: build, or don't" }
-                        Repeater {
-                            model: chart.rows
-                            Item {
-                                id: counter
-                                required property var modelData
-                                width: parent.width; height: 50
-                                Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
-                                Row {
-                                    x: 8; y: 2; spacing: 4
-                                    T { visible: counter.modelData.name !== ""; y: 10; width: 120; elide: Text.ElideRight; color: Theme.yellow; text: counter.modelData.name }
-                                    Repeater {
-                                        model: counter.modelData.them
-                                        Sc2Icon { required property string modelData; size: 44; name: modelData; color: Theme.yellow }
-                                    }
-                                    T { y: 10; width: 30; horizontalAlignment: Text.AlignHCenter; color: Theme.muted; text: Theme.glyph(0x2192) }
-                                    Repeater {
-                                        model: counter.modelData.good
-                                        Sc2Icon { required property string modelData; size: 44; name: modelData; color: Theme.green }
-                                    }
-                                }
-                                Row {
-                                    anchors.right: parent.right; anchors.rightMargin: 8; y: 2; spacing: 4
-                                    visible: counter.modelData.bad.length > 0
-                                    T { y: 10; color: Theme.red; text: "not" }
-                                    Repeater {
-                                        model: counter.modelData.bad
-                                        Item {
-                                            required property string modelData
-                                            width: 44; height: 44
-                                            Sc2Icon { anchors.fill: parent; size: 44; name: parent.modelData; color: Theme.red }
-                                            T { anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: -4; color: Theme.red; font.pointSize: Theme.size + 2; font.bold: true; text: Theme.glyph(0x2715) }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
                 }
             }
         }
