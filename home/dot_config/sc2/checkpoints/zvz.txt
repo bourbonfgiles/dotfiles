@@ -24,31 +24,35 @@ do 1:08 @18 gas Gas
 do 1:11 @17 pool Pool
 do 1:30 @19 overlord Overlord
 do 1:48 @20 queen 2 Queens
-do 2:00 ling 2 Lings
 do 2:00 scout Ling: natural
 do 2:11 @22 speed Ling Speed
 do 2:37 @23 hatch 3rd Hatch
 do 2:48 @24 banenest Bane Nest
-do 3:00 ling 4 Lings
+do 3:00 ling 2 ling pairs
 do 3:23 @29 queen Queen 3
-do 3:30 ling 8 Lings
 do 3:38 @31 roach Roach Warren
 do 3:50 scout Ling: 3rd
-do 4:00 bane 12 Lings, Banes
+do 4:00 ling 5 ling pairs
 do 4:08 @36 gas Gas 2
 do 4:15 @36 evo Evo
-do 4:40 roach Roaches
 do 4:48 @40 gas Gas 3
-do 5:00 ling 22 Lings
+do 5:00 ling 5 ling pairs
+do 5:00 bane 2 Banes
+do 5:00 roach 3 Roaches
 do 5:12 @42 evo +1 Missile
 do 5:27 @43 gas Gas 4
 do 5:30 scout Overseer
 do 5:45 @45 lair Lair
-do 6:00 roach 10 Roaches
+do 6:00 ling 4 ling pairs
+do 6:00 roach 7 Roaches
 do 6:07 @47 roach Roach Speed
 do 6:17 @48 gas Gas 5
-do 7:00 roach 20 Roaches
-do 7:00 ravager Ravagers
+do 7:00 ling 4 ling pairs
+do 7:00 roach 9 Roaches
+do 7:00 ravager 1 Ravager
+do 8:00 roach 9 Roaches
+do 8:00 ling 3 ling pairs
+do 8:00 ravager 1 Ravager
 # If you see: m:ss icon What | do this
 if 0:50 hatch Hatch first | Drone hard
 if 1:40 ling Their lings out | Spine, queens front

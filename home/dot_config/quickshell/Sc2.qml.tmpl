@@ -83,11 +83,12 @@ Singleton {
     }
     // A finished game stays in the API with its results until the next starts.
     function update(g) {
-        const live = g && !g.isReplay && g.players && g.players.length >= 2 &&
+        // 1v1 only: team games and arcade maps with more players have no matchup to follow.
+        const live = g && !g.isReplay && g.players && g.players.length === 2 &&
             g.players.every(p => p.result === "Undecided");
         if (!live) {
             // A game just ended (results in): grade its replay once it's written.
-            if (inGame && g && !g.isReplay && g.players && g.players.length >= 2) grade.running = true;
+            if (inGame && g && !g.isReplay && g.players && g.players.length === 2) grade.running = true;
             inGame = false; polled = -1; return;
         }
         if (!inGame || g.displayTime < polled - 1) start(g.players);
