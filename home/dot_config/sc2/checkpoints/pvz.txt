@@ -20,7 +20,7 @@ phase 2:13 Early game | Oracles harass, Adepts scout | Roaches or banes? Scout t
 - ling Lings, few drones | ling | zealot adept
 3:05 tech 2 Oracles: hit drones, then scout
 3:45 scout Oracle over their bases: greedy or not?
-- hatch 4th hatch, drones | | nexus oracle
+- hatch 4th hatch | | nexus oracle
 - lair Early Lair | muta hydra roach | observer
 3:50 tech 3rd Nexus, 2 gas; probes 40
 phase 4:15 Mid game | Blink push at 6:09 | Scout every 90 s | Build the answer to their tech
