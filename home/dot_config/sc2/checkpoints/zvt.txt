@@ -15,3 +15,6 @@ phase 5:00 Mid game | Lair, +1, your counter army | Never attack into sieged Tan
 phase 8:00 Late game | Vipers, 5 bases, 80 drones | Hit two places at once | Bank a remax before every fight
 9:00 read Thors and Battlecruisers | corruptors and vipers
 10:00 read Big mech army moving out | let it walk; counterattack its bases
+2:00 eco Queens: 2
+3:30 eco Queens: 4
+5:00 eco Queens: 6-8 (creep, Banshee and Liberator defence)

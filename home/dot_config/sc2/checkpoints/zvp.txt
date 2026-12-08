@@ -15,3 +15,7 @@ phase 8:00 Late game | Hive, Vipers, 4-5 bases | Bank a remax before every fight
 9:00 read Fleet Beacon or 2+ Stargates | attack now, before 3-4 Carriers
 10:00 read Carriers out | corruptors, vipers, hydras; avoid cannons
 12:00 read 3/3 deathball | never fight it in the open; trade on creep
+2:00 eco Queens: 2
+3:30 eco Queens: 4
+5:00 eco Queens: 6-8 (transfuse, creep, defence)
+5:00 read Sentries, Stalkers, Zealots (gateway army) | roach-ravager; bile the Force Fields; fight in the open on creep
