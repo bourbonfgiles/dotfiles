@@ -69,3 +69,16 @@ if 7:00 roach Mass Roach | Immortals, Battery at the front
 if 8:30 hive Hive | Templar Archives, Archons
 if 9:00 ultra Ultras | Immortals, Archons
 if 9:00 broodlord Greater Spire | Tempests
+
+# Counters, shown left of the game
+counter ling | zealot adept battery
+counter bane | zealot stalker | adept
+counter roach | immortal stalker battery | zealot
+counter muta | phoenix storm cannon
+counter lurker | observer immortal disruptor | zealot
+army Ling bane | ling bane | zealot archon storm | adept
+army Roach ravager | roach ravager | immortal stalker | zealot
+army Hydra lurker | hydra lurker | storm colossus disruptor | zealot
+army Muta | muta | phoenix storm archon
+army Ultras | ultra | immortal archon | zealot
+army Brood Lords | broodlord | tempest stalker | colossus

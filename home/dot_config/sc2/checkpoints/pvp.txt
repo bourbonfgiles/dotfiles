@@ -55,3 +55,13 @@ if 4:00 gateway 4+ Gates, one base | 2 Batteries, Immortal, hold
 if 5:30 nexus Minerals 500+ | 3 more Gateways
 if 6:00 robobay Robo Bay | Immortals, Stalkers to chase
 if 6:00 archives Templar Archives | Observer, Immortals
+
+# Counters, shown left of the game
+counter adept | stalker battery
+counter oracle | stalker battery cannon
+counter dt | observer cannon
+counter stalker | immortal battery
+army Blink Stalkers | stalker | immortal battery
+army Robo | immortal colossus | immortal stalker | zealot
+army Chargelot archon | zealot archon | immortal colossus
+army Skytoss | voidray carrier | stalker tempest | zealot

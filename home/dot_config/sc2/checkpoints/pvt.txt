@@ -62,3 +62,17 @@ if 6:00 liberator Liberators | Stalkers, cannons
 if 6:30 ghost Ghosts | Spread Templar, Zealots
 if 7:00 viking Vikings | Hide Colossi, go Templar
 if 8:00 bc Battlecruisers | Stargate, Void Rays
+
+# Counters, shown left of the game
+counter reaper | adept stalker | zealot
+counter hellion | adept stalker battery | zealot
+counter banshee | observer stalker cannon
+counter mine | observer
+counter cyclone | immortal zealot battery
+counter liberator | stalker phoenix
+counter medivac | stalker battery cannon
+army Bio | marine marauder medivac | storm colossus zealot | stalker
+army Bio, tanks | marine tank medivac | disruptor immortal zealot
+army Ghost bio | ghost marine marauder | zealot immortal colossus | ht
+army Mech | tank hellbat thor | immortal tempest | zealot
+army Battlecruisers | bc | voidray stalker | zealot
