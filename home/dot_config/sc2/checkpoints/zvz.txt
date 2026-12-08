@@ -24,12 +24,15 @@ phase 0:00 Opening
 0:50 scout Overlord or drone
 0:50 read Hatch first | drone hard, 3rd hatch
 1:40 read Their lings on the map | spine, queens front, drones fight
-1:48 tech 2 queens; drones 18
+1:48 tech Queens 1 and 2: one per hatch, inject
+1:48 tech Drones 18
 phase 2:00 Early game
 3:00 tech Lings at home: 8 army by 3:00, 26 by 5:00
 2:00 scout Ling at their natural
 2:00 read Lair before 3:00 | mutas: spore each base by 4:30
-2:33 tech Lair, 3rd queen; drones 28
+2:33 tech Lair; drones 28
+3:23 tech Queen 3: creep, guards vs mutas
+5:50 tech Queen 4 once they have a Spire
 3:14 tech Evo, Roach Warren, 3 gas
 3:32 tech Spire
 3:50 scout Ling at their 3rd

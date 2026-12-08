@@ -23,15 +23,20 @@ look 7:00 tank thor bc banshee
 phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:30 read Reaper | keep drones mining, queens on creep
-1:57 tech 2 queens, 2 lings, overlord; drones 20
+1:57 tech 2 lings, overlord; drones 20
+1:57 tech Queens 1 and 2: one per hatch, inject
 2:00 read No CC at natural | 1-base attack: spine, Roach Warren
 2:12 tech Ling speed; pull drones off gas
 phase 2:30 Early game
 2:30 scout Lings at their natural and 3rd
 2:30 read Early 3rd CC | drone hard, 4th hatch
-2:22 tech 3rd hatch, 3rd queen, 2 overlords
+2:22 tech 3rd hatch, 2 overlords
+2:43 tech Queen 3: for the 3rd hatch
 3:25 tech Roach Warren
-3:20 tech 4th queen, 4th gas; drones back to gas
+3:20 tech 4th gas; drones back to gas
+3:21 tech Queen 4: creep
+3:39 tech Queen 5: creep
+4:08 tech Queen 6: guards vs hellions, Banshee
 4:29 tech Roaches nonstop: 18 by 7:00, lings with them
 4:00 scout Lings on their side
 4:30 read Armory before 4:30 | hellbats coming: spine per base
