@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Switch the default audio output to the next one (monitor HDMI <-> line out).
+# Switch the default audio output between the monitor (DP) and line out.
+# Sound cards only: network speakers (AirPlay) are left out of the cycle.
 # Playing streams follow the default. System tools only: Hyprland's PATH may lack brew.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
 
-mapfile -t sinks < <(pw-dump | jq -r '.[] | select(.info.props["media.class"] == "Audio/Sink")
+mapfile -t sinks < <(pw-dump | jq -r '.[] | select(.info.props["media.class"] == "Audio/Sink" and (.info.props["node.name"] | startswith("alsa_output.")))
   | "\(.id)\t\(.info.props["node.name"])\t\(.info.props["node.description"])"')
 ((${#sinks[@]})) || { notify-send -u critical "Audio" "No outputs found"; exit 1; }
 
@@ -18,7 +19,7 @@ done
 
 IFS=$'\t' read -r id name desc <<<"$next"
 case $name in
-  *hdmi*) label="Monitor (HDMI)" ;;
+  *hdmi*) label="Monitor (DP)" ;; # ALSA names DP audio "hdmi" too
   *analog*) label="Line out" ;;
   *) label=$desc ;;
 esac

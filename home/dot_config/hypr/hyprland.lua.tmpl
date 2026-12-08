@@ -7,7 +7,8 @@ local terminal = "ghostty"
 local mod      = "SUPER" -- the physical left Alt key (kb_options swaps them)
 local win      = "ALT"   -- the physical Win key
 
-hl.monitor({ output = "HDMI-A-1", mode = "5120x1440@240", position = "0x0", scale = 1 })
+-- By description, not connector, so it survives HDMI/DP swaps.
+hl.monitor({ output = "desc:Philips Consumer Electronics Company 49M2C8900", mode = "5120x1440@240", position = "0x0", scale = 1 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 -- NVIDIA: hardware video decoding, and its GL for Xwayland apps.
