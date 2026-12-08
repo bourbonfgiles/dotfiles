@@ -6,14 +6,14 @@ path 2:43 hatch Third
 path 3:40 roach Warren
 path 4:36 lair Lair
 path 6:15 hive Hive
-phase 0:00 Opening | Drone every larva | Overlords: your natural, then theirs | Spend: no bank
+phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:00 read Pylon at your natural | 4 drones per Pylon, kill it
 1:57 tech 2 queens, 2 lings, overlord; drones 20
 2:00 read No natural Nexus | all-in: lings, spine
 2:12 tech Ling speed; pull drones off gas
-phase 2:30 Early game | 3 bases, drone hard | Roaches, not banes, vs Protoss | Spore only if you see Stargate
-2:30 scout Ling at their natural: which tech?
+phase 2:30 Early game
+2:30 scout Ling at their natural
 - stargate Stargate | oracle phoenix voidray | spore queen | spore each base
 - twilight Twilight | stalker zealot dt | roach overseer | roaches by 5:00
 - robo Robo | immortal colossus | roach hydra / spire
@@ -25,15 +25,15 @@ phase 2:30 Early game | 3 bases, drone hard | Roaches, not banes, vs Protoss | S
 3:30 eco Drones 42, queens 4
 3:40 tech Roach Warren, 10 lings (vs Stargate: 4:30)
 4:00 eco Drones 50
-4:00 scout Lings at their 3rd: Nexus? Probes?
+4:00 scout Lings at their 3rd
 - nexus 3rd Nexus | | drone hatch | drone to 66, 4th hatch
 - gateway No 3rd | zealot stalker | roach ravager | stop drones, mass roaches
 - cannon Cannons | voidray dt | spore overseer | rush over: spores, drone
 4:36 tech 3 more gas, Lair
-phase 5:00 Mid game | Drones to 66, unless all-in seen | Scout every 90 s | Kill their 4th Nexus
+phase 5:00 Mid game
 5:00 eco Drones 66 if they took a 3rd, queens 6-8
 5:00 read Sentries, Stalkers | ravagers: bile Force Fields
-5:30 scout Overseer over their main: which tech?
+5:30 scout Overseer over their main
 - robobay Robo Bay | colossus disruptor | corruptor hydra | 2 corruptors per Colossus
 - archives Templar Arch | storm archon | roach ravager | hit before storm lands
 - stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
@@ -41,9 +41,9 @@ phase 5:00 Mid game | Drones to 66, unless all-in seen | Scout every 90 s | Kill
 6:00 eco Make army now
 6:15 tech Hive
 7:30 scout Lings at their 4th: kill it
-phase 8:00 Late game | Hive, Vipers, 4-5 bases | Scout every 90 s | Bank a remax before fights
+phase 8:00 Late game
 8:00 eco Drones 75-80
-8:30 scout Overseer: their late game?
+8:30 scout Overseer
 - beacon Fleet Beacon | carrier tempest | corruptor viper | attack now, before Carriers
 - archives Storm, Colossus | storm colossus | broodlord viper corruptor | Brood Lords, Vipers
 - stargate Void Rays | voidray | hydra queen | hydras, queens, spores

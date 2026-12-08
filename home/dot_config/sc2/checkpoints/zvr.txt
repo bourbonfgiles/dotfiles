@@ -1,5 +1,5 @@
 title: Zv Random
-phase 0:00 Opening | Drone every larva | Find their race | Spend: no bank
+phase 0:00 Opening
 1:00 scout Drone and overlord: their race?
 1:30 read Terran | watch for a Reaper
 1:30 read Protoss | overlord at your natural

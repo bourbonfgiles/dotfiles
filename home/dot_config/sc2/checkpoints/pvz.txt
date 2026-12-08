@@ -6,26 +6,26 @@ path 2:18 stargate Stargate
 path 3:50 nexus Third
 path 4:17 twilight Twilight
 path 5:03 blink Blink
-phase 0:00 Opening | Probes non-stop, chrono | Probe to their natural | Wall if lings come early
-0:20 scout Probe at their natural: pool or hatch first?
+phase 0:00 Opening
+0:20 scout Probe at their natural
 - pool Pool first | ling | zealot adept
 - hatch Hatch first | | nexus
 0:39 tech Gate, gas, Nexus 1:25, core
 2:00 eco Probes 22
-phase 2:13 Early game | Oracles harass, Adepts scout | Roaches or banes? Scout to know | Batteries at every base
+phase 2:13 Early game
 2:13 tech Adept, Stargate, Warp Gate, 2 Adepts
-2:40 scout Adept shades in their main: what's coming?
+2:40 scout Adept shades in their main
 - roach Roach Warren | roach ravager | immortal stalker
 - banenest Bane Nest | bane ling | zealot adept
 - ling Mass lings | ling | zealot adept
 3:05 tech 2 Oracles: hit drones, then scout
-3:45 scout Oracle over their bases: greedy or not?
+3:45 scout Oracle over their bases
 - hatch 4th hatch | | nexus oracle
 - lair Early Lair | muta hydra roach | observer
 3:50 tech 3rd Nexus, 2 gas; probes 40
-phase 4:15 Mid game | Blink push at 6:09 | Scout every 90 s | Build the answer to their tech
+phase 4:15 Mid game
 4:17 tech Forge, Twilight
-4:30 scout Oracle or Observer: which tech?
+4:30 scout Oracle or Observer
 - spire Spire | muta corruptor | phoenix stalker
 - hydra Hydra Den | hydra | storm / colossus
 - lurker Lurker Den | lurker | observer immortal / disruptor
@@ -33,11 +33,11 @@ phase 4:15 Mid game | Blink push at 6:09 | Scout every 90 s | Build the answer t
 5:00 eco Probes 50
 5:03 tech Blink, +1 weapons
 6:09 tech Push: 8 Stalkers, 2 Oracles
-6:30 scout Observer over their main: Hive?
+6:30 scout Observer over their main
 - hive Hive | ultra broodlord viper | archon storm / carrier
 6:43 tech Charge; probes 66
-phase 8:00 Late game | Archons, storm, then Carriers | Scout every 90 s | Cannons at every base
-8:30 scout Observer: late game?
+phase 8:00 Late game
+8:30 scout Observer
 - ultra Ultras | ultra | immortal archon
 - broodlord Brood Lords | broodlord | tempest stalker
 - viper Vipers | viper | phoenix archon

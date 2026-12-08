@@ -6,14 +6,14 @@ path 2:43 hatch Third
 path 3:11 roach Warren
 path 4:36 lair Lair
 path 6:20 hive Hive
-phase 0:00 Opening | Drone every larva | Overlords: their natural and 3rd | Spend: no bank
+phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:30 read Reaper | queens and lings, drones mine
 1:57 tech 2 queens, 2 lings, overlord; drones 20
 2:00 read No CC at natural | 1 base: roaches, spine
 2:12 tech Ling speed; pull drones off gas
-phase 2:30 Early game | 3 bases, drone hard | Bio or mech? Scout to know | Spores at 4:30
-2:30 scout Lings at their natural and 3rd: which opening?
+phase 2:30 Early game
+2:30 scout Lings at their natural and 3rd
 - barracks 3+ Barracks | marine marauder medivac | bane muta / roach ravager
 - factory Factory first | hellion mine cyclone | queen roach
 - starport Early Starport | banshee liberator | spore queen
@@ -25,16 +25,16 @@ phase 2:30 Early game | 3 bases, drone hard | Bio or mech? Scout to know | Spore
 3:30 eco Drones 42, queens 4
 3:50 tech 4 safety roaches
 4:00 eco Drones 50
-4:00 scout Lings on their side: bio or mech?
+4:00 scout Lings on their side
 - factory 2+ Factories | tank hellion mine | roach ravager
 - armory Early Armory | tank thor cyclone | roach ravager
 - barracks Bio, Medivacs | marine marauder medivac | bane muta / roach hydra
 4:27 tech Spores in main and natural
 4:36 tech 2 more gas, Lair
-phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s | Never attack sieged Tanks
+phase 5:00 Mid game
 5:00 eco Drones 66, queens 6-8
 5:00 read SCVs under 35 | they're behind: attack now
-5:30 scout Overseer over their main: which tech?
+5:30 scout Overseer over their main
 - fusion Fusion Core | bc | queen corruptor
 - starport 2+ Starports | liberator banshee viking | spore hydra
 - factory Mech, 3 bases | tank thor | swarmhost viper
@@ -42,12 +42,12 @@ phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s | Never attack 
 6:00 eco Make army now
 6:00 read No 3rd CC | attack coming: roaches, spines
 6:20 tech Hive
-7:00 scout Changeling: their army?
+7:00 scout Changeling
 - tank Mass Tanks | tank mine | swarmhost viper / ravager
 - thor Thors | thor | ling viper
 - bc Battlecruisers | bc | queen corruptor
-phase 8:00 Late game | Vipers, 5 bases, 80 drones | Bank under 1,000: spend it | Hit two places at once
-8:30 scout Overseer: late game?
+phase 8:00 Late game
+8:30 scout Overseer
 - bc BCs | bc | corruptor viper
 - tank Tanks sieged | tank | swarmhost viper
 - ghost Ghosts | ghost | ultra ling

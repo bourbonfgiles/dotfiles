@@ -8,7 +8,7 @@ shows `checkpoints/<matchup>.txt` beside the game window while you play: `zvt.tx
 ```text
 title: ZvP
 path 3:40 roach Warren                              # the tech path cards: icon, label
-phase 2:30 Early game | 3 bases | Scout their tech  # a phase and its overall goals
+phase 2:30 Early game                               # a phase heading
 4:00 eco Drones 50                                  # m:ss kind text
 2:30 scout Ling at natural: Stargate?               # kinds: eco, scout, read, tech (build)
 4:30 read No 3rd, many gates | roaches              # read: what you see | what to do

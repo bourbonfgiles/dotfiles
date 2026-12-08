@@ -1,5 +1,5 @@
 title: Pv Random
-phase 0:00 Opening | Probes non-stop | Find their race | Spend: no bank
+phase 0:00 Opening
 0:40 scout Probe: their race?
 1:30 read Terran | Reaper at 2:00
 1:30 read Zerg | early lings = wall

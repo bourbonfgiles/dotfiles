@@ -5,7 +5,7 @@ import QtQuick
 // The StarCraft II matchup's checkpoints (Sc2.qml), right beside the game
 // window (over the right panel) while a game is on screen: the build's tech
 // path as icon cards, then one section per phase (opening to late game) with
-// its goals and checkpoints. The current phase is lit with a bar beside it;
+// its checkpoints. The current phase is lit with a bar beside it;
 // past ones fade, then scroll away two minutes into the next. Each row's icon
 // is the building or unit it names (Sc2Icon.qml), coloured by kind: green
 // workers, aqua scouting, yellow reads, purple tech.
@@ -107,14 +107,14 @@ PanelWindow {
                     }
                     Rectangle {
                         id: box
-                        width: route.card; height: 74
+                        width: route.card; height: 92
                         radius: Theme.radius / 2
                         color: step.isNext ? Theme.surface : "transparent"
                         border { width: 1; color: step.isNext ? Theme.accent : Theme.overlay }
                         opacity: step.done ? 0.45 : 1
                         Sc2Icon {
                             anchors.horizontalCenter: parent.horizontalCenter; y: 8
-                            size: 26
+                            size: 44
                             name: step.modelData.icon
                             color: step.isNext ? Theme.accent : Theme.fg
                         }
@@ -124,12 +124,12 @@ PanelWindow {
                             size: 12; name: "done"; color: Theme.green
                         }
                         Text {
-                            anchors.horizontalCenter: parent.horizontalCenter; y: 38
+                            anchors.horizontalCenter: parent.horizontalCenter; y: 54
                             font { family: Theme.mono; pointSize: Theme.size - 2 }
                             color: Theme.fg; text: step.modelData.label
                         }
                         Text {
-                            anchors.horizontalCenter: parent.horizontalCenter; y: 54
+                            anchors.horizontalCenter: parent.horizontalCenter; y: 70
                             font { family: Theme.mono; pointSize: Theme.size - 2 }
                             color: step.isNext ? Theme.accent : Theme.muted
                             text: step.isNext ? "in " + Math.ceil(step.modelData.t - Sc2.clock) + "s" : step.modelData.time
@@ -165,16 +165,6 @@ PanelWindow {
                     spacing: 3
                     Heading { name: section.modelData.name.toUpperCase(); detail: "from " + Sc2.time(section.modelData.t) }
                     Repeater {
-                        model: section.modelData.goals
-                        T {
-                            required property string modelData
-                            width: parent.width
-                            color: Theme.accent
-                            text: Theme.glyph(0x203A) + " " + panel.esc(modelData)
-                        }
-                    }
-                    Item { width: 1; height: 4 }
-                    Repeater {
                         model: panel.within(section.index)
                         Rectangle {
                             id: row
@@ -184,21 +174,21 @@ PanelWindow {
                             readonly property bool done: at < panel.next
                             readonly property bool isNext: at === panel.next
                             readonly property bool justNow: done && Sc2.clock - modelData.t < 20
-                            width: parent.width; height: text.height + 4 + forks.height
+                            width: parent.width; height: Math.max(text.height, 32) + 6 + forks.height
                             radius: Theme.radius / 2
                             color: justNow ? Theme.overlay : isNext ? Theme.surface : "transparent"
                             opacity: section.current && done && !justNow ? 0.45 : 1
 
-                            T { x: 6; y: 2; color: Theme.muted; text: row.modelData.time }
-                            Sc2Icon { x: 62; y: 3; size: 18; name: panel.iconFor(row.modelData); color: panel.colors[row.modelData.kind] }
+                            T { x: 6; y: 7; color: Theme.muted; text: row.modelData.time }
+                            Sc2Icon { x: 62; y: 3; size: 32; name: panel.iconFor(row.modelData); color: panel.colors[row.modelData.kind] }
                             T {
                                 id: text
-                                x: 88; y: 2; width: parent.width - x - (row.isNext ? 66 : 6)
+                                x: 106; y: 7; width: parent.width - x - (row.isNext ? 66 : 6)
                                 text: panel.line(row.modelData)
                             }
                             T {
                                 visible: row.isNext
-                                anchors.right: parent.right; anchors.rightMargin: 6; y: 2
+                                anchors.right: parent.right; anchors.rightMargin: 6; y: 7
                                 color: Theme.accent
                                 text: "in " + Math.ceil(row.modelData.t - Sc2.clock) + "s"
                             }
@@ -206,7 +196,7 @@ PanelWindow {
                             // "?" over the units it makes, then your answer.
                             Grid {
                                 id: forks
-                                x: 88; y: text.height + 6
+                                x: 106; y: Math.max(text.height, 32) + 8
                                 width: parent.width - x - 8
                                 columns: 2; columnSpacing: 10; rowSpacing: 8
                                 bottomPadding: children.length > 1 ? 8 : 0
@@ -217,41 +207,41 @@ PanelWindow {
                                         id: fork
                                         required property var modelData
                                         required property int index
-                                        width: (forks.width - forks.columnSpacing) / 2; height: 66
+                                        width: (forks.width - forks.columnSpacing) / 2; height: 84
                                         Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
                                         Item {
-                                            x: 6; width: 110; height: parent.height
-                                            Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 4; size: 38; name: fork.modelData.icon; color: Theme.yellow }
+                                            x: 6; width: 120; height: parent.height
+                                            Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 4; size: 52; name: fork.modelData.icon; color: Theme.yellow }
                                             Text {
-                                                anchors.horizontalCenter: parent.horizontalCenter; y: 43
+                                                anchors.horizontalCenter: parent.horizontalCenter; y: 59
                                                 width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
                                                 font { family: Theme.mono; pointSize: Theme.size - 2 }
                                                 color: Theme.yellow; text: fork.modelData.label
                                             }
                                         }
                                         Row {
-                                            x: 124; y: 17; spacing: 6
+                                            x: 134; y: 22; spacing: 6
                                             T { visible: fork.modelData.maybe.length > 0; y: 2; color: Theme.muted; text: "?" }
                                             Repeater {
                                                 model: fork.modelData.maybe
-                                                Sc2Icon { required property string modelData; size: 28; name: modelData; color: Theme.muted; faded: true }
+                                                Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.muted; faded: true }
                                             }
                                         }
                                         Row {
                                             x: parent.width - width - 8; y: 2; spacing: 2
-                                            T { y: 10; color: Theme.muted; text: Theme.glyph(0x2192) }
+                                            T { y: 18; color: Theme.muted; text: Theme.glyph(0x2192) }
                                             Repeater {
                                                 model: fork.modelData.answer
                                                 Item {
                                                     id: pick
                                                     required property string modelData
                                                     readonly property bool or: modelData === "or"
-                                                    width: or ? 30 : 70; height: 62
+                                                    width: or ? 30 : 80; height: 80
                                                     T { visible: pick.or; anchors.centerIn: parent; anchors.verticalCenterOffset: -10; color: Theme.muted; text: "or" }
-                                                    Sc2Icon { id: answer; visible: !pick.or; anchors.horizontalCenter: parent.horizontalCenter; size: 40; name: pick.modelData; color: Theme.green }
+                                                    Sc2Icon { id: answer; visible: !pick.or; anchors.horizontalCenter: parent.horizontalCenter; size: 54; name: pick.modelData; color: Theme.green }
                                                     Text {
                                                         visible: !pick.or
-                                                        anchors.horizontalCenter: parent.horizontalCenter; y: 43
+                                                        anchors.horizontalCenter: parent.horizontalCenter; y: 59
                                                         font { family: Theme.mono; pointSize: Theme.size - 2 }
                                                         color: Theme.green; text: answer.label
                                                     }
