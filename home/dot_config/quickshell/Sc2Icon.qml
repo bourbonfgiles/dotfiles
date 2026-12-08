@@ -1,13 +1,17 @@
+import Quickshell
 import QtQuick
 import QtQuick.Shapes
 
-// A StarCraft II icon, drawn here (not Blizzard's art) on a 24 px grid and
-// scaled to size: unit and building silhouettes, and the checkpoint kinds.
+// A StarCraft II icon: the game's own button art when it has been extracted
+// from the local install into ~/.cache/sc2/icons (sc2/README.md; never in
+// this repo), else a silhouette drawn here on a 24 px grid. The checkpoint
+// kinds (eco, scout, read, tech, done) are always drawn.
 Item {
     id: icon
     property string name
     property color color
     property real size: 24
+    property bool faded: false   // the game's art, dimmed (a "maybe")
     // Its name, for captions.
     readonly property string label: ({ voidray: "Void Ray", dt: "DT", robobay: "Robo Bay", archives: "Archives",
         broodlord: "Brood Lord", beacon: "Beacon", speed: "Speed", eco: "Workers" })[name]
@@ -73,7 +77,18 @@ Item {
     })
     readonly property var drawing: paths[name] || paths.tech
 
+    Image {
+        id: art
+        anchors.fill: parent
+        source: ["eco", "scout", "read", "tech", "done"].includes(icon.name) ? ""
+            : `file://${Quickshell.env("HOME")}/.cache/sc2/icons/${icon.name}.png`
+        sourceSize { width: 96; height: 96 }
+        smooth: true; mipmap: true
+        visible: status === Image.Ready
+        opacity: icon.faded ? 0.5 : 1
+    }
     Shape {
+        visible: !art.visible
         width: 24; height: 24
         scale: icon.size / 24
         transformOrigin: Item.TopLeft

@@ -228,7 +228,7 @@ PanelWindow {
                                             T { visible: fork.modelData.maybe.length > 0; y: 2; color: Theme.muted; text: "?" }
                                             Repeater {
                                                 model: fork.modelData.maybe
-                                                Sc2Icon { required property string modelData; size: 28; name: modelData; color: Theme.muted }
+                                                Sc2Icon { required property string modelData; size: 28; name: modelData; color: Theme.muted; faded: true }
                                             }
                                         }
                                         Row {
