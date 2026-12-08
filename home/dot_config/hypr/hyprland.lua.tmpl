@@ -240,6 +240,22 @@ hl.window_rule({
     idle_inhibit    = "focus",
 })
 
+-- Battle.net run in gamescope (Steam launch options:
+-- gamescope -W 2560 -H 1440 -r 240 --force-grab-cursor -- %command%).
+-- Wine stretches SC2's window over all 32:9 and pads 16:9 with bars the
+-- pointer escapes into; gamescope gives it a real 2560x1440 screen and holds
+-- the pointer. Its window floats in the middle of workspace 3.
+hl.window_rule({
+    name         = "gamescope",
+    match        = { class = "^gamescope$" },
+    workspace    = "3",
+    float        = true,
+    size         = "2560 1440",
+    center       = true,
+    immediate    = true,
+    idle_inhibit = "focus",
+})
+
 -- No idle lock while any window is fullscreen: a game or a
 -- video doesn't count as activity to hypridle.
 hl.window_rule({
