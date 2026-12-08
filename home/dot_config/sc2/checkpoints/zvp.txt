@@ -67,6 +67,10 @@ if 2:30 gateway 3+ Gateways | Spines, drones to 35
 if 2:30 stargate Stargate | Queens home, spores 3:30
 if 3:00 cannon Cannon contain | Macro hatch in main
 if 4:00 shrine Twilight, Dark Shrine | Spores, Overseer
+if 3:30 adept 4+ Adepts | Queens home, drones dodge shades
+if 4:30 adept Glaive Adepts, 8+ | All-in by 5:30: 2 spines a base
+if 6:15 blink Blink Stalkers | Spines at the front, army home
+if 7:00 zealot Charge | Fight on creep, spines at the front
 if 4:00 nexus Early 3rd Nexus | Drone to 66, 4th hatch
 if 4:30 oracle 1-2 air units | 1 spore per base only
 if 6:00 beacon Fleet Beacon | Attack now
