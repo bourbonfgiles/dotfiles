@@ -8,13 +8,13 @@ path 5:15 evo Evo
 path 5:40 lair Lair
 path 9:50 hive Hive
 # Pro targets (drones/queens/bases due by then) and what to scout for
-macro 2:00 drones 20 queens 2 bases 2
-macro 3:00 drones 25 queens 2 bases 3
-macro 4:00 drones 37 queens 4 bases 3
-macro 5:00 drones 52 queens 5 bases 3
-macro 6:00 drones 60 queens 6 bases 4
-macro 7:00 drones 67 queens 6 bases 4
-macro 8:00 drones 76 queens 6 bases 5
+macro 2:00 drones 20 queens 2 bases 2 army 5
+macro 3:00 drones 25 queens 2 bases 3 army 10
+macro 4:00 drones 37 queens 4 bases 3 army 16
+macro 5:00 drones 52 queens 5 bases 3 army 21
+macro 6:00 drones 60 queens 6 bases 4 army 31
+macro 7:00 drones 67 queens 6 bases 4 army 50
+macro 8:00 drones 76 queens 6 bases 5 army 70
 look 0:00 pylon gateway forge
 look 2:30 stargate twilight robo gateway
 look 4:00 shrine robobay archives stargate
@@ -51,6 +51,7 @@ phase 5:00 Mid game
 - stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
 - shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
 6:00 eco 60 drones, 5 queens: stop, ~30 army, hit their 3rd
+5:30 tech Roaches, lings now: 31 army by 6:00, 50 by 7:00
 6:00 read Fleet Beacon | attack now, before the Mothership
 6:30 read Probes under 40, no 3rd | army is small: attack now
 7:15 read 3rd Nexus, no battery | kill it; never fight at batteries

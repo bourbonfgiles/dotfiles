@@ -34,9 +34,11 @@ PanelWindow {
     readonly property var macroIcons: ["hatch", "queen", "drone", "gas", "overlord"]
     readonly property var armyIcons: ["ling", "roach", "ravager", "hydra", "bane", "muta", "lurker", "ultra", "corruptor",
         "viper", "swarmhost", "broodlord", "infestor", "overseer"]
+    readonly property var buildingWords: /warren|nest|\bden\b|\bpit\b|spire|\bevos?\b|\blair\b|\bhive\b|spores?\b|spines?\b|cavern|speed|\+\d/i
     function group(c) {
         if (c.kind === "eco") return "macro";
         if (c.kind !== "tech") return c.kind;
+        if (buildingWords.test(c.text)) return "building";
         const i = iconFor(c);
         return macroIcons.includes(i) ? "macro" : armyIcons.includes(i) ? "army" : "building";
     }
@@ -140,7 +142,7 @@ PanelWindow {
                         Rectangle {
                             anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 1
                             width: parent.width - 16; height: 3; radius: 2
-                            color: panel.colors[panel.macroIcons.includes(step.modelData.icon) ? "macro" : panel.armyIcons.includes(step.modelData.icon) ? "army" : "building"]
+                            color: panel.colors[panel.group({ kind: "tech", text: step.modelData.label })]
                         }
                         opacity: step.done ? 0.45 : 1
                         Sc2Icon {
@@ -199,10 +201,12 @@ PanelWindow {
                         Behavior on opacity { NumberAnimation { duration: 400 } }
 
                         Rectangle { visible: section.current; x: -14; width: 3; height: parent.height; radius: 2; color: Theme.accent }
+                        // The line between the two columns.
+                        Rectangle { visible: side.index === 1; x: -22; width: 2; height: parent.height; color: Theme.overlay }
                         Column {
                             id: col
                             width: parent.width
-                            spacing: 3
+                            spacing: 5
                             Heading { name: section.phase.name.toUpperCase(); detail: "from " + Sc2.time(section.phase.t) }
                             Repeater {
                                 model: panel.within(section.phaseAt)
@@ -216,12 +220,12 @@ PanelWindow {
                                     readonly property bool justNow: done && Sc2.clock - modelData.t < 20
                                     width: parent.width; height: Math.max(text.height, 40) + 8 + forks.height
                                     radius: Theme.radius / 2
-                                    color: justNow ? Theme.overlay : isNext ? Theme.surface : "transparent"
+                                    color: Qt.alpha(tint, isNext || justNow ? 0.28 : panel.group(modelData) === "army" ? 0.2 : 0.1)
                                     opacity: section.current && done && !justNow ? 0.45 : 1
 
                                     readonly property color tint: panel.colors[panel.group(modelData)]
-                                    Rectangle { x: 0; y: 4; width: 4; height: Math.max(text.height, 40); radius: 2; color: row.tint }
-                                    T { x: 12; y: 9; color: row.tint; opacity: 0.8; text: row.modelData.time }
+                                    Rectangle { x: 0; y: 0; width: 6; height: parent.height; radius: 2; color: row.tint }
+                                    T { x: 14; y: 9; color: row.tint; font.bold: true; text: row.modelData.time }
                                     Sc2Icon { x: 80; y: 4; size: 40; name: panel.iconFor(row.modelData); color: row.tint }
                                     T {
                                         id: text
@@ -315,12 +319,13 @@ PanelWindow {
                             visible: glance.target !== null
                             spacing: 10
                             Repeater {
-                                model: glance.target ? [["DRONES", glance.target.drones], ["QUEENS", glance.target.queens], ["BASES", glance.target.bases]].filter(x => x[1] !== undefined) : []
+                                model: glance.target ? [["DRONES", glance.target.drones, Theme.green], ["ARMY SUPPLY", glance.target.army, Theme.orange],
+                                    ["QUEENS", glance.target.queens, Theme.green], ["BASES", glance.target.bases, Theme.green]].filter(x => x[1] !== undefined) : []
                                 Rectangle {
                                     required property var modelData
                                     width: 130; height: 74; radius: Theme.radius / 2
-                                    color: "transparent"; border { width: 1; color: Theme.overlay }
-                                    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 2; font { family: Theme.mono; pointSize: Theme.size + 14; bold: true } color: Theme.green; text: parent.modelData[1] }
+                                    color: Qt.alpha(modelData[2], 0.12); border { width: 2; color: Qt.alpha(modelData[2], 0.6) }
+                                    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 2; font { family: Theme.mono; pointSize: Theme.size + 14; bold: true } color: parent.modelData[2]; text: parent.modelData[1] }
                                     Text { anchors.horizontalCenter: parent.horizontalCenter; y: 52; font { family: Theme.mono; pointSize: Theme.size - 2 } color: Theme.muted; text: parent.modelData[0] }
                                 }
                             }

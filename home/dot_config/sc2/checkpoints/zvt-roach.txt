@@ -8,13 +8,13 @@ path 5:36 lair Lair
 path 7:06 ravager Ravagers
 path 8:18 hive Hive
 # Pro targets (drones/queens/bases due by then) and what to scout for
-macro 2:00 drones 20 queens 2 bases 2
-macro 3:00 drones 26 queens 2 bases 3
-macro 4:00 drones 39 queens 4 bases 3
-macro 5:00 drones 52 queens 5 bases 3
-macro 6:00 drones 61 queens 6 bases 4
-macro 7:00 drones 67 queens 6 bases 4
-macro 8:00 drones 72 queens 6 bases 5
+macro 2:00 drones 20 queens 2 bases 2 army 6
+macro 3:00 drones 26 queens 2 bases 3 army 10
+macro 4:00 drones 39 queens 4 bases 3 army 15
+macro 5:00 drones 52 queens 5 bases 3 army 25
+macro 6:00 drones 61 queens 6 bases 4 army 34
+macro 7:00 drones 67 queens 6 bases 4 army 47
+macro 8:00 drones 72 queens 6 bases 5 army 65
 look 0:00 barracks reaper
 look 2:30 barracks factory starport cc
 look 4:00 factory armory starport cc

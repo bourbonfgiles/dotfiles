@@ -7,13 +7,13 @@ path 5:29 lair Lair
 path 5:44 banenest Bane Nest
 path 9:01 hive Hive
 # Pro targets (drones/queens/bases due by then) and what to scout for
-macro 2:00 drones 20 queens 2 bases 2
-macro 3:00 drones 25 queens 2 bases 3
-macro 4:00 drones 39 queens 4 bases 3
-macro 5:00 drones 52 queens 6 bases 3
-macro 6:00 drones 66 queens 7 bases 4
-macro 7:00 drones 73 queens 8 bases 5
-macro 8:00 drones 78 queens 8 bases 5
+macro 2:00 drones 20 queens 2 bases 2 army 6
+macro 3:00 drones 25 queens 2 bases 3 army 10
+macro 4:00 drones 39 queens 4 bases 3 army 17
+macro 5:00 drones 52 queens 6 bases 3 army 25
+macro 6:00 drones 66 queens 7 bases 4 army 31
+macro 7:00 drones 73 queens 8 bases 5 army 47
+macro 8:00 drones 78 queens 8 bases 5 army 65
 look 0:00 barracks reaper
 look 2:30 barracks factory starport cc
 look 4:00 factory armory starport cc
@@ -35,6 +35,7 @@ phase 2:30 Early game
 4:27 tech Roach Warren only vs hellions, mines, tanks
 3:20 tech 4th queen, 4th gas; drones back to gas
 5:44 tech Bane Nest: 40+ lings, 8 queens by 7:00
+6:00 tech Lings, banes every round: 31 army by 6:00, 47 by 7:00
 4:00 scout Lings on their side
 - factory 2+ Factories | tank hellion mine | roach ravager
 - armory Early Armory | hellbat cyclone tank | roach queen ravager

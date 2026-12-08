@@ -95,7 +95,7 @@ Singleton {
     property var checks: []   // { t, time, kind, text, then, branches }, by time
     property var route: []    // the build's tech path: { t, time, icon, label }
     property var counters: [] // { name, them: [icons], good: [icons], bad: [icons], army }
-    property var macro: []    // pro targets: { t, time, drones, queens, bases }
+    property var macro: []    // pro targets: { t, time, drones, army, queens, bases }
     property var looks: []    // what to scout for: { t, icons }
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {
@@ -126,7 +126,7 @@ Singleton {
                 const v = {};
                 const kv = m[3].split(/\s+/);
                 for (let i = 0; i + 1 < kv.length; i += 2) v[kv[i]] = +kv[i + 1];
-                macro.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], drones: v.drones, queens: v.queens, bases: v.bases });
+                macro.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], drones: v.drones, army: v.army, queens: v.queens, bases: v.bases });
             }
             else if ((m = l.match(/^look\s+(\d+):(\d\d)\s+(.*)$/)))
                 looks.push({ t: +m[1] * 60 + +m[2], icons: m[3].split(/\s+/).filter(Boolean) });
