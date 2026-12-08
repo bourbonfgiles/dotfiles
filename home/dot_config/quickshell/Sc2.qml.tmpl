@@ -90,6 +90,8 @@ Singleton {
             (!me || g.players.some(p => p.name === me)) &&
             g.players.every(p => p.result === "Undecided");
         if (!live) {
+            // Someone else's game (watching, team, arcade) is running: last game's report goes.
+            if (g && !g.isReplay && g.players && g.players.every(p => p.result === "Undecided")) report = null;
             // A game just ended (results in): grade its replay once it's written.
             if (inGame && g && !g.isReplay && g.players && g.players.length === 2 && (!me || g.players.some(p => p.name === me))) grade.running = true;
             inGame = false; polled = -1; return;
