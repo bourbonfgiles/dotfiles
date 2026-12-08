@@ -1,7 +1,8 @@
 ---
 # Renders every template, as chezmoi would on a fresh machine with no local
-# data, on Linux and macOS, then shellchecks the rendered scripts (warnings and
-# errors; style notes don't fail it).
+# data, on Linux and macOS, applies it to an empty home (scripts excluded),
+# then shellchecks the rendered scripts (warnings and errors; style notes
+# don't fail it).
 name: Check
 on:
   pull_request:
@@ -58,6 +59,18 @@ jobs:
           "$HOME/.local/bin/chezmoi" --source . --config "$out/empty.toml" \
             --destination "$out/home" archive --output "$out/home.tar"
           tar -xmf "$out/home.tar" -C "$out/files"
+
+      # A fresh machine as bootstrap.sh leaves it, minus the scripts (they
+      # install packages): init writes the config, apply every file, verify
+      # proves the home matches the source.
+      - name: Apply to an empty home
+        run: |
+          set -euxo pipefail
+          chezmoi=$HOME/.local/bin/chezmoi
+          export HOME=$RUNNER_TEMP/apply
+          mkdir -p "$HOME"
+          "$chezmoi" init --apply --exclude scripts --source "$GITHUB_WORKSPACE"
+          "$chezmoi" verify --exclude scripts
 
       - name: Shellcheck the scripts
         if: runner.os == 'Linux'
