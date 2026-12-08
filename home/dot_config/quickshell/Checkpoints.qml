@@ -4,7 +4,7 @@ import QtQuick
 
 // The StarCraft II matchup's checkpoints (Sc2.qml), right beside the game
 // window (over the right panel) while a game is on screen: the build's tech
-// path as icon cards, then the phases (opening to late game) in two fixed
+// path as icon cards, then the current phase and the next in two
 // columns, each with its checkpoints. The current phase is lit with a bar beside it;
 // past ones fade. Each row's icon
 // is the building or unit it names (Sc2Icon.qml), coloured by kind: green
@@ -68,7 +68,7 @@ PanelWindow {
     }
 
     component T: Text {
-        font { family: Theme.mono; pointSize: Theme.size + 1 }
+        font { family: Theme.mono; pointSize: Theme.size + 3 }
         color: Theme.fg
         textFormat: Text.StyledText
         wrapMode: Text.WordWrap
@@ -139,7 +139,8 @@ PanelWindow {
             }
         }
 
-        // Two columns of phases, fixed in place: the first half, then the rest.
+        // Two cards, read left to right: the current phase, then the next. At each
+        // phase change the next card slides left and the one after appears on the right.
         Row {
             width: parent.width
             spacing: 40
@@ -149,7 +150,8 @@ PanelWindow {
                     id: side
                     required property int index
                     readonly property int half: Math.ceil(panel.phases.length / 2)
-                    readonly property var phases: panel.phases.map((p, i) => i).slice(index ? half : 0, index ? panel.phases.length : half)
+                    readonly property int now: Math.max(0, Sc2.phaseIndex)
+                    readonly property var phases: panel.phases.map((p, i) => i).filter(i => i === now + index)
                     width: (parent.width - parent.spacing) / 2
                     spacing: 8
                 Repeater {
@@ -181,21 +183,21 @@ PanelWindow {
                                     readonly property bool done: at < panel.next
                                     readonly property bool isNext: at === panel.next
                                     readonly property bool justNow: done && Sc2.clock - modelData.t < 20
-                                    width: parent.width; height: Math.max(text.height, 32) + 6 + forks.height
+                                    width: parent.width; height: Math.max(text.height, 40) + 8 + forks.height
                                     radius: Theme.radius / 2
                                     color: justNow ? Theme.overlay : isNext ? Theme.surface : "transparent"
                                     opacity: section.current && done && !justNow ? 0.45 : 1
 
-                                    T { x: 6; y: 7; color: Theme.muted; text: row.modelData.time }
-                                    Sc2Icon { x: 62; y: 3; size: 32; name: panel.iconFor(row.modelData); color: panel.colors[row.modelData.kind] }
+                                    T { x: 6; y: 9; color: Theme.muted; text: row.modelData.time }
+                                    Sc2Icon { x: 80; y: 4; size: 40; name: panel.iconFor(row.modelData); color: panel.colors[row.modelData.kind] }
                                     T {
                                         id: text
-                                        x: 106; y: 7; width: parent.width - x - (row.isNext ? 66 : 6)
+                                        x: 132; y: 9; width: parent.width - x - (row.isNext ? 80 : 6)
                                         text: panel.line(row.modelData)
                                     }
                                     T {
                                         visible: row.isNext
-                                        anchors.right: parent.right; anchors.rightMargin: 6; y: 7
+                                        anchors.right: parent.right; anchors.rightMargin: 6; y: 9
                                         color: Theme.accent
                                         text: "in " + Math.ceil(row.modelData.t - Sc2.clock) + "s"
                                     }
@@ -203,7 +205,7 @@ PanelWindow {
                                     // "?" over the units it makes, then your answer.
                                     Grid {
                                         id: forks
-                                        x: 106; y: Math.max(text.height, 32) + 8
+                                        x: 132; y: Math.max(text.height, 40) + 10
                                         width: parent.width - x - 8
                                         columns: 1; columnSpacing: 10; rowSpacing: 8
                                         bottomPadding: children.length > 1 ? 8 : 0
@@ -267,12 +269,12 @@ PanelWindow {
 
                     // Counters, always on: their units, your answers, and what not to build.
                     // Single units (cheese, early pressure) until mid game, then whole armies.
-                    // They sit opposite the current phase, whose scouting forks need the room.
+                    // They sit under the next phase (alone, in the last), away from the current one's forks.
                     Column {
                         id: chart
                         readonly property bool armies: Sc2.phaseIndex >= side.half
                         readonly property var rows: Sc2.counters.filter(c => c.army === armies)
-                        visible: side.index !== (armies ? 1 : 0) && rows.length > 0
+                        visible: side.index === 1 && rows.length > 0
                         width: parent.width
                         spacing: 4
                         topPadding: 6
@@ -282,31 +284,31 @@ PanelWindow {
                             Item {
                                 id: counter
                                 required property var modelData
-                                width: parent.width; height: 40
+                                width: parent.width; height: 50
                                 Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
                                 Row {
                                     x: 8; y: 2; spacing: 4
-                                    T { visible: counter.modelData.name !== ""; y: 8; width: 130; elide: Text.ElideRight; color: Theme.yellow; text: counter.modelData.name }
+                                    T { visible: counter.modelData.name !== ""; y: 10; width: 120; elide: Text.ElideRight; color: Theme.yellow; text: counter.modelData.name }
                                     Repeater {
                                         model: counter.modelData.them
-                                        Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.yellow }
+                                        Sc2Icon { required property string modelData; size: 44; name: modelData; color: Theme.yellow }
                                     }
-                                    T { y: 6; width: 26; horizontalAlignment: Text.AlignHCenter; color: Theme.muted; text: Theme.glyph(0x2192) }
+                                    T { y: 10; width: 30; horizontalAlignment: Text.AlignHCenter; color: Theme.muted; text: Theme.glyph(0x2192) }
                                     Repeater {
                                         model: counter.modelData.good
-                                        Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.green }
+                                        Sc2Icon { required property string modelData; size: 44; name: modelData; color: Theme.green }
                                     }
                                 }
                                 Row {
                                     anchors.right: parent.right; anchors.rightMargin: 8; y: 2; spacing: 4
                                     visible: counter.modelData.bad.length > 0
-                                    T { y: 6; color: Theme.red; text: "not" }
+                                    T { y: 10; color: Theme.red; text: "not" }
                                     Repeater {
                                         model: counter.modelData.bad
                                         Item {
                                             required property string modelData
-                                            width: 36; height: 36
-                                            Sc2Icon { anchors.fill: parent; size: 36; name: parent.modelData; color: Theme.red }
+                                            width: 44; height: 44
+                                            Sc2Icon { anchors.fill: parent; size: 44; name: parent.modelData; color: Theme.red }
                                             T { anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: -4; color: Theme.red; font.pointSize: Theme.size + 2; font.bold: true; text: Theme.glyph(0x2715) }
                                         }
                                     }

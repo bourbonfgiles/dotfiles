@@ -40,21 +40,21 @@ phase 5:00 Mid game
 5:30 scout Overseer over their main
 - fusion Fusion Core | bc | queen corruptor
 - starport 2+ Starports | liberator banshee viking | spore hydra
-- factory Mech, 3 bases | tank thor | swarmhost viper
+- factory Mech, 3 bases | tank thor | roach ravager hydra
 - ghost Ghost Academy | ghost | ling ultra
 6:00 eco Drones 61; stop at 72 and spend
 6:00 read No 3rd CC | attack coming: roaches, spines
 6:30 tech Infestation Pit; Hive at 8:18
 6:48 tech Bane Nest; ravagers by 7:06 vs tanks, bunkers
 7:00 scout Changeling
-- tank Mass Tanks | tank mine | swarmhost ravager
+- tank Mass Tanks | tank mine | ravager roach ling
 - thor Thors | thor | ling viper
 - bc Battlecruisers | bc | queen corruptor
 phase 8:00 Late game
 8:00 eco Gas over 1,000: spend it on banes, mutas, tech
 8:30 scout Overseer
 - bc BCs | bc | corruptor viper
-- tank Tanks sieged | tank | swarmhost ravager
+- tank Tanks sieged | tank | ravager ling roach
 - ghost Ghosts | ghost | ultra ling
 10:00 read Mech moving out | counterattack its bases
 
@@ -70,5 +70,5 @@ counter marauder | ling | roach
 # Armies from mid game: Name | theirs | build | don't build (pro spending, 125 games)
 army Bio | marine marauder medivac | ling bane hydra | roach
 army Bio, Tanks | marine tank medivac | ling roach bane ravager
-army Mech | tank thor cyclone | ling roach ravager hydra | muta bane
+army Mech | tank thor cyclone | ling roach ravager hydra | muta
 army Air | bc liberator banshee | corruptor queen hydra | roach
