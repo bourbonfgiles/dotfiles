@@ -47,9 +47,9 @@ chezmoi apply
 | `10-brew` | all | Trusts the taps, `brew bundle` | `brewfile` changes |
 | `20-flatpaks` | Linux | Installs `flatpaks`, skipping apps already installed system-wide; makes Neovide the default for text and code files | the list changes |
 | `30-krew` | all | `access-matrix`, `rbac-tool` | the script changes |
-| `35-gnome-extensions` | Linux | Installs every extension `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, AppIndicator and the rest) per-user from extensions.gnome.org, each pinned to a release and checked against its SHA-256 | the list or a pin changes |
+| `35-gnome-extensions` | Linux | Installs every extension `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, AppIndicator and the rest) per-user from extensions.gnome.org, at the newest release for the running Shell | the list changes |
 | `40-gnome` | Linux | Enables exactly its extensions (any other is switched off); Dash to Dock's pinned apps; loads `dconf/`; accent colour, gaps, corners and Space Bar colours from the palette; Albert on Super+Space; dropdown Ghostty on Alt+` (Cmd+`'s key on a PC keyboard); fast key repeat; no suspend on AC | `dconf/` or the palette changes |
-| `50-fonts` | Linux | JetBrainsMono Nerd Font, a pinned release checked against its SHA-256 (macOS uses casks) | never |
+| `50-fonts` | Linux | JetBrainsMono Nerd Font, the latest release checked against its published SHA-256 (macOS uses casks) | never |
 | `55-zen` | all | Palette `userChrome.css` in every Zen profile, and the pref that makes Zen read it | the palette changes |
 | `60-neovim` | all | `Lazy! restore` | `lazy-lock.json` changes |
 | `70-login-shell` | Linux | brew zsh in `/etc/shells` and as the login shell (`sudo`) | never |
@@ -91,7 +91,7 @@ docs/images/          Card diagrams, from cards.py
 ## Notes (Fedora Silverblue)
 
 - chezmoi writes `$HOME`, except `70-login-shell` and `80-dns`, which use sudo (above). Install software via Homebrew.
-- `35-gnome-extensions` installs the extensions `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, Steal My Focus and the rest) from extensions.gnome.org, skipping any the OS ships in `/usr/share` or that are already at their pinned version.
+- `35-gnome-extensions` installs the extensions `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, Steal My Focus and the rest) from extensions.gnome.org, skipping any the OS ships in `/usr/share` or that are already installed.
 - Plain Silverblue lacks what the os_build image adds (DNS over TLS, the k3d socket); rebase onto it or add them by hand.
 - Neovim config is chezmoi-managed; `60-neovim` only restores plugins. Neovide's Flatpak sandbox links to `~/.config/nvim`. lazy.nvim's luarocks support is off (its Lua build needs readline headers Fedora Silverblue lacks); plugins that ship rockspecs get their dependencies as ordinary plugins instead.
 
@@ -130,7 +130,7 @@ Config is split under `home/dot_config/ghostty/`:
 | `hypr/hyprland.lua`, `hypr/hyprlock.conf` | Hyprland's borders, gaps, corners and background; the lock screen |
 
 - **GNOME accent** is one of 9 names (`gnome_accent`), the nearest to `accent`. GTK and libadwaita get nothing more: CSS overrides break every release.
-- **Extensions** are per-user, so they change without an image rebuild. After a GNOME upgrade, bump each pin in `35-gnome-extensions` to its release for the new Shell (the script's header says how); until then GNOME disables any that don't declare it.
+- **Extensions** are per-user, so they change without an image rebuild. One can lag a GNOME upgrade; GNOME disables it until its author releases for the new Shell, then updates it itself.
 - **Starship** shows k3d contexts in `comment` and any other kube context in `warn`.
 - `rice` opens cava, cbonsai and pipes.sh in their own Ghostty windows (Ghostty can't open splits from the command line) and runs fastfetch.
 
