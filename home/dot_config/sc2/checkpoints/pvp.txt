@@ -1,8 +1,23 @@
 title: PvP
 phase 0:00 Opening | Probes non-stop | Probe scout: no Gateway = proxy | Batteries before you need them
+0:40 scout Probe: gas count, Gateway count. No Gateway = proxy
 1:30 read Proxy gates | Zealot or Adept home, batteries
-phase 2:30 Early game | Nexus at about 2:55 with batteries | Scout their tech: Robo, Stargate or Twilight? | Detection by 5:00
-3:30 read 3+ gates on 1 base | all-in: hold the ramp
+2:00 eco Probes: aim 17, pro 20
+phase 2:30 Early game | Nexus at about 2:55 with batteries | Scout at 2:30 and 3:30: Robo, Stargate or Twilight? | Detection by 5:00
+2:30 scout Unit at their natural: Nexus? How many gates?
+3:00 eco Probes: aim 22, pro 25
+3:30 scout Hallucination or Oracle: Robo, Stargate or Twilight?
+3:30 read 3+ gates on 1 base | all-in: hold the ramp, batteries
+4:00 eco Probes: aim 27, pro 32
+4:30 read Twilight, no Robo | blink or DTs: detection now
 4:30 read Dark Shrine | Observer now, cannon in the mineral line
-5:00 eco Probes: aim 36, pro 40
-phase 5:00 Mid game | 3rd Nexus when safe | Never fight up their ramp | Blink or Immortals
+phase 5:00 Mid game | 3rd Nexus when safe | Scout every 90 s: Observer outside their base | Never fight up their ramp
+5:00 eco Probes: aim 34, pro 40
+5:30 scout Observer: Robo Bay? Templar Archives? 3rd Nexus?
+6:00 eco Probes: aim 41, pro 48
+6:30 read Their 3rd Nexus | take yours, or hit theirs while it builds
+7:00 eco Probes: aim 47, pro 55
+7:30 scout Observer: Colossus, Disruptors or Stargates?
+phase 8:00 Late game | 4 bases, upgrades never idle | Scout every 90 s: their army and tech | Warp prism on their mineral lines
+8:30 read Colossus count rising | Stalkers or Void Rays to snipe them
+9:00 read Carriers or Tempests | Void Rays, Stalkers, your own air
