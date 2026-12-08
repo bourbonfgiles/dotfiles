@@ -53,7 +53,7 @@ PanelWindow {
                             x: 10; y: 6; spacing: 8
                             Text {
                                 visible: row.modelData.name !== ""
-                                y: 18; width: 190; elide: Text.ElideRight
+                                y: 18; width: 250; elide: Text.ElideRight
                                 font { family: Theme.mono; pointSize: Theme.size + 3 }
                                 color: Theme.yellow; text: row.modelData.name
                             }
@@ -94,7 +94,7 @@ PanelWindow {
         property string name
         property color tint
         property bool crossed: false
-        width: 74; spacing: 0
+        width: 92; spacing: 0
         Item {
             width: parent.width; height: 52
             Sc2Icon { id: icon; anchors.horizontalCenter: parent.horizontalCenter; size: 52; name: parent.parent.name; color: parent.parent.tint }

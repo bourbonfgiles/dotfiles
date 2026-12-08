@@ -47,7 +47,7 @@ phase 5:00 Mid game
 5:00 read Sentries, Stalkers | ravagers: 1 bile breaks a Force Field
 5:30 scout Overseer over their main
 - robobay Robo Bay | colossus disruptor | lurker ling roach
-- archives Templar Arch | storm archon | roach ravager lurker
+- archives Templar Archives | storm archon | roach ravager lurker
 - stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
 - shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
 6:00 eco 60 drones, 5 queens: stop, ~30 army, hit their 3rd
@@ -75,8 +75,8 @@ counter voidray | queen spore hydra | corruptor
 counter dt | overseer spore
 
 # Armies from mid game: Name | theirs | build | don't build (pro spending, 105 games)
-army Templar | zealot archon ht | roach ravager lurker ultra
+army Templar Archives | zealot archon ht | roach ravager lurker ultra
 army Robo | immortal colossus disruptor | ling hydra lurker | ultra
 army Skytoss | voidray carrier tempest | lurker hydra ling corruptor | roach
-army Stalkers | stalker | ling roach hydra
+army Gateway | zealot stalker adept | roach ravager ling hydra
 army DTs | dt | overseer spore
