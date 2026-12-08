@@ -86,7 +86,7 @@ Singleton {
     // ── The checkpoints ─────────────────────────────────────────────────────
     property string title: ""
     property var phases: []   // { t, name, goals }, by time
-    property var checks: []   // { t, time, kind, text, then }, by time
+    property var checks: []   // { t, time, kind, text, then, branches }, by time
     property var route: []    // the build's tech path: { t, time, icon, label }
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {
@@ -108,7 +108,13 @@ Singleton {
                 route.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], icon: m[3], label: m[4] });
             else if ((m = l.match(/^(\d+):(\d\d)\s+(eco|scout|read|tech)\s+(.*)$/))) {
                 const [text, then] = m[4].split(" | ");
-                checks.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], kind: m[3], text: text, then: then || "" });
+                checks.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], kind: m[3], text: text, then: then || "", branches: [] });
+            }
+            // A scout's fork: "- icon Label | their maybe units | your answer | text".
+            else if ((m = l.match(/^\s*-\s+(\w+)\s+(.*)$/)) && checks.length) {
+                const [label, maybe, answer, text] = m[2].split("|").map(x => x.trim());
+                const icons = x => (x || "").split(/\s+/).filter(Boolean);
+                checks[checks.length - 1].branches.push({ icon: m[1], label: label, maybe: icons(maybe), answer: icons(answer), text: text || "" });
             }
         }
         checks.sort((a, b) => a.t - b.t);

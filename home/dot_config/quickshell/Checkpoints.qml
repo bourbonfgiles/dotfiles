@@ -178,7 +178,7 @@ PanelWindow {
                             readonly property bool done: at < panel.next
                             readonly property bool isNext: at === panel.next
                             readonly property bool justNow: done && Sc2.clock - modelData.t < 20
-                            width: parent.width; height: text.height + 4
+                            width: parent.width; height: text.height + 4 + forks.height
                             radius: Theme.radius / 2
                             color: justNow ? Theme.overlay : isNext ? Theme.surface : "transparent"
                             opacity: section.current && done && !justNow ? 0.45 : 1
@@ -195,6 +195,59 @@ PanelWindow {
                                 anchors.right: parent.right; anchors.rightMargin: 6; y: 2
                                 color: Theme.accent
                                 text: "in " + Math.ceil(row.modelData.t - Sc2.clock) + "s"
+                            }
+                            // What the scout can find, in icons: their tech (captioned),
+                            // "?" over the units it makes, then your answer.
+                            Column {
+                                id: forks
+                                x: 70; y: text.height + 4
+                                width: parent.width - x - 6
+                                bottomPadding: row.modelData.branches.length ? 4 : 0
+                                Repeater {
+                                    model: row.modelData.branches
+                                    Item {
+                                        id: fork
+                                        required property var modelData
+                                        required property int index
+                                        width: parent.width; height: 54
+                                        T { y: 12; color: Theme.overlay; text: fork.index === row.modelData.branches.length - 1 ? Theme.glyph(0x2514) : Theme.glyph(0x251C) }
+                                        Item {
+                                            x: 20; width: 96; height: parent.height
+                                            Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 2; size: 30; name: fork.modelData.icon; color: Theme.yellow }
+                                            Text {
+                                                anchors.horizontalCenter: parent.horizontalCenter; y: 35
+                                                width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
+                                                font { family: Theme.mono; pointSize: Theme.size - 3 }
+                                                color: Theme.yellow; text: fork.modelData.label
+                                            }
+                                        }
+                                        Row {
+                                            x: 124; y: 7; spacing: 6
+                                            T { visible: fork.modelData.maybe.length > 0; y: 2; color: Theme.muted; text: "?" }
+                                            Repeater {
+                                                model: fork.modelData.maybe
+                                                Sc2Icon { required property string modelData; size: 24; name: modelData; color: Theme.muted }
+                                            }
+                                        }
+                                        Row {
+                                            x: 262; y: 1; spacing: 2
+                                            T { y: 4; color: Theme.muted; text: Theme.glyph(0x2192) }
+                                            Repeater {
+                                                model: fork.modelData.answer
+                                                Item {
+                                                    required property string modelData
+                                                    width: 64; height: 50
+                                                    Sc2Icon { id: answer; anchors.horizontalCenter: parent.horizontalCenter; size: 32; name: parent.modelData; color: Theme.green }
+                                                    Text {
+                                                        anchors.horizontalCenter: parent.horizontalCenter; y: 35
+                                                        font { family: Theme.mono; pointSize: Theme.size - 3 }
+                                                        color: Theme.green; text: answer.label
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

@@ -8,6 +8,10 @@ Item {
     property string name
     property color color
     property real size: 24
+    // Its name, for captions.
+    readonly property string label: ({ voidray: "Void Ray", dt: "DT", robobay: "Robo Bay", archives: "Archives",
+        broodlord: "Brood Lord", beacon: "Beacon", speed: "Speed", eco: "Workers" })[name]
+        || name.charAt(0).toUpperCase() + name.slice(1)
     implicitWidth: size; implicitHeight: size
 
     readonly property var paths: ({
@@ -24,6 +28,7 @@ Item {
         spire: "M12 2 L17 21 L7 21 Z M9.5 13 L14.5 13",
         hydra: "M9 21 C4 17 15 14 10 9 C8 6 11 2 15 3 L19 6 L14 7",
         evo: "M8 2 C17 8 7 16 16 22 M16 2 C7 8 17 16 8 22",
+        spine: "M12 2 L12 15 M8 6 L12 2 L16 6 M4 21 C4 15 20 15 20 21 Z",
         spore: "M3 12 C3 4 21 4 21 12 Z M10 12 L9 21 L15 21 L14 12",
         overlord: "M4 10 C4 3 20 3 20 10 C20 14 4 14 4 10 Z M8 14 L7 21 M12 14 L12 22 M16 14 L17 21",
         // Protoss
@@ -38,6 +43,31 @@ Item {
         blink: "M2 12 L15 12 M11 7 L16 12 L11 17 M20 5 L20 19",
         oracle: "M2 12 L12 4 L22 12 L12 20 Z M12 8 L12 16",
         cannon: "M6 21 L18 21 L16 12 L8 12 Z M12 12 L12 3 M9 3 L15 3",
+        // Protoss units and tech
+        phoenix: "M2 7 L12 14 L22 7 M12 14 L12 22 M7 10.5 L5 18 M17 10.5 L19 18",
+        voidray: "M4 6 L20 6 L12 17 Z M12 17 L12 23",
+        stalker: "M8 3 L16 3 L18 10 L6 10 Z M7 10 L4 21 M10 10 L9 21 M14 10 L15 21 M17 10 L20 21",
+        zealot: "M3 21 L13 3 M11 21 L21 3",
+        dt: "M6 22 L18 2 M18 2 C10 2 5 7 5 13",
+        immortal: "M12 2 L20 6 L20 14 L12 22 L4 14 L4 6 Z M12 7 L12 17",
+        colossus: "M6 2 L18 2 L16 9 L8 9 Z M8 9 L4 22 M16 9 L20 22 M10 5.5 L14 5.5",
+        disruptor: "M12 6 C15.3 6 18 8.7 18 12 C18 15.3 15.3 18 12 18 C8.7 18 6 15.3 6 12 C6 8.7 8.7 6 12 6 Z M12 1 L12 3.5 M12 20.5 L12 23 M1 12 L3.5 12 M20.5 12 L23 12",
+        storm: "M5 10 C5 4 19 4 19 10 C22 10 22 15 19 15 L5 15 C2 15 2 10 5 10 Z M10 15 L8 22 M14 15 L12 22",
+        archon: "M12 3 C17 3 21 7 21 12 C21 17 17 21 12 21 C7 21 3 17 3 12 C3 7 7 3 12 3 Z M12 8 C14.2 8 16 9.8 16 12 C16 14.2 14.2 16 12 16 C9.8 16 8 14.2 8 12 C8 9.8 9.8 8 12 8 Z",
+        carrier: "M2 12 L8 5 L20 8 L22 12 L20 16 L8 19 Z M8 5 L8 19 M14 6.5 L14 17.5",
+        tempest: "M2 12 L22 12 M6 6 L18 6 L22 12 L18 18 L6 18",
+        robobay: "M3 21 L21 21 M5 21 L5 11 L19 11 L19 21 M9 11 L9 5 L15 5 L15 11",
+        archives: "M4 21 L20 21 M6 21 L6 9 M18 21 L18 9 M3 9 L12 3 L21 9 Z M10 21 L10 13 M14 21 L14 13",
+        shrine: "M10 2 L14 2 L17 21 L7 21 Z M12 7 L12 12",
+        beacon: "M12 22 L12 11 M8 22 L16 22 M7 8 C9 5 15 5 17 8 M4 5 C8 0 16 0 20 5",
+        // Zerg answers
+        ling: "M4 21 L9 4 L11 12 M13 21 L18 4 L20 12",
+        corruptor: "M12 2 C17 2 19 6 19 10 C19 13 16 15 12 15 C8 15 5 13 5 10 C5 6 7 2 12 2 Z M8 15 L6 22 M12 15 L12 22 M16 15 L18 22",
+        viper: "M3 21 C10 19 6 10 12 8 C16 7 18 4 20 2 L22 7",
+        broodlord: "M4 6 C4 1 20 1 20 6 C20 11 14 14 12 14 C10 14 4 11 4 6 Z M9 14 L8 22 M15 14 L16 22 M12 14 L12 19",
+        overseer: "M3 9 C7 3 17 3 21 9 C17 15 7 15 3 9 Z M12 7 L12 11 M12 15 L12 22",
+        drone: "M5 3 L12 10 L19 3 M12 10 L12 16 M7 22 L12 16 L17 22",
+        lurker: "M2 20 L6 10 L10 20 L14 8 L18 20 L22 12",
         // Checkpoint kinds
         eco: "M12 2 L18 8 L14 22 L10 22 L6 8 Z M6 8 L18 8",
         scout: "M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z M12 9 C13.7 9 15 10.3 15 12 C15 13.7 13.7 15 12 15 C10.3 15 9 13.7 9 12 C9 10.3 10.3 9 12 9 Z",

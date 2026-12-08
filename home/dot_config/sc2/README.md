@@ -12,6 +12,8 @@ phase 2:30 Early game | 3 bases | Scout their tech  # a phase and its overall go
 4:00 eco Drones 50                                  # m:ss kind text
 2:30 scout Ling at natural: Stargate?               # kinds: eco, scout, read, tech (build)
 4:30 read No 3rd, many gates | roaches              # read: what you see | what to do
+4:00 scout Lings at their 3rd                       # a scout, then its forks:
+- gateway No 3rd | zealot stalker | roach ravager    # their icon Caption | ? units | your answer
 ```
 
 The panel shows the build's tech path as icon cards (`quickshell/Sc2Icon.qml`, drawn for
