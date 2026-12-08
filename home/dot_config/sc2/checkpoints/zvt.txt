@@ -1,11 +1,4 @@
 title: ZvT · macro (Serral, Dark: 49 games)
-path 0:46 hatch Natural
-path 1:11 pool Pool
-path 2:28 hatch Third
-path 5:07 evo 2 Evos
-path 5:31 lair Lair
-path 5:52 banenest Bane Nest
-path 9:00 hive Hive
 # Pro targets (drones/queens/bases due by then) and what to scout for
 macro 2:00 drones 20 queens 2 bases 2 army 6
 macro 3:00 drones 25 queens 2 bases 3 army 10

@@ -3,8 +3,8 @@ import Quickshell.Wayland
 import QtQuick
 
 // The StarCraft II matchup's plan (Sc2.qml), right beside the game window
-// while a game is on screen, all as cards to read at a glance: the build's
-// tech path, then the next steps to do (icon, a word or two, and the supply
+// while a game is on screen, all as cards to read at a glance: the next
+// 8 steps to do (icon, a word or two, and the supply
 // or time), then what to do if you see their tech, then NOW (targets, what to
 // scout for) fixed at the bottom. Colours: green macro, orange army, purple
 // buildings, aqua scouting, yellow if you see. Nothing is greyed out: done
@@ -44,8 +44,8 @@ PanelWindow {
     readonly property var ifs: Sc2.dos.length ? Sc2.ifs : Sc2.checks.filter(c => c.kind === "read")
         .map(c => ({ t: c.t, time: c.time, icon: iconFor(c), what: c.text, then: c.then }))
     readonly property int next: { const i = dos.findIndex(d => d.t > Sc2.clock); return i < 0 ? dos.length : i }
-    // The next 16 steps; a step just done stays 8 s, ticked.
-    readonly property var upcoming: dos.filter(d => d.t > Sc2.clock - 8).slice(0, 16)
+    // The next 8 steps; a step just done stays 8 s, ticked.
+    readonly property var upcoming: dos.filter(d => d.t > Sc2.clock - 8).slice(0, 8)
     // Reads from 45 s before they're likely to 2 minutes after: you'll see them late.
     readonly property var watching: ifs.filter(r => Sc2.clock >= r.t - 45 && Sc2.clock <= r.t + 120).slice(-4)
 
@@ -124,70 +124,11 @@ PanelWindow {
             T { id: clock; anchors.right: parent.right; font.pointSize: Theme.size + 8; color: Theme.yellow; text: Sc2.time(Sc2.clock) }
         }
 
-        // The build's tech path: done steps ticked, the next one lit.
-        Row {
-            id: route
-            visible: Sc2.route.length > 0
-            readonly property int next: { const i = Sc2.route.findIndex(r => r.t > Sc2.clock); return i < 0 ? Sc2.route.length : i }
-            readonly property real arrow: 14
-            readonly property real card: (parent.width - arrow * (Sc2.route.length - 1)) / Math.max(1, Sc2.route.length)
-            Repeater {
-                model: Sc2.route
-                Row {
-                    id: step
-                    required property var modelData
-                    required property int index
-                    readonly property bool done: index < route.next
-                    readonly property bool isNext: index === route.next
-                    T {
-                        visible: step.index > 0
-                        width: route.arrow; height: box.height
-                        horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                        color: Theme.muted; text: Theme.glyph(0x203A)
-                    }
-                    Rectangle {
-                        id: box
-                        width: route.card; height: 92
-                        radius: Theme.radius / 2
-                        color: step.isNext ? Theme.surface : "transparent"
-                        border { width: 1; color: step.isNext ? Theme.accent : Theme.overlay }
-                        Rectangle {
-                            anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 1
-                            width: parent.width - 16; height: 3; radius: 2
-                            color: panel.colors[panel.groupOf(step.modelData.icon, step.modelData.label)]
-                        }
-                        Sc2Icon {
-                            anchors.horizontalCenter: parent.horizontalCenter; y: 8
-                            size: 44
-                            name: step.modelData.icon
-                            color: step.isNext ? Theme.accent : Theme.fg
-                        }
-                        Sc2Icon {
-                            visible: step.done
-                            anchors { right: parent.right; top: parent.top; margins: 3 }
-                            size: 12; name: "done"; color: Theme.green
-                        }
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter; y: 54
-                            font { family: Theme.mono; pointSize: Theme.size - 2 }
-                            color: Theme.fg; text: step.modelData.label
-                        }
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter; y: 70
-                            font { family: Theme.mono; pointSize: Theme.size - 2 }
-                            color: step.isNext ? Theme.accent : Theme.muted
-                            text: step.isNext ? "in " + Math.ceil(step.modelData.t - Sc2.clock) + "s" : step.modelData.time
-                        }
-                    }
-                }
-            }
-        }
-
-        // What to do next, as cards like the tech path: icon, a word or two, and
+        // What to do next, one row of cards: icon, a word or two, and
         // the supply to do it at (your own build) or the time (scouts, army).
         Heading {
             name: "DO NEXT"
-            detail: Sc2.phaseIndex >= 0 && Sc2.phases.length ? Sc2.phases[Sc2.phaseIndex].name.toLowerCase() + "  ·  @ = at this supply" : "@ = at this supply"
+            detail: Sc2.phaseIndex >= 0 && Sc2.phases.length ? Sc2.phases[Sc2.phaseIndex].name.toLowerCase() + "  ·  @ supply, then pro time" : "@ supply, then pro time"
         }
         Grid {
             id: todo
@@ -201,7 +142,7 @@ PanelWindow {
                     readonly property bool done: modelData.t <= Sc2.clock
                     readonly property bool isNext: !done && panel.dos[panel.next] && panel.dos[panel.next].t === modelData.t && panel.dos[panel.next].label === modelData.label
                     readonly property color tint: panel.colors[panel.groupOf(modelData.icon, modelData.label)]
-                    width: todo.card; height: 132
+                    width: todo.card; height: 200
                     radius: Theme.radius / 2
                     color: isNext ? Qt.alpha(tint, 0.25) : Qt.alpha(tint, 0.08)
                     border { width: isNext ? 3 : 1; color: isNext ? Theme.accent : Qt.alpha(tint, 0.6) }
@@ -209,20 +150,28 @@ PanelWindow {
                         anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 2
                         width: parent.width - 16; height: 4; radius: 2; color: step.tint
                     }
-                    Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 8; size: 52; name: step.modelData.icon; color: step.tint }
+                    Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 10; size: 72; name: step.modelData.icon; color: step.tint }
                     Sc2Icon { visible: step.done; anchors { right: parent.right; top: parent.top; margins: 4 } size: 18; name: "done"; color: Theme.green }
                     Text {
-                        anchors.horizontalCenter: parent.horizontalCenter; y: 64; width: parent.width - 8
+                        anchors.horizontalCenter: parent.horizontalCenter; y: 88; width: parent.width - 8
                         horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
-                        font { family: Theme.mono; pointSize: Theme.size; bold: true }
+                        font { family: Theme.mono; pointSize: Theme.size + 1; bold: true }
                         color: Theme.fg; text: step.modelData.label
                     }
                     Text {
-                        anchors.horizontalCenter: parent.horizontalCenter; y: 92
-                        font { family: Theme.mono; pointSize: Theme.size + 2; bold: true }
+                        anchors.horizontalCenter: parent.horizontalCenter; y: 120
+                        font { family: Theme.mono; pointSize: Theme.size + 6; bold: true }
                         color: step.isNext ? Theme.accent : step.tint
                         text: step.modelData.supply ? "@" + step.modelData.supply
                             : step.isNext ? "in " + Math.ceil(step.modelData.t - Sc2.clock) + "s" : step.modelData.time
+                    }
+                    // A supply step's pro time, under its supply.
+                    Text {
+                        visible: step.modelData.supply > 0
+                        anchors.horizontalCenter: parent.horizontalCenter; y: 160
+                        font { family: Theme.mono; pointSize: Theme.size + 1 }
+                        color: step.isNext ? Theme.accent : Theme.fg
+                        text: step.isNext ? "in " + Math.ceil(step.modelData.t - Sc2.clock) + "s" : step.modelData.time
                     }
                 }
             }

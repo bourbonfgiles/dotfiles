@@ -1,12 +1,4 @@
 title: ZvT · roach (Serral, Dark: 23 games)
-path 0:45 hatch Natural
-path 1:11 pool Pool
-path 2:22 hatch Third
-path 3:25 roach Warren
-path 4:47 evo Evo
-path 5:36 lair Lair
-path 7:06 ravager Ravagers
-path 8:18 hive Hive
 # Pro targets (drones/queens/bases due by then) and what to scout for
 macro 2:00 drones 20 queens 2 bases 2 army 6
 macro 3:00 drones 26 queens 2 bases 3 army 10

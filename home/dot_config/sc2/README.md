@@ -7,15 +7,14 @@ shows `checkpoints/<matchup>.txt` beside the game window while you play: `zvt.tx
 
 ```text
 title: ZvP
-path 4:34 roach Warren                 # the tech path cards: time, icon, label
 phase 2:30 Early game                  # a phase, named over DO NEXT
 do 2:42 @32 hatch 3rd Hatch            # a step: time, @supply for your own build, icon, label
 do 4:00 scout Lings: 3rd               # no @: a time (scouts, army)
 if 4:00 shrine Dark Shrine | Spores    # if you see: time it's likely, icon, what | do this
 ```
 
-The right side is all cards, read at a glance like the tech path: DO NEXT (the next 16
-steps; done ones leave), IF YOU SEE (reads from 45 s before they're likely to 2 minutes
+The right side is all cards, read at a glance: DO NEXT (the next 8 steps in one row;
+done ones leave), IF YOU SEE (reads from 45 s before they're likely to 2 minutes
 after) and NOW, fixed at the bottom. Your own build is by supply, so it waits for you when
 you're behind; scouts and army are by time, as attacks are. Labels stay a word or two;
 nothing is greyed out. Unit answers are the `counter` and `army` lines, shown left of the

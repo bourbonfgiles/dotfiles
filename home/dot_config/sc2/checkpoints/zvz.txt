@@ -1,11 +1,4 @@
 title: ZvZ · ling-bane into roach (pros: 134 games)
-path 0:46 hatch Natural
-path 1:11 pool Pool
-path 2:37 hatch Third
-path 2:48 banenest Bane Nest
-path 3:38 roach Warren
-path 4:15 evo Evo
-path 5:45 lair Lair
 # Pro targets (drones/queens/bases due by then) and what to scout for
 macro 2:00 drones 21 queens 2 bases 2 army 5
 macro 3:00 drones 25 queens 2 bases 3 army 8

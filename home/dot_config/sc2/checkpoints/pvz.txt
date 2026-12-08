@@ -1,11 +1,4 @@
 title: PvZ
-path 0:39 gateway Gateway
-path 1:25 nexus Natural
-path 1:36 core Core
-path 2:18 stargate Stargate
-path 3:50 nexus Third
-path 4:17 twilight Twilight
-path 5:03 blink Blink
 phase 0:00 Opening
 0:20 scout Probe at their natural
 - pool Pool first | ling | zealot adept

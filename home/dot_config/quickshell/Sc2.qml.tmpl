@@ -131,7 +131,6 @@ Singleton {
     property string title: ""
     property var phases: []   // { t, name, goals }, by time
     property var checks: []   // { t, time, kind, text, then, branches }, by time
-    property var route: []    // the build's tech path: { t, time, icon, label }
     property var counters: [] // { name, them: [icons], good: [icons], bad: [icons], army }
     property var macro: []    // pro targets: { t, time, drones, army, queens, bases }
     property var looks: []    // what to scout for: { t, icons }
@@ -147,7 +146,7 @@ Singleton {
     }
     // See sc2/README.md for the format.
     function parse(s) {
-        let title = "", phases = [], checks = [], route = [], counters = [], macro = [], looks = [], dos = [], ifs = [];
+        let title = "", phases = [], checks = [], counters = [], macro = [], looks = [], dos = [], ifs = [];
         for (const l of s.split("\n")) {
             let m;
             if ((m = l.match(/^title:\s*(.*)$/))) title = m[1];
@@ -177,8 +176,6 @@ Singleton {
             }
             else if ((m = l.match(/^look\s+(\d+):(\d\d)\s+(.*)$/)))
                 looks.push({ t: +m[1] * 60 + +m[2], icons: m[3].split(/\s+/).filter(Boolean) });
-            else if ((m = l.match(/^path\s+(\d+):(\d\d)\s+(\w+)\s+(.*)$/)))
-                route.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], icon: m[3], label: m[4] });
             else if ((m = l.match(/^(\d+):(\d\d)\s+(eco|scout|read|tech)\s+(.*)$/))) {
                 const [text, then] = m[4].split(" | ");
                 checks.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], kind: m[3], text: text, then: then || "", branches: [] });
@@ -199,7 +196,6 @@ Singleton {
         sc2.title = title;
         sc2.phases = phases;
         sc2.checks = checks;
-        sc2.route = route;
         sc2.counters = counters;
         sc2.macro = macro;
         sc2.looks = looks;
