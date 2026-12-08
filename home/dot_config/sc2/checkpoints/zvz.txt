@@ -1,12 +1,11 @@
 title: ZvZ · ling-bane into roach (pros: 134 games)
-# Pro targets (drones/queens/bases due by then)
-macro 2:00 drones 21 queens 2 bases 2 army 5
-macro 3:00 drones 25 queens 2 bases 3 army 8
-macro 4:00 drones 35 queens 2 bases 3 army 15
-macro 5:00 drones 41 queens 3 bases 3 army 26
-macro 6:00 drones 46 queens 3 bases 3 army 41
-macro 7:00 drones 52 queens 3 bases 4 army 58
-macro 8:00 drones 58 queens 3 bases 4 army 76
+# Targets: the median Diamond 2 Zerg (37 games, 33 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
+macro 3:00 drones 23 queens 1 bases 2 army 8
+macro 4:00 drones 30 queens 2 bases 3 army 11
+macro 5:00 drones 37 queens 3 bases 3 army 15
+macro 6:00 drones 44 queens 4 bases 3 army 24
+macro 7:00 drones 51 queens 5 bases 3 army 36
+macro 8:00 drones 56 queens 5 bases 4 army 48
 phase 0:00 Opening
 phase 2:00 Early game
 phase 4:30 Mid game

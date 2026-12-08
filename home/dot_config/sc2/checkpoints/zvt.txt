@@ -1,12 +1,11 @@
 title: ZvT · macro (Serral, Dark: 49 games)
-# Pro targets (drones/queens/bases due by then)
-macro 2:00 drones 20 queens 2 bases 2 army 6
-macro 3:00 drones 25 queens 2 bases 3 army 10
-macro 4:00 drones 39 queens 4 bases 3 army 17
-macro 5:00 drones 52 queens 6 bases 3 army 25
-macro 6:00 drones 66 queens 7 bases 4 army 31
-macro 7:00 drones 73 queens 8 bases 5 army 47
-macro 8:00 drones 78 queens 8 bases 5 army 65
+# Targets: the median Diamond 2 Zerg (37 games, 33 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
+macro 3:00 drones 23 queens 1 bases 2 army 8
+macro 4:00 drones 30 queens 2 bases 3 army 11
+macro 5:00 drones 37 queens 3 bases 3 army 15
+macro 6:00 drones 44 queens 4 bases 3 army 24
+macro 7:00 drones 51 queens 5 bases 3 army 36
+macro 8:00 drones 56 queens 5 bases 4 army 48
 phase 0:00 Opening
 phase 2:30 Early game
 phase 5:00 Mid game
@@ -65,18 +64,21 @@ if 2:00 cc No natural CC | Spine, Roach Warren
 if 2:30 reaper 2+ Reapers keep coming | Roach Warren
 if 2:30 cc Early 3rd CC | Drone hard, 4th hatch
 if 2:30 barracks 3+ Barracks | Spine, drones to 40
-if 2:30 starport Early Starport | Spore per base by 4:30
-if 4:27 factory Factory units | Roach Warren
+if 3:15 hellion 4+ Hellions | Queens on the mineral lines, spine at the 3rd
+if 3:30 cyclone Cyclone | Roach Warren, queens together
+if 4:00 banshee Banshee | Spore per mineral line now
 if 4:30 armory Armory before 4:30 | Warren, spine per base
 if 5:00 ling Lings run in free | Hit the 3rd CC
+if 5:00 banshee Banshee cloak | Overseer with the army
 if 5:30 fusion Fusion Core | Spire now
 if 5:30 starport 2+ Starports | Spores, Hydra Den
 if 5:30 ghost Ghost Academy | Hive, Ultralisk Cavern
 if 5:30 hatch Minerals 500+, no larvae | Macro Hatch at home
+if 5:30 medivac Medivac with mines | Spore per mineral line, Overseer
 if 6:30 cc No 3rd CC | 2 spines at the front
+if 6:30 mine Widow Mines | Overseer ahead, split lings
 if 7:00 tank Tanks sieged | Never run in: Infestation Pit, Vipers
 if 7:00 bc Battlecruisers | Spire now
-if 7:00 banshee Cloak Banshee | Spore per base, Overseer
 if 8:00 gas Gas over 1,000 | Spend: banes, mutas
 if 8:30 hatch Minerals 500+, no larvae | Macro Hatch at home
 if 10:00 factory Mech moving out | Hit its bases

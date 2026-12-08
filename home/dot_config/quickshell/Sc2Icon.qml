@@ -14,7 +14,7 @@ Item {
     property bool faded: false   // the game's art, dimmed (a "maybe")
     // Its name, for captions.
     readonly property string label: ({ voidray: "Void Ray", dt: "DT", robo: "Robo Facility", robobay: "Robo Bay", hellbat: "Hellbat", archives: "Templar Archives",
-        broodlord: "Brood Lord", beacon: "Fleet Beacon", shrine: "Dark Shrine", speed: "Speed", eco: "Workers", cc: "CC", fusion: "Fusion Core",
+        broodlord: "Brood Lord", beacon: "Fleet Beacon", shrine: "Dark Shrine", battery: "Battery", warpgate: "Warp Gate", warpprism: "Warp Prism", speed: "Speed", eco: "Workers", cc: "CC", fusion: "Fusion Core",
         ebay: "Ebay", mine: "Widow Mine", bc: "BC", swarmhost: "Swarm Host", banenest: "Bane Nest", ht: "High Templar" })[name]
         || name.charAt(0).toUpperCase() + name.slice(1)
     implicitWidth: size; implicitHeight: size

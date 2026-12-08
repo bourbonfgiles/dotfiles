@@ -1,37 +1,71 @@
-title: PvZ
+title: PvZ · Stargate into Blink (pros: 269 games)
+# Targets: the median Platinum 1 Protoss (55 games, 50 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
+macro 3:00 drones 24 bases 2 army 6
+macro 4:00 drones 26 bases 2 army 10
+macro 5:00 drones 32 bases 2 army 16
+macro 6:00 drones 38 bases 2 army 23
+macro 7:00 drones 43 bases 2 army 29
+macro 8:00 drones 49 bases 3 army 33
 phase 0:00 Opening
-0:20 scout Probe at their natural
-- pool Pool first | ling | zealot adept
-- hatch Hatch first | | nexus
-0:39 tech Gate, gas, Nexus 1:25, core
-2:00 eco Probes 22
-phase 2:13 Early game
-2:13 tech Adept, Stargate, Warp Gate, 2 Adepts
-2:40 scout Adept shades in their main
-- roach Roach Warren | roach ravager | immortal stalker
-- banenest Bane Nest | bane ling | zealot adept
-- ling Mass lings | ling | zealot adept
-3:05 tech 2 Oracles: hit drones, then scout
-3:45 scout Oracle over their bases
-- hatch 4th hatch | | nexus oracle
-- lair Early Lair | muta hydra roach | observer
-3:50 tech 3rd Nexus, 2 gas; probes 40
-phase 4:15 Mid game
-4:17 tech Forge, Twilight
-4:30 scout Oracle or Observer
-- spire Spire | muta corruptor | phoenix stalker
-- hydra Hydra Den | hydra | storm / colossus
-- lurker Lurker Den | lurker | observer immortal / disruptor
-4:44 tech Up to 6 gates
-5:00 eco Probes 50
-5:03 tech Blink, +1 weapons
-6:09 tech Push: 8 Stalkers, 2 Oracles
-6:30 scout Observer over their main
-- hive Hive | ultra broodlord viper | archon storm / carrier
-6:43 tech Charge; probes 66
+phase 2:30 Early game
+phase 4:30 Mid game
 phase 8:00 Late game
-8:30 scout Observer
-- ultra Ultras | ultra | immortal archon
-- broodlord Brood Lords | broodlord | tempest stalker
-- viper Vipers | viper | phoenix archon
-11:30 tech Fleet Beacon
+
+# Your build: probe counts from the pro curve; army steps and scouts by time
+do 0:17 @14 pylon Pylon
+do 0:20 drone Probe: their natural
+do 0:37 @16 gateway Gateway
+do 0:46 @17 gas Gas
+do 1:26 @20 nexus Nexus
+do 1:35 @20 core Cyber Core
+do 1:44 @21 gas Gas 2
+do 1:52 @20 pylon Pylon
+do 2:19 @24 stargate Stargate
+do 2:28 @25 warpgate Warp Gate
+do 2:35 adept Adept
+do 3:05 oracle Oracle: drones
+do 3:13 @32 pylon Pylon
+do 3:32 @34 gateway Gateway 2
+do 3:45 oracle Oracle 2
+do 3:51 @37 nexus 3rd Nexus
+do 4:00 oracle Oracle: their bases
+do 4:10 @39 gas Gas 3
+do 4:11 @39 twilight Twilight
+do 4:18 @40 gas Gas 4
+do 4:30 adept 3 Adepts
+do 4:31 @42 gateway Gateway 3
+do 4:45 @44 forge Forge
+do 4:59 @46 blink Blink
+do 5:17 @49 battery Battery
+do 5:20 @50 forge +1 Weapons
+do 5:32 @52 robo Robo
+do 5:45 stalker 3 Stalkers
+do 6:02 @58 archives Templar Archives
+do 6:10 @59 gas Gas 5
+do 6:12 @59 gas Gas 6
+do 6:30 observer Observer: main
+do 6:34 @62 charge Charge
+do 6:45 stalker 4 Stalkers
+do 6:46 @63 storm Storm
+do 6:52 @64 cannon Cannon per base
+do 7:00 zealot 2 Zealots
+do 7:30 @66 nexus 4th Nexus
+do 7:30 ht 2 High Templar
+do 7:45 stalker 4 Stalkers
+do 8:00 zealot 3 Zealots
+
+# Scout for: what you might see, and what to do about it
+if 1:30 pool Pool first | Wall the natural, Battery
+if 2:30 ling Lings at your natural | Hold the wall, Adepts home
+if 3:00 roach Roach Warren | Battery at the natural, Robo
+if 3:00 banenest Bane Nest | Keep the wall, Adepts home
+if 3:30 hatch 3 hatches, few units | Oracle on drones, take your 3rd
+if 4:30 lair Early Lair | Observer: Spire or Hydras?
+if 5:00 spire Spire | Cannon per base, Stargate
+if 5:00 hydra Hydra Den | Storm, Colossus
+if 5:30 lurker Lurker Den | Observer, Immortals
+if 5:30 nexus Minerals 500+ | 3 more Gateways
+if 7:00 roach Mass Roach | Immortals, Battery at the front
+if 8:30 hive Hive | Templar Archives, Archons
+if 9:00 ultra Ultras | Immortals, Archons
+if 9:00 broodlord Greater Spire | Tempests

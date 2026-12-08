@@ -27,6 +27,7 @@ Singleton {
 
     property bool inGame: false
     property string matchup: ""   // "zvt"
+    readonly property string workers: matchup[0] === "p" ? "probes" : "drones"
     property real clock: 0        // game seconds, between polls too
     property real polled: -1
     property real polledAt: 0
@@ -83,12 +84,14 @@ Singleton {
     }
     // A finished game stays in the API with its results until the next starts.
     function update(g) {
-        // 1v1 only: team games and arcade maps with more players have no matchup to follow.
+        // 1v1 only: team games and arcade maps with more players have no matchup to
+        // follow. Not when you're watching: your name isn't among the players.
         const live = g && !g.isReplay && g.players && g.players.length === 2 &&
+            (!me || g.players.some(p => p.name === me)) &&
             g.players.every(p => p.result === "Undecided");
         if (!live) {
             // A game just ended (results in): grade its replay once it's written.
-            if (inGame && g && !g.isReplay && g.players && g.players.length === 2) grade.running = true;
+            if (inGame && g && !g.isReplay && g.players && g.players.length === 2 && (!me || g.players.some(p => p.name === me))) grade.running = true;
             inGame = false; polled = -1; return;
         }
         if (!inGame || g.displayTime < polled - 1) start(g.players);
@@ -105,6 +108,7 @@ Singleton {
             learnt = humans[0].name;
             Quickshell.execDetached(["sh", "-c", 'mkdir -p "${1%/*}" && printf "%s\\n" "$2" > "$1"', "sh", meFile.path, learnt]);
         }
+        told = "";
         matchup = pick(players);
         startedAt = Math.floor(Date.now() / 1000);
         report = null;
@@ -119,7 +123,18 @@ Singleton {
             const zp = players.filter(p => /^[zp]$/.test(race(p)));
             self = zp.length === 1 ? zp[0] : players[0];
         }
-        return race(self) + "v" + race(players.find(p => p !== self));
+        const them = race(players.find(p => p !== self));
+        return race(self) + "v" + (them === "r" && told ? told : them);
+    }
+    // A random opponent stays "random" in the API: once you see their race, say it with
+    // `qs ipc call sc2 race zerg` (Super+Ctrl+Z/T/P in Hyprland).
+    property string told: ""
+    IpcHandler {
+        target: "sc2"
+        function race(r: string): void {
+            sc2.told = (r || "r")[0].toLowerCase();
+            if (sc2.inGame && sc2.matchup && sc2.matchup[2] === "r") { sc2.matchup = sc2.matchup.slice(0, 2) + sc2.told; load.running = true; }
+        }
     }
     Timer {
         interval: 100; repeat: true

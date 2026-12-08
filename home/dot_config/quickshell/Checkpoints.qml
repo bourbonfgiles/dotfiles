@@ -6,7 +6,7 @@ import QtQuick
 // while a game is on screen, all as cards to read at a glance: DO NEXT (the
 // next 8 steps: icon, a word or two, your drone count and the pro time, or a time),
 // SCOUT FOR (their likely tech, and what to build or do if you see it), then NOW (the
-// pro targets) fixed at the bottom. Colours: green macro, orange army, purple
+// targets) fixed at the bottom. Colours: green macro, orange army, purple
 // buildings, aqua your scouting, yellow what to scout for. Nothing is greyed
 // out: done steps leave.
 PanelWindow {
@@ -129,7 +129,7 @@ PanelWindow {
         // the supply to do it at (your own build) or the time (scouts, army).
         Heading {
             name: "DO NEXT"
-            detail: Sc2.phaseIndex >= 0 && Sc2.phases.length ? Sc2.phases[Sc2.phaseIndex].name.toLowerCase() + "  ·  at your drone count, or a time" : "at your drone count, or a time"
+            detail: Sc2.phaseIndex >= 0 && Sc2.phases.length ? Sc2.phases[Sc2.phaseIndex].name.toLowerCase() + "  ·  at your " + Sc2.workers.replace(/s$/, "") + " count, or a time" : "at your " + Sc2.workers.replace(/s$/, "") + " count, or a time"
         }
         Grid {
             id: todo
@@ -163,7 +163,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter; y: 120
                         font { family: Theme.mono; pointSize: Theme.size + 6; bold: true }
                         color: step.isNext ? Theme.accent : step.tint
-                        text: step.modelData.supply ? step.modelData.supply + " drones"
+                        text: step.modelData.supply ? step.modelData.supply + " " + Sc2.workers
                             : step.isNext ? "in " + Math.ceil(step.modelData.t - Sc2.clock) + "s" : step.modelData.time
                     }
                     // A supply step's pro time, under its supply.
@@ -203,14 +203,14 @@ PanelWindow {
     }
 
     // NOW, always in the same place at the bottom: this session's focus and
-    // the next pro targets as big numbers.
+    // the next targets (median Diamond 2 Zerg, Platinum 1 Protoss) as big numbers.
     Column {
         id: glance
         readonly property var target: Sc2.macro.find(m => m.t >= Sc2.clock) || Sc2.macro[Sc2.macro.length - 1] || null
         visible: target !== null
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 28; rightMargin: 28; bottomMargin: 24 }
         spacing: 8
-        Heading { name: "NOW"; detail: glance.target ? "pro targets by " + glance.target.time : "" }
+        Heading { name: "NOW"; detail: glance.target ? "your target by " + glance.target.time : "" }
         Row {
             width: parent.width
             spacing: 40
@@ -227,7 +227,7 @@ PanelWindow {
                     visible: glance.target !== null
                     spacing: 10
                     Repeater {
-                        model: glance.target ? [["DRONES", glance.target.drones, Theme.green], ["ARMY SUPPLY", glance.target.army, Theme.orange],
+                        model: glance.target ? [[Sc2.workers.toUpperCase(), glance.target.drones, Theme.green], ["ARMY SUPPLY", glance.target.army, Theme.orange],
                             ["QUEENS", glance.target.queens, Theme.green], ["BASES", glance.target.bases, Theme.green]].filter(x => x[1] !== undefined) : []
                         Rectangle {
                             required property var modelData

@@ -1,37 +1,64 @@
-title: PvT
+title: PvT · Blink into Robo (pros: 388 games)
+# Targets: the median Platinum 1 Protoss (55 games, 50 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
+macro 3:00 drones 24 bases 2 army 6
+macro 4:00 drones 26 bases 2 army 10
+macro 5:00 drones 32 bases 2 army 16
+macro 6:00 drones 38 bases 2 army 23
+macro 7:00 drones 43 bases 2 army 29
+macro 8:00 drones 49 bases 3 army 33
 phase 0:00 Opening
-0:37 tech Gate, gas, core 1:25, Nexus 1:34
-0:50 scout Probe
-- barracks Proxy Barracks | marine reaper | adept stalker
-2:00 tech 2 Adepts, 2nd gas; probes 21
-2:00 read No CC at natural | batteries, Stalkers
 phase 2:30 Early game
-2:30 tech Stargate, Warp Gate
-2:45 scout Adept shade in their main
-- barracks 3+ Barracks | marine marauder medivac | colossus / storm
-- factory Factories | hellion tank mine | immortal stalker
-- starport Early Starport | banshee liberator | observer phoenix
-3:00 eco Probes 31
-3:15 tech Phoenixes non-stop, Stalker, 2nd gate
-4:00 tech 3rd Nexus after 3 Phoenixes; probes 43
-4:00 scout Phoenix over their bases
-- cc 3rd CC | | nexus phoenix
-- barracks No 3rd, Rax | marine marauder | colossus immortal
-4:20 tech Twilight, Forge: Charge, +1
-phase 5:00 Mid game
-5:00 eco Probes 55
-5:12 tech Up to 8 gates
-5:30 scout Observer over their main
-- fusion Fusion Core | bc | voidray stalker
-- armory Armory | tank thor cyclone | immortal / tempest
-- ghost Ghost Academy | ghost | zealot colossus
-6:00 tech Robo, 4th gas; probes 60
-6:30 scout Hallucination
-- tank Tanks | tank mine | immortal / tempest
-- liberator Liberators | liberator | stalker phoenix
-7:20 eco Probes 66
+phase 4:30 Mid game
 phase 8:00 Late game
-8:30 scout Observer
-- bc BCs | bc | voidray stalker
-- ghost Ghosts | ghost | zealot immortal
-9:00 read Mech parked | prism harass, take bases
+
+# Your build: probe counts from the pro curve; army steps and scouts by time
+do 0:17 @14 pylon Pylon
+do 0:20 drone Probe: their main
+do 0:37 @16 gateway Gateway
+do 0:46 @17 gas Gas
+do 1:25 @19 core Cyber Core
+do 1:32 @20 nexus Nexus
+do 1:43 @21 pylon Pylon
+do 1:49 @20 gas Gas 2
+do 2:05 @22 warpgate Warp Gate
+do 2:15 adept Adept
+do 2:38 @25 twilight Twilight
+do 2:45 stalker Stalker
+do 2:55 @27 blink Blink
+do 3:05 @29 gateway Gateway 2
+do 3:23 @31 battery Battery
+do 3:33 @32 pylon Pylon
+do 3:40 @33 gateway Gateway 3
+do 3:44 @34 robo Robo
+do 3:45 stalker 2 Stalkers
+do 4:20 @38 gas Gas 3
+do 4:30 stalker 3 Stalkers
+do 4:38 @40 nexus 3rd Nexus
+do 4:45 observer Observer: their base
+do 5:11 @43 charge Charge
+do 5:12 @43 gas Gas 4
+do 5:30 stalker 3 Stalkers
+do 5:53 @48 forge Forge
+do 6:23 @51 robobay Robo Bay
+do 6:33 @52 forge +1 Weapons
+do 6:45 zealot 3 Zealots
+do 7:15 stalker 2 Stalkers
+do 7:30 zealot 6 Zealots
+do 7:43 @58 nexus 4th Nexus
+do 8:00 colossus Colossus
+
+# Scout for: what you might see, and what to do about it
+if 1:45 cc No natural CC | Battery, Stalkers home
+if 2:00 reaper Reaper | Adept or Stalker home
+if 2:30 barracks 3+ Barracks | Battery, Stalkers home
+if 3:00 hellion Hellions | Battery at the mineral line, Adept home
+if 3:30 banshee Banshee | Observer, cannon per mineral line
+if 4:30 medivac Medivac drop | Stalkers home, Battery each base
+if 5:00 cc 3 CCs | Take your 3rd, more Gateways
+if 5:30 nexus Minerals 500+ | 3 more Gateways
+if 5:30 mine Widow Mines | Observer with the army
+if 5:30 tank Siege Tanks | Immortals, blink onto them
+if 6:00 liberator Liberators | Stalkers, cannons
+if 6:30 ghost Ghosts | Spread Templar, Zealots
+if 7:00 viking Vikings | Hide Colossi, go Templar
+if 8:00 bc Battlecruisers | Stargate, Void Rays

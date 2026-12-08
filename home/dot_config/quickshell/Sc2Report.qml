@@ -3,7 +3,7 @@ import Quickshell.Wayland
 import QtQuick
 
 // After a StarCraft II game, where the checkpoints were: the game graded
-// against the pro targets (Sc2.report, from sc2/report.py), minute by minute,
+// against the targets (Sc2.report, from sc2/report.py), minute by minute,
 // with the biggest gap picked out as the focus for the next game. Stays until
 // the next game starts.
 PanelWindow {
@@ -20,7 +20,7 @@ PanelWindow {
     visible: Sc2.onScreen && !Sc2.inGame && report !== null
 
     readonly property var report: Sc2.report
-    readonly property var whats: [["drones", "DRONES", Theme.green], ["army", "ARMY SUPPLY", Theme.orange],
+    readonly property var whats: [["drones", Sc2.workers.toUpperCase(), Theme.green], ["army", "ARMY SUPPLY", Theme.orange],
         ["queens", "QUEENS", Theme.green], ["bases", "BASES", Theme.green]]
     readonly property var times: report ? [...new Set(report.rows.map(r => r.time))] : []
     readonly property var gradeColor: ({ good: Theme.green, close: Theme.yellow, low: Theme.red, none: Theme.muted })
@@ -62,7 +62,7 @@ PanelWindow {
             }
         }
 
-        Heading { name: "YOUR GAME VS PRO TARGETS"; detail: "you / pro, green from 90 %, yellow from 75 %" }
+        Heading { name: "YOUR GAME VS YOUR TARGETS"; detail: "you / target, green from 90 %, yellow from 75 %" }
         // Minutes down, measures across.
         Grid {
             columns: 1 + panel.whats.length

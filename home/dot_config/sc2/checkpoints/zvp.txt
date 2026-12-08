@@ -1,12 +1,11 @@
 title: ZvP · macro (5 pros: 99 games)
-# Pro targets (drones/queens/bases due by then)
-macro 2:00 drones 20 queens 2 bases 2 army 5
-macro 3:00 drones 25 queens 2 bases 3 army 10
-macro 4:00 drones 37 queens 4 bases 3 army 16
-macro 5:00 drones 52 queens 5 bases 3 army 21
-macro 6:00 drones 60 queens 6 bases 4 army 31
-macro 7:00 drones 67 queens 6 bases 4 army 50
-macro 8:00 drones 76 queens 6 bases 5 army 70
+# Targets: the median Diamond 2 Zerg (37 games, 33 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
+macro 3:00 drones 23 queens 1 bases 2 army 8
+macro 4:00 drones 30 queens 2 bases 3 army 11
+macro 5:00 drones 37 queens 3 bases 3 army 15
+macro 6:00 drones 44 queens 4 bases 3 army 24
+macro 7:00 drones 51 queens 5 bases 3 army 36
+macro 8:00 drones 56 queens 5 bases 4 army 48
 phase 0:00 Opening
 phase 2:30 Early game
 phase 5:00 Mid game

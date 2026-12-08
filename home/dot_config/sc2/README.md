@@ -16,7 +16,7 @@ if 4:00 shrine Dark Shrine | Spores    # if you see: time it's likely, icon, wha
 The right side is all cards, read at a glance: DO NEXT (the next 8 steps in one row;
 done ones leave), SCOUT FOR (the `if` reads, from 45 s before they're likely to
 2 minutes after; each says what to build or do, never which units: those are left) and NOW (the
-pro targets), fixed at the bottom. Your own build is by drone count (the opening's 13/16/18/17/19 are
+targets), fixed at the bottom. Your own build is by drone count (the opening's 13/16/18/17/19 are
 supply, the same number then), so it waits for you when you're behind; scouts and army are by time, as attacks are. Labels stay a word or two;
 nothing is greyed out. Unit answers are the `counter` and `army` lines, shown left of the
 game, never on the right.
@@ -28,8 +28,17 @@ built within 15 cells of another (expansions are 20+ away). Unit stats and resea
 checked against BurnySc2's sc2-techtree data for 5.0.17 (extracted from the game; Liquipedia
 refuses scripted fetches).
 
-The Protoss files are still rows of text (`m:ss kind text`, `- icon` forks): the panel
-shows them as cards with their full text until they're rewritten as `do` and `if` lines.
+The targets (`macro` lines, also what the report card grades) are where you want to be, not
+pros: the median Diamond 2 Zerg and Platinum 1 Protoss on ladder, from Spawning Tool's
+Diamond- and Platinum-tagged 5.0.16-17 replays, by each player's MMR (EU season 69 bounds
+from SC2 Pulse: Diamond 2 3573-3987, Platinum 1 3013-3160), at most 3 games a player.
+Build steps stay pro, keyed to your drone count.
+
+The Protoss files use the same `do` and `if` lines, with probe counts.
+
+A random opponent reads "random" in the game's API all game, so the panel loads the `zvr`
+or `pvr` plan. Once you see their race, press Super+Ctrl+Z, T or P (or run
+`qs ipc call sc2 race zerg`) and the panel switches to that matchup's plan.
 
 Worker targets came from well-rated Spawning Tool macro builds where a build states one
 (verthimax's ZvT, ZvP and ZvZ standards, Harstem's phoenix PvT); the others are estimated
