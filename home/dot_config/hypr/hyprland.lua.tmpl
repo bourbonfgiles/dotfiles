@@ -227,33 +227,23 @@ hl.layer_rule({
 })
 
 -- StarCraft II (Battle.net under Proton) alone on workspace 3 (Alt key + 3),
--- so nothing else there can take focus and drop it out of fullscreen.
+-- so nothing else there can take focus.
+-- SC2 can't do 32:9: in either fullscreen mode Wine covers the whole screen
+-- and pads 16:9 with bars the pointer escapes into, and gamescope or a Wine
+-- desktop lose the repeat rate and pointer acceleration. So SC2 runs in its
+-- own Windowed mode (2560x1440 in Options → Graphics), which caps the window
+-- at 2428x1366 (16:9), centred below the bar between the panels.
 hl.window_rule({
     name      = "starcraft2",
     match     = { class = "^steam_app_\\d+$", title = "^StarCraft II$" },
     workspace = "3",
+    float     = true,
+    size      = "2428 1366",
+    move      = "1346 57", -- (5120 - 2428) / 2, 40 + (1400 - 1366) / 2
     immediate = true, -- tears instead of waiting for vsync (general.allow_tearing)
-    -- Windowed fullscreen, so the panels stay in view: SC2 can't do 32:9 and
-    -- opens 2560x1440 in the middle, so keep the pointer in it (SC2's own
-    -- confine option doesn't work under Wine) and the screen awake.
+    -- SC2's own confine option doesn't work under Wine.
     confine_pointer = true,
     idle_inhibit    = "focus",
-})
-
--- Battle.net run in gamescope (Steam launch options:
--- gamescope -W 2560 -H 1440 -r 240 --force-grab-cursor -- %command%).
--- Wine stretches SC2's window over all 32:9 and pads 16:9 with bars the
--- pointer escapes into; gamescope gives it a real 2560x1440 screen and holds
--- the pointer. Its window floats in the middle of workspace 3.
-hl.window_rule({
-    name         = "gamescope",
-    match        = { class = "^gamescope$" },
-    workspace    = "3",
-    float        = true,
-    size         = "2560 1440",
-    center       = true,
-    immediate    = true,
-    idle_inhibit = "focus",
 })
 
 -- No idle lock while any window is fullscreen: a game or a
