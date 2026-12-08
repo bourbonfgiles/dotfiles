@@ -31,7 +31,7 @@ do 2:37 @32 speed Ling Speed
 do 2:43 @32 queen Queen 3
 do 3:21 @42 queen Queen 4
 do 3:39 @48 queen Queen 5
-do 4:00 scout Lings: their side
+do 4:00 scout Lings: map
 do 4:00 ling 6 Lings
 do 4:08 @58 queen Queen 6
 do 4:29 @64 gas Gas 2
