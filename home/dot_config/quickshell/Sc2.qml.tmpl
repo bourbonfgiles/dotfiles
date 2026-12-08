@@ -85,8 +85,9 @@ Singleton {
 
     // ── The checkpoints ─────────────────────────────────────────────────────
     property string title: ""
-    property var always: []   // macro reminders
+    property var phases: []   // { t, name, goals }, by time
     property var checks: []   // { t, time, kind, text, then }, by time
+    readonly property var phase: { let p = null; for (const x of phases) if (x.t <= clock) p = x; return p }
     Process {
         id: load
         command: ["sh", "-c", 'cat "$HOME/.config/sc2/checkpoints/$1.txt" 2>/dev/null', "sh", sc2.matchup]
@@ -94,11 +95,14 @@ Singleton {
     }
     // See sc2/README.md for the format.
     function parse(s) {
-        let title = "", always = [], checks = [];
+        let title = "", phases = [], checks = [];
         for (const l of s.split("\n")) {
             let m;
             if ((m = l.match(/^title:\s*(.*)$/))) title = m[1];
-            else if ((m = l.match(/^always:\s*(.*)$/))) always.push(m[1]);
+            else if ((m = l.match(/^phase\s+(\d+):(\d\d)\s+(.*)$/))) {
+                const [name, ...goals] = m[3].split(" | ");
+                phases.push({ t: +m[1] * 60 + +m[2], name: name, goals: goals });
+            }
             else if ((m = l.match(/^(\d+):(\d\d)\s+(eco|scout|read|tech)\s+(.*)$/))) {
                 const [text, then] = m[4].split(" | ");
                 checks.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], kind: m[3], text: text, then: then || "" });
@@ -106,7 +110,7 @@ Singleton {
         }
         checks.sort((a, b) => a.t - b.t);
         sc2.title = title;
-        sc2.always = always;
+        sc2.phases = phases;
         sc2.checks = checks;
     }
 }

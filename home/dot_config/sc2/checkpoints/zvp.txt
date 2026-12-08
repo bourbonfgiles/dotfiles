@@ -1,28 +1,17 @@
 title: ZvP
-always: Spend it: bank under 400 minerals, larva never sitting
-always: Overlord before every cap: never supply blocked
-always: Inject with every queen; spare energy into creep tumors
-0:00 eco 12 drones. Overlord 1 to their natural, overlord 2 to your natural entrance (cannon rush)
-0:45 eco Natural hatch at 16; gas and pool by 1:10
-1:00 scout Overlord at their natural: Nexus or Forge? Gateway count
-1:30 read Probe or pylon near your natural | cannon rush: pull 4-5 drones onto the probe, kill pylons first
-2:00 read no Nexus at their natural | proxy gates or 1-base all-in: lings, queens, spine, roach warren
-2:00 eco 20 drones, 2 queens, ling speed started
-2:30 scout Ling to their natural: Stargate, Twilight or Robo? 2 gases?
-2:45 eco 3rd hatch; about 29 drones
-3:00 read Adepts shading in | queens and lings home; spine in the mineral line
-3:30 read Stargate (Oracle) | spore in every mineral line now, queens home
-3:30 eco About 38 drones, 4 queens
-4:00 scout Lings and overlord: 3rd Nexus? Count gates; Robo, Twilight, Stargate?
-4:00 read 3rd Nexus by 4:00 | macro Protoss: drone to 66, take your 4th
-4:00 eco About 50 drones
-4:30 read 2 bases, no 3rd Nexus by 4:30 | all-in coming: roach-ravager now, stop at about 55 drones, spines
-4:40 tech Lair, +1 missile
-5:00 eco 66 drones (verthimax's ZvP standard)
-5:00 read 1 Stargate, few units | Spire for mutas (verthimax's note)
-5:00 read 2+ Stargates (Void Rays, Carriers) | hydras, corruptors, queens; vipers later
-5:00 read Robo and Twilight (chargelot, immortal, archon) | roach-ravager-hydra or ling-bane; lurkers later
-6:00 scout Overseer: Templar Archives (storm) or Fleet Beacon (Carriers)?
-6:00 read Templar Archives | spread your army; lurkers or vipers; don't clump hydras
-6:30 read Disruptors | spread, bile them, never a-move into them
-8:00 eco 4-5 bases, about 80 drones
+phase 0:00 Opening | Drone every larva | Overlords to their natural and yours (cannons) | Spend: no bank
+2:00 read No Nexus at their natural | all-in: lings, queens, spine
+phase 2:30 Early game | 3 bases, 4+ queens, ling speed | Scout their tech: Stargate, Twilight, Robo? | Drone until you see a threat
+2:30 scout Ling at their natural: Stargate or Twilight?
+3:30 read Stargate | spore in every mineral line
+4:00 eco Drones: aim 42, pro 50
+4:30 read No 3rd Nexus, lots of gates | all-in: roach-ravager, hold at 55 drones
+phase 5:00 Mid game | Lair, +1, Hydra Den | Know their army; build its counter | Kill their 4th Nexus
+5:00 eco Drones: aim 58, pro 66
+6:00 scout Overseer: Templar Archives? Robo Bay? more Stargates?
+6:30 read Templar Archives | lurkers; spread out against storm
+7:30 scout Lings at their 4th: kill it early
+phase 8:00 Late game | Hive, Vipers, 4-5 bases | Bank a remax before every fight | Fight on creep; hit their bases instead
+9:00 read Fleet Beacon or 2+ Stargates | attack now, before 3-4 Carriers
+10:00 read Carriers out | corruptors, vipers, hydras; avoid cannons
+12:00 read 3/3 deathball | never fight it in the open; trade on creep

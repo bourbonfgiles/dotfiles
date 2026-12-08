@@ -1,12 +1,5 @@
 title: Zv Random
-always: Spend it: bank under 400 minerals, larva never sitting
-always: Overlord before every cap: never supply blocked
-0:00 eco 12 drones. Overlord 1 to their natural, drone scout at 16 supply
-1:00 scout Find their race first: drone or overlord into the main
-1:30 read Terran | ZvT: CC by 1:40 is standard; watch for a Reaper
-1:30 read Protoss | ZvP: Nexus by 2:00 or it's an all-in; overlord at your natural for cannons
-1:30 read Zerg | ZvZ: pool timing; lings by 1:40 means 12 pool
-2:00 eco 20 drones, 2 queens, ling speed
-2:45 eco 3rd hatch; about 29 drones
-4:00 eco About 50 drones
-5:00 eco 66 drones
+phase 0:00 Opening | Drone every larva | Find their race: drone and overlord | Spend: no bank
+1:30 read Terran | ZvT: watch for a Reaper
+1:30 read Protoss | ZvP: overlord at your natural for cannons
+1:30 read Zerg | ZvZ: lings by 1:40 means 12 pool

@@ -1,23 +1,12 @@
 title: PvT
-always: Spend it: bank under 400 minerals, every Nexus making probes
-always: Pylon before every cap: never supply blocked
-always: Chrono probes early, then upgrades and Warp Prism or Phoenix
-0:00 eco 12 probes; pylon at 14, gate at 16 (0:37)
-0:50 scout Probe scout: Barracks and gas? No Barracks at home = proxy
-1:30 eco Nexus by 1:35; Cybernetics Core
-1:40 scout CC at their natural by about 1:40; Reaper at 2:00
-2:00 read no CC at their natural | 1 base: proxy rax, 3-rax or Banshee; batteries, Stalkers, delay probes only if needed
-2:00 eco About 21 probes, first Adept or Stalker for the Reaper
-2:45 scout Shade an Adept into their main: count Barracks, Factory, Starport
-3:00 eco About 31 probes
-3:30 read 3+ Barracks, no Factory | bio timing: batteries at the natural, Sentries or Colossus
-3:30 read Early Starport | Widow Mine drop or Banshee: Stalkers between main and natural, Observer
-4:00 eco 3rd Nexus; about 43 probes
-4:00 scout Phoenix or Adept on their side: 3rd CC? Factory count?
-4:30 read no 3rd CC by 4:30 | big push coming: batteries, Stalkers and Immortals home
-5:00 eco About 55 probes
-5:00 read Bio (Marines, Medivacs) | Colossus or storm; Phoenix against Medivacs
-5:00 read Mech (2+ Factories, Tanks, Thors) | Immortals, Tempests or Carriers; take more bases
-5:30 scout Observer at their main: Fusion Core?
-5:30 read Fusion Core | Battlecruisers from about 7:00: Void Rays, blink Stalkers; cannons in mineral lines
-6:00 eco 60 probes (Harstem's phoenix PvT), then toward 70
+phase 0:00 Opening | Probes non-stop, chrono them | Probe scout at 0:50 | Spend: no bank
+2:00 read No CC at their natural | 1 base: batteries, Stalkers
+phase 2:30 Early game | 3rd Nexus by 4:00 | Adept shade: count Barracks, Factory, Starport | Stalkers home against drops
+3:30 read 3+ Barracks, no Factory | bio timing: batteries, Colossus or storm
+3:30 read Early Starport | mine drop or Banshee: Observer
+4:00 eco Probes: aim 38, pro 43
+phase 5:00 Mid game | Upgrades, Colossus or storm | Bio or mech? Build its counter | Warp prism harass
+5:00 read Mech | Immortals, Tempests or Carriers; more bases
+5:30 read Fusion Core | Battlecruisers soon: Void Rays, blink Stalkers
+6:00 eco Probes: aim 55, pro 60
+phase 8:00 Late game | 4th and 5th Nexus | Drops while they push | Don't fight Tanks up a ramp

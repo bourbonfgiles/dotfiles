@@ -1,20 +1,10 @@
 title: ZvZ
-always: Spend it: bank under 400 minerals, larva never sitting
-always: Overlord before every cap: never supply blocked
-always: Queens home and on hold position against early lings
-0:00 eco 12 drones. Overlord 1 straight to their natural
-0:35 eco Natural hatch; pool by 1:00, gas
-1:00 scout Overlord at their natural: hatch first or pool first? Drone going to a 3rd?
-1:20 read 12 pool or lings by 1:40 | pull drones with your first lings, queens, spine at the natural
-2:00 scout Lings to their wall: Baneling Nest? Roach Warren? Drone count
-2:00 eco About 18 drones, 2 queens, ling speed
-2:30 read Baneling Nest early | spine and queens at the natural, your own banes, drones safe
-2:30 read no Baneling Nest, many lings | ling flood at about 28 drones: mass your own lings (verthimax's note)
-3:00 eco About 27 drones
-3:30 read Early Roach Warren, few drones | roach all-in: your own roaches, spines
-3:50 scout Ling at their 3rd: compare their drones with yours. Fewer = all-in
-3:55 eco 45 drones (verthimax's ZvZ), then roaches
-3:30 tech Spire straight after Lair (about 3:30) for mutas (verthimax's roach-muta)
-4:30 read Their Spire | spores and queens in every base; your own mutas or hydras
-5:00 eco Drone to 66 behind roaches
-5:30 tech +1 missile done: roach-ravager timing or 3rd base
+phase 0:00 Opening | Drone, but queens home early | Overlord to their natural | Watch for lings by 1:40 (12 pool)
+1:20 read Lings by 1:40 | pull drones, queens, spine
+phase 2:00 Early game | Scout their wall: Baneling Nest? Roach Warren? | Your own lings match theirs | Compare drone counts at 3:50
+2:30 read Baneling Nest | spine and queens, your own banes
+3:30 read Roach Warren, few drones | roach all-in: roaches, spines
+4:00 eco Drones: aim 38, pro 45
+phase 5:00 Mid game | Roach-ravager or mutas, +1 | 3rd base when safe | Spores if they have a Spire
+5:30 tech +1 done: roach-ravager timing or 3rd base
+6:00 eco Drones: aim 55, pro 66

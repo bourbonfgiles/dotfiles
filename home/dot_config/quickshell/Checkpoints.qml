@@ -3,9 +3,9 @@ import Quickshell.Wayland
 import QtQuick
 
 // The StarCraft II matchup's checkpoints (Sc2.qml), right beside the game
-// window (over the right panel) while a game is on screen: worker targets,
-// scouting, reads ("if you see this | do that") and tech, by game time. Done
-// ones fade, the next counts down; a macro reminder at the top changes every 20 s.
+// window (over the right panel) while a game is on screen, kept quiet: the
+// clock, the phase's goals, what just came due, and the next two. Dots:
+// green workers, aqua scouting, yellow reads, purple tech.
 PanelWindow {
     id: panel
     WlrLayershell.layer: WlrLayer.Top
@@ -21,85 +21,71 @@ PanelWindow {
     mask: Region {}
     visible: Sc2.onScreen && Sc2.inGame && Sc2.checks.length > 0
 
+    // Only what matters now: what just came due (25 s), and the next two.
     readonly property var checks: Sc2.checks
     readonly property int next: { const i = checks.findIndex(c => c.t > Sc2.clock); return i < 0 ? checks.length : i }
-    readonly property int first: Math.max(0, next - 4)
-    readonly property var kinds: ({
-        eco: { label: "ECO", color: Theme.green },
-        scout: { label: "SCOUT", color: Theme.aqua },
-        read: { label: "READ", color: Theme.yellow },
-        tech: { label: "TECH", color: Theme.purple }
-    })
+    readonly property var now: checks.slice(0, next).filter(c => Sc2.clock - c.t < 25)
+    readonly property var upcoming: checks.slice(next, next + 2)
+    readonly property var colors: ({ eco: Theme.green, scout: Theme.aqua, read: Theme.yellow, tech: Theme.purple })
 
     function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;") }
-    function col(c, s) { return "<font color='" + c + "'>" + s + "</font>" }
+    function line(c) {
+        const dot = "<font color='" + colors[c.kind] + "'>" + Theme.glyph(0x25CF) + "</font>  ";
+        return dot + (c.then ? "<font color='" + Theme.yellow + "'>" + esc(c.text) + "</font>  " + Theme.glyph(0x2192) + " " + esc(c.then)
+            : esc(c.text));
+    }
 
     component T: Text {
         font { family: Theme.mono; pointSize: Theme.size + 2 }
         color: Theme.fg
-        textFormat: Text.PlainText
+        textFormat: Text.StyledText
+        wrapMode: Text.WordWrap
     }
 
     Column {
         x: 28; y: 28; width: Theme.panelWidth - 56
+        spacing: 6
 
         Item {
-            width: parent.width; height: heading.height
-            Heading { id: heading; width: parent.width - clock.width - 16; name: "CHECKPOINTS"; detail: Sc2.title }
-            T { id: clock; anchors.right: parent.right; y: 12; color: Theme.yellow; text: Sc2.time(Sc2.clock) }
+            width: parent.width; height: clock.height
+            T { anchors.bottom: parent.bottom; color: Theme.blue; text: Sc2.title + (Sc2.phase ? "  " + Sc2.phase.name : "") }
+            T { id: clock; anchors.right: parent.right; font.pointSize: Theme.size + 8; color: Theme.yellow; text: Sc2.time(Sc2.clock) }
         }
-
-        // Macro reminders: one lit at a time, changing every 20 s.
+        // The phase's overall goals.
         Repeater {
-            model: Sc2.always
+            model: Sc2.phase ? Sc2.phase.goals : []
             T {
                 required property string modelData
-                required property int index
-                readonly property bool lit: index === Math.floor(Sc2.clock / 20) % Sc2.always.length
-                width: parent.width; wrapMode: Text.WordWrap
-                topPadding: 3; bottomPadding: 3
-                color: lit ? Theme.accent : Theme.muted
-                font.bold: lit
-                text: modelData
+                width: parent.width
+                color: Theme.accent
+                text: Theme.glyph(0x203A) + " " + panel.esc(modelData)
             }
         }
-        Item { width: 1; height: 14 }
 
+        Item { width: 1; height: 18 }
         Repeater {
-            model: panel.checks.slice(panel.first)
+            model: panel.now
             Rectangle {
-                id: row
+                required property var modelData
+                width: parent.width; height: big.height + 20
+                radius: Theme.radius / 2
+                color: Theme.surface
+                T { id: big; x: 14; y: 10; width: parent.width - 28; font.pointSize: Theme.size + 5; text: panel.line(modelData) }
+            }
+        }
+
+        Item { width: 1; height: 12 }
+        Repeater {
+            model: panel.upcoming
+            Item {
                 required property var modelData
                 required property int index
-                readonly property int at: panel.first + index
-                readonly property bool done: at < panel.next
-                readonly property bool isNext: at === panel.next
-                readonly property bool justNow: done && Sc2.clock - modelData.t < 15
-                readonly property var kind: panel.kinds[modelData.kind]
-                width: parent.width; height: line.height + 10
-                radius: Theme.radius / 2
-                color: justNow ? Theme.overlay : isNext ? Theme.surface : "transparent"
-                // A read stays worth a glance after its time; the rest fade.
-                opacity: done && !justNow ? (modelData.kind === "read" ? 0.65 : 0.35) : 1
-                Behavior on opacity { NumberAnimation { duration: 300 } }
-
-                T { x: 8; y: 5; color: Theme.muted; text: modelData.time }
-                T { x: 72; y: 5; font.pointSize: Theme.size - 1; font.bold: true; color: row.kind.color; text: row.kind.label }
+                width: parent.width; height: row.height + 8
+                T { id: row; x: 14; width: parent.width - 120; color: Theme.fg; text: panel.line(modelData) }
                 T {
-                    id: line
-                    x: 140; y: 5; width: parent.width - x - (row.isNext ? 70 : 8)
-                    wrapMode: Text.WordWrap
-                    textFormat: Text.StyledText
-                    text: row.modelData.then
-                        ? panel.col(Theme.yellow, panel.esc(row.modelData.text)) + "  " + Theme.glyph(0x2192) + " " + panel.esc(row.modelData.then)
-                        : panel.esc(row.modelData.text)
-                }
-                T {
-                    visible: row.isNext
-                    anchors { right: parent.right; rightMargin: 8 }
-                    y: 5
-                    color: Theme.accent
-                    text: "in " + Math.ceil(row.modelData.t - Sc2.clock) + "s"
+                    anchors.right: parent.right; anchors.rightMargin: 14
+                    color: Theme.muted
+                    text: index === 0 ? "in " + Math.ceil(modelData.t - Sc2.clock) + "s" : modelData.time
                 }
             }
         }
