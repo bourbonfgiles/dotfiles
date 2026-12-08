@@ -1,4 +1,11 @@
 title: PvP
+path 0:40 gateway Gateway
+path 1:08 gateway 2 gates
+path 1:26 core Core
+path 2:49 gateway 3 gates
+path 3:26 nexus Natural
+path 4:30 twilight Twilight
+path 5:08 blink Blink
 phase 0:00 Opening | Probes non-stop | Probe scout: proxy? | Batteries early
 0:40 tech Gate, 2 gas, 2nd gate 1:08
 0:45 scout Probe: no Gateway = proxy

@@ -1,4 +1,11 @@
 title: ZvP
+path 0:45 hatch Natural
+path 1:10 pool Pool
+path 2:12 speed Speed
+path 2:43 hatch Third
+path 3:40 roach Warren
+path 4:36 lair Lair
+path 6:15 hive Hive
 phase 0:00 Opening | Drone every larva | Overlords: your natural, then theirs | Spend: no bank
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:57 tech 2 queens, 2 lings, overlord; drones 20

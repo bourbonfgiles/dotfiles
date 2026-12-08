@@ -87,6 +87,7 @@ Singleton {
     property string title: ""
     property var phases: []   // { t, name, goals }, by time
     property var checks: []   // { t, time, kind, text, then }, by time
+    property var route: []    // the build's tech path: { t, time, icon, label }
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {
         id: load
@@ -95,7 +96,7 @@ Singleton {
     }
     // See sc2/README.md for the format.
     function parse(s) {
-        let title = "", phases = [], checks = [];
+        let title = "", phases = [], checks = [], route = [];
         for (const l of s.split("\n")) {
             let m;
             if ((m = l.match(/^title:\s*(.*)$/))) title = m[1];
@@ -103,6 +104,8 @@ Singleton {
                 const [name, ...goals] = m[3].split(" | ");
                 phases.push({ t: +m[1] * 60 + +m[2], name: name, goals: goals });
             }
+            else if ((m = l.match(/^path\s+(\d+):(\d\d)\s+(\w+)\s+(.*)$/)))
+                route.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], icon: m[3], label: m[4] });
             else if ((m = l.match(/^(\d+):(\d\d)\s+(eco|scout|read|tech)\s+(.*)$/))) {
                 const [text, then] = m[4].split(" | ");
                 checks.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], kind: m[3], text: text, then: then || "" });
@@ -112,5 +115,6 @@ Singleton {
         sc2.title = title;
         sc2.phases = phases;
         sc2.checks = checks;
+        sc2.route = route;
     }
 }

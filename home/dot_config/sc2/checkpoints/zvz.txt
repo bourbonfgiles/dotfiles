@@ -1,4 +1,11 @@
 title: ZvZ
+path 0:35 hatch Natural
+path 1:00 pool Pool
+path 2:33 lair Lair
+path 3:14 roach Warren
+path 3:32 spire Spire
+path 5:03 hatch Third
+path 7:00 ravager Ravager
 phase 0:00 Opening | Assume early pool until you see otherwise | Overlord to their natural | Ling scout as soon as you have lings
 0:35 tech Hatch at 15, 2 gas tricks, pool at 1:00
 0:50 scout Overlord or drone: pool started? Natural hatch?

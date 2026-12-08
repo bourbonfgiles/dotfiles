@@ -1,4 +1,11 @@
 title: PvZ
+path 0:39 gateway Gateway
+path 1:25 nexus Natural
+path 1:36 core Core
+path 2:18 stargate Stargate
+path 3:50 nexus Third
+path 4:17 twilight Twilight
+path 5:03 blink Blink
 phase 0:00 Opening | Probes non-stop, chrono | Probe to their natural | Wall if lings come early
 0:20 scout Probe: hatch or pool first?
 0:39 tech Gate, gas, Nexus 1:25, core
