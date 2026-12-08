@@ -15,12 +15,14 @@ phase 2:30 Early game | 3 bases, drone hard | Bio or mech? Scout to know | Spore
 3:50 tech 4 safety roaches
 4:00 eco Drones 50
 4:00 scout Lings: Factory count? Armory?
-4:00 read 2+ Factories (mech) | swarm hosts, more bases
+3:00 read Factory first, Hellions | Roach Warren now, queens home
+4:00 read Factories and Armory (mech) | roach-ravager hit before 7:00
 4:00 read Bio | ling-bane-muta or roach-hydra
 4:27 tech Spores in main and natural
 4:36 tech 2 more gas, Lair
 phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s | Never attack sieged Tanks
 5:00 eco Drones 66, queens 6-8
+5:00 read SCVs under 35 | they're behind: attack now
 5:30 scout Overseer: Fusion Core? Starports?
 5:30 read Fusion Core | mass queens, then corruptors
 6:00 eco Make army now
@@ -28,7 +30,7 @@ phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s | Never attack 
 6:20 tech Hive
 7:00 scout Changeling: Thors? Tank count?
 7:00 read Mech on 3 bases | swarm hosts at their 4th
-phase 8:00 Late game | Vipers, 5 bases, 80 drones | Scout every 90 s | Hit two places at once
+phase 8:00 Late game | Vipers, 5 bases, 80 drones | Bank under 1,000: spend it | Hit two places at once
 8:30 scout Overseer: Battlecruiser count?
-9:00 read Thors and BCs | corruptors and vipers
+8:30 read First Battlecruiser | corruptors now, 2 per BC
 10:00 read Mech moving out | counterattack its bases
