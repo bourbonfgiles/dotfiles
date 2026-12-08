@@ -135,6 +135,8 @@ Singleton {
     property var counters: [] // { name, them: [icons], good: [icons], bad: [icons], army }
     property var macro: []    // pro targets: { t, time, drones, army, queens, bases }
     property var looks: []    // what to scout for: { t, icons }
+    property var dos: []      // what to do, in order: { t, time, supply, icon, label }
+    property var ifs: []      // if you see: { t, time, icon, what, then }
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {
         id: load
@@ -145,7 +147,7 @@ Singleton {
     }
     // See sc2/README.md for the format.
     function parse(s) {
-        let title = "", phases = [], checks = [], route = [], counters = [], macro = [], looks = [];
+        let title = "", phases = [], checks = [], route = [], counters = [], macro = [], looks = [], dos = [], ifs = [];
         for (const l of s.split("\n")) {
             let m;
             if ((m = l.match(/^title:\s*(.*)$/))) title = m[1];
@@ -166,6 +168,13 @@ Singleton {
                 for (let i = 0; i + 1 < kv.length; i += 2) v[kv[i]] = +kv[i + 1];
                 macro.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], drones: v.drones, army: v.army, queens: v.queens, bases: v.bases });
             }
+            // "do m:ss [@supply] icon Label", "if m:ss icon What | then".
+            else if ((m = l.match(/^do\s+(\d+):(\d\d)\s+(?:@(\d+)\s+)?(\w+)\s+(.*)$/)))
+                dos.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], supply: +(m[3] || 0), icon: m[4], label: m[5] });
+            else if ((m = l.match(/^if\s+(\d+):(\d\d)\s+(\w+)\s+(.*)$/))) {
+                const [what, then] = m[4].split("|").map(x => x.trim());
+                ifs.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], icon: m[3], what: what, then: then || "" });
+            }
             else if ((m = l.match(/^look\s+(\d+):(\d\d)\s+(.*)$/)))
                 looks.push({ t: +m[1] * 60 + +m[2], icons: m[3].split(/\s+/).filter(Boolean) });
             else if ((m = l.match(/^path\s+(\d+):(\d\d)\s+(\w+)\s+(.*)$/)))
@@ -185,6 +194,8 @@ Singleton {
             }
         }
         checks.sort((a, b) => a.t - b.t);
+        dos.sort((a, b) => a.t - b.t);
+        ifs.sort((a, b) => a.t - b.t);
         sc2.title = title;
         sc2.phases = phases;
         sc2.checks = checks;
@@ -192,5 +203,7 @@ Singleton {
         sc2.counters = counters;
         sc2.macro = macro;
         sc2.looks = looks;
+        sc2.dos = dos;
+        sc2.ifs = ifs;
     }
 }

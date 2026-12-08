@@ -1,12 +1,12 @@
 title: ZvP · macro (5 pros: 99 games)
-path 0:45 hatch Natural
-path 1:12 pool Pool
-path 2:12 speed Speed
-path 2:43 hatch Third
-path 4:35 roach Warren
-path 5:15 evo Evo
-path 5:40 lair Lair
-path 9:50 hive Hive
+path 0:46 hatch Natural
+path 1:11 pool Pool
+path 2:14 speed Speed
+path 2:42 hatch Third
+path 4:34 roach Warren
+path 4:55 evo Evo
+path 5:43 lair Lair
+path 9:32 hive Hive
 # Pro targets (drones/queens/bases due by then) and what to scout for
 macro 2:00 drones 20 queens 2 bases 2 army 5
 macro 3:00 drones 25 queens 2 bases 3 army 10
@@ -21,40 +21,65 @@ look 4:00 shrine robobay archives stargate
 look 6:00 archives robobay beacon shrine
 look 8:30 beacon archives stargate
 phase 0:00 Opening
-0:45 tech Hatch at 16, gas at 18, pool at 17
-1:00 read Pylon at your natural | 4 drones per Pylon, kill it
-1:57 tech 2 lings, overlord; drones 20
-1:58 tech Queens 1 and 2: one per hatch, inject
-2:00 read No natural Nexus | all-in coming: spine, drones to 30, scout again
-2:12 tech Ling speed; pull drones off gas
 phase 2:30 Early game
-2:30 scout Ling at their natural
-2:30 read 3+ gateways, no Nexus | all-in coming: spines, drones to 35
-2:30 read Stargate | queens at home, no spores before 3:30
-2:43 tech 3rd hatch, 2 overlords
-2:45 tech Queen 3: for the 3rd hatch
-3:00 read Contained by cannons | macro hatch in your main
-3:27 tech 1 spore per mining base
-3:27 tech Queen 4: creep
-3:45 tech Queen 5: creep, guards vs Oracle
-5:18 tech Queen 6: for the 4th base
-4:35 tech Roach Warren, 10 lings
-4:00 scout Lings at their 3rd
-4:00 read 3rd Nexus already | drone to 66, 4th hatch
-4:30 read 1-2 air units only | 1 spore per base, no more
-4:00 read Twilight, Dark Shrine | spore each base now, overseer
-5:15 tech Evo once they take a 3rd; Lair at 5:40
 phase 5:00 Mid game
-5:30 scout Overseer over their main
-5:30 tech Every larva roach-ling, no drones past 60: 31 army by 6:00
-6:00 read Fleet Beacon | attack with everything now, before the Mothership
-7:00 read 3rd Nexus, no battery | attack it at 40+ army, else raid
-7:00 read Templar Archives | Lurker Den now; lings raid their bases
-9:50 tech Hive; +3 attack once it's done
-7:30 scout Lings at their 4th: kill it
 phase 8:00 Late game
-8:00 eco Overlords in pairs, remax nonstop: maxed by 9:00
-8:30 scout Overseer
+
+# Do, in order: m:ss [@supply] icon Label (the supply when it's your own build)
+do 0:12 @13 overlord Overlord
+do 0:46 @16 hatch Natural
+do 1:08 @18 gas Gas
+do 1:11 @17 pool Pool
+do 1:30 @19 overlord Overlord
+do 1:58 @20 queen 2 Queens
+do 2:00 ling 2 Lings
+do 2:14 @27 speed Ling Speed
+do 2:20 @28 drone Off gas
+do 2:30 scout Ling: natural
+do 2:42 @32 hatch 3rd Hatch
+do 2:45 @32 queen Queen 3
+do 3:00 ling 4 Lings
+do 3:27 @43 spore Spore/base
+do 3:30 @44 queen Queen 4
+do 3:45 @48 queen Queen 5
+do 4:00 scout Lings: 3rd
+do 4:00 ling 8 Lings
+do 4:34 @63 roach Roach Warren
+do 4:46 @67 gas Gas 2
+do 4:55 @70 evo Evo
+do 5:00 ling 14 Lings
+do 5:07 @73 gas Gas 3
+do 5:18 @77 queen Queen 6
+do 5:20 @78 hatch 4th Hatch
+do 5:27 @80 gas Gas 4
+do 5:28 @81 evo +1 Melee
+do 5:30 scout Overseer: main
+do 5:30 @82 drone Drones: 60 stop
+do 5:43 @86 lair Lair
+do 5:46 @87 gas Gas 5
+do 6:00 roach Army 31
+do 6:04 @94 gas Gas 6
+do 6:06 @95 roach Roach Speed
+do 6:25 @103 hydra Hydra Den
+do 6:29 @105 evo +1 Missile
+do 7:00 roach Army 50
+do 7:09 @122 infestor Infest. Pit
+do 7:30 scout Lings: 4th
+do 8:30 scout Overseer
+do 8:43 lurker Lurker Den
+do 9:32 hive Hive
+# If you see: m:ss icon What | do this
+if 1:00 pylon Pylon at natural | 4 drones kill it
+if 2:00 nexus No natural Nexus | Spine, drones to 30
+if 2:30 gateway 3+ Gateways | Spines, drones to 35
+if 2:30 stargate Stargate | Queens home, spores 3:30
+if 3:00 cannon Cannon contain | Macro hatch in main
+if 4:00 shrine Twilight, Dark Shrine | Spores, Overseer
+if 4:00 nexus Early 3rd Nexus | Drone to 66, 4th hatch
+if 4:30 oracle 1-2 air units | 1 spore per base only
+if 6:00 beacon Fleet Beacon | Attack now
+if 7:00 nexus 3rd Nexus, no battery | Attack at 40 army
+if 7:00 archives Templar Archives | Lurker Den; raid bases
 
 # Counters: single units until mid game (cheese, early pressure)
 counter adept | ling queen

@@ -7,21 +7,26 @@ shows `checkpoints/<matchup>.txt` beside the game window while you play: `zvt.tx
 
 ```text
 title: ZvP
-path 3:40 roach Warren                              # the tech path cards: icon, label
-phase 2:30 Early game                               # a phase heading
-4:00 eco Drones 50                                  # m:ss kind text
-2:30 scout Ling at natural: Stargate?               # kinds: eco, scout, read, tech (build)
-4:30 read No 3rd Nexus | stop drones, 2 spines      # read: what you see | what to do
+path 4:34 roach Warren                 # the tech path cards: time, icon, label
+phase 2:30 Early game                  # a phase, named over DO NEXT
+do 2:42 @32 hatch 3rd Hatch            # a step: time, @supply for your own build, icon, label
+do 4:00 scout Lings: 3rd               # no @: a time (scouts, army)
+if 4:00 shrine Dark Shrine | Spores    # if you see: time it's likely, icon, what | do this
 ```
 
-The right side is scouting, macro and your own build: reads say what to build or where
-to go, never which units beat theirs. Unit answers are the `counter` and `army` lines,
-shown left of the game. Fork lines (`- icon Caption | ? units | answer`) are no longer
-drawn; only the Protoss files still have them.
+The right side is all cards, read at a glance like the tech path: DO NEXT (the next 16
+steps; done ones leave), IF YOU SEE (reads from 45 s before they're likely to 2 minutes
+after) and NOW, fixed at the bottom. Your own build is by supply, so it waits for you when
+you're behind; scouts and army are by time, as attacks are. Labels stay a word or two;
+nothing is greyed out. Unit answers are the `counter` and `army` lines, shown left of the
+game, never on the right.
 
-The panel shows the build's tech path as icon cards (`quickshell/Sc2Icon.qml`, drawn for
-this panel), then the whole game in phase sections, the current one lit. Keep each line a
-glance: one short line, no explanations. Worker counts are pro targets.
+Steps come from pro replays (12-worker patches): each building, gas, queen and upgrade at
+its median start, the supply pros had then (interpolated from their supply each minute), and
+army counts at each minute. Upgrades start at their completion less research time.
+
+The Protoss files are still rows of text (`m:ss kind text`, `- icon` forks): the panel
+shows them as cards with their full text until they're rewritten as `do` and `if` lines.
 
 Worker targets came from well-rated Spawning Tool macro builds where a build states one
 (verthimax's ZvT, ZvP and ZvZ standards, Harstem's phoenix PvT); the others are estimated

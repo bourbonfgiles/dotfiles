@@ -1,11 +1,11 @@
-title: ZvZ
-path 0:35 hatch Natural
-path 1:00 pool Pool
-path 2:33 lair Lair
-path 3:14 roach Warren
-path 3:32 spire Spire
-path 5:03 hatch Third
-path 7:00 ravager Ravager
+title: ZvZ · ling-bane into roach (pros: 134 games)
+path 0:46 hatch Natural
+path 1:11 pool Pool
+path 2:37 hatch Third
+path 2:48 banenest Bane Nest
+path 3:38 roach Warren
+path 4:15 evo Evo
+path 5:45 lair Lair
 # Pro targets (drones/queens/bases due by then) and what to scout for
 macro 2:00 drones 21 queens 2 bases 2 army 5
 macro 3:00 drones 25 queens 2 bases 3 army 8
@@ -16,35 +16,53 @@ macro 7:00 drones 52 queens 3 bases 4 army 58
 macro 8:00 drones 58 queens 3 bases 4 army 76
 look 1:00 pool gas ling
 look 2:30 banenest roach lair
-look 4:00 spire roach lair
+look 4:00 roach banenest lair
 look 6:00 spire hydra lurker
 look 8:00 hive broodlord
 phase 0:00 Opening
-0:35 tech Hatch at 15, 2 gas tricks, pool at 1:00
-0:50 scout Overlord or drone
-0:50 read Hatch first | drone hard, 3rd hatch
-1:40 read Their lings on the map | spine, queens front, drones fight
-1:48 tech Queens 1 and 2: one per hatch, inject
-1:48 tech Drones 18
 phase 2:00 Early game
-3:00 tech Lings at home: 8 army by 3:00, 26 by 5:00
-2:00 scout Ling at their natural
-2:00 read Lair before 3:00 | mutas: spore each base by 4:30
-2:33 tech Lair; drones 28
-3:23 tech Queen 3: creep, guards vs mutas
-5:50 tech Queen 4 once they have a Spire
-3:14 tech Evo, Roach Warren, 3 gas
-3:32 tech Spire
-3:50 scout Ling at their 3rd
-3:50 read No 3rd hatch | roach attack coming: spine, stop drones
-3:55 tech +1 missile; stop drones at 45
-4:05 tech 6 roaches
 phase 4:30 Mid game
-4:43 tech 5 mutas
-5:03 tech 3rd hatch, roach speed; drones 66
-5:30 scout Overseer
-6:05 tech +2 missile, +1 armour
-7:00 tech Ravagers; max out, attack on upgrades
+
+# Do, in order: m:ss [@supply] icon Label (the supply when it's your own build)
+do 0:12 @13 overlord Overlord
+do 0:46 @16 hatch Natural
+do 0:50 scout Overlord: nat
+do 1:08 @18 gas Gas
+do 1:11 @17 pool Pool
+do 1:30 @19 overlord Overlord
+do 1:48 @20 queen 2 Queens
+do 2:00 ling 2 Lings
+do 2:00 scout Ling: natural
+do 2:11 @27 speed Ling Speed
+do 2:37 @30 hatch 3rd Hatch
+do 2:48 @32 banenest Bane Nest
+do 3:00 ling 4 Lings
+do 3:23 @40 queen Queen 3
+do 3:30 ling 8 Lings
+do 3:38 @45 roach Roach Warren
+do 3:50 scout Ling: 3rd
+do 4:00 bane 12 Lings, Banes
+do 4:08 @55 gas Gas 2
+do 4:15 @57 evo Evo
+do 4:40 roach Roaches
+do 4:48 @67 gas Gas 3
+do 5:00 ling 22 Lings
+do 5:12 @75 evo +1 Missile
+do 5:27 @80 gas Gas 4
+do 5:30 scout Overseer
+do 5:45 @85 lair Lair
+do 6:00 roach 10 Roaches
+do 6:07 @93 roach Roach Speed
+do 6:17 @96 gas Gas 5
+do 7:00 roach 20 Roaches
+do 7:00 ravager Ravagers
+# If you see: m:ss icon What | do this
+if 0:50 hatch Hatch first | Drone hard
+if 1:40 ling Their lings out | Spine, queens front
+if 2:00 banenest Early Bane Nest | Spine, queens wall
+if 2:00 lair Lair before 3:00 | Spore per base by 4:30
+if 3:50 hatch No 3rd hatch | Spine, stop drones
+if 5:30 spire Spire | Spore per base
 
 # Counters: single units until mid game (cheese, early pressure)
 counter ling | queen spine bane

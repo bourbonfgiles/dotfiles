@@ -2,14 +2,13 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 
-// The StarCraft II matchup's checkpoints (Sc2.qml), right beside the game
-// window (over the right panel) while a game is on screen: the build's tech
-// path as icon cards, then the current phase and the next in two
-// columns, each with its checkpoints. The current phase is lit with a bar beside it;
-// past ones fade. Each row's icon
-// is the building or unit it names (Sc2Icon.qml); its stripe and time are
-// coloured by what it is about: green macro, orange army, purple buildings,
-// aqua scouting, yellow reads.
+// The StarCraft II matchup's plan (Sc2.qml), right beside the game window
+// while a game is on screen, all as cards to read at a glance: the build's
+// tech path, then the next steps to do (icon, a word or two, and the supply
+// or time), then what to do if you see their tech, then NOW (targets, what to
+// scout for) fixed at the bottom. Colours: green macro, orange army, purple
+// buildings, aqua scouting, yellow if you see. Nothing is greyed out: done
+// steps leave.
 PanelWindow {
     id: panel
     WlrLayershell.layer: WlrLayer.Top
@@ -23,19 +22,34 @@ PanelWindow {
         (Theme.panelZone + Theme.gapOuter - Theme.panelWidth) : Theme.panelWidth
     color: Theme.solid
     mask: Region {}
-    visible: Sc2.onScreen && Sc2.inGame && Sc2.checks.length > 0
+    visible: Sc2.onScreen && Sc2.inGame && (Sc2.dos.length > 0 || Sc2.checks.length > 0)
 
-    readonly property var checks: Sc2.checks
-    readonly property var phases: Sc2.phases
-    readonly property int next: { const i = checks.findIndex(c => c.t > Sc2.clock); return i < 0 ? checks.length : i }
-    // Each row's colour says what it is about: macro, army, buildings, scouting or a read.
+    // Each card's colour says what it is about: macro, army, buildings, scouting or a read.
     readonly property var colors: ({ macro: Theme.green, army: Theme.orange, building: Theme.purple, scout: Theme.aqua, read: Theme.yellow })
-    readonly property var groups: [["macro", "Macro"], ["army", "Army"], ["building", "Buildings"], ["scout", "Scout"], ["read", "Read"]]
-    readonly property var macroIcons: ["hatch", "queen", "drone", "gas", "overlord"]
+    readonly property var groups: [["macro", "Macro"], ["army", "Army"], ["building", "Buildings"], ["scout", "Scout"], ["read", "If you see"]]
+    readonly property var macroIcons: ["hatch", "queen", "drone", "gas", "overlord", "eco"]
     readonly property var armyIcons: ["ling", "roach", "ravager", "hydra", "bane", "muta", "lurker", "ultra", "corruptor",
-        "viper", "swarmhost", "broodlord", "infestor", "overseer"]
+        "viper", "swarmhost", "broodlord", "overseer"]
     readonly property var buildingWords: /warren|nest|\bden\b|\bpit\b|spire|\bevos?\b|\blair\b|\bhive\b|spores?\b|spines?\b|cavern|speed|\+\d/i
-    // A sound as a scout, a read or an army row comes due, so your eyes can stay on the game.
+    function groupOf(icon, label) {
+        if (icon === "scout") return "scout";
+        if (buildingWords.test(label)) return "building";
+        return macroIcons.includes(icon) ? "macro" : armyIcons.includes(icon) ? "army" : "building";
+    }
+
+    // What to do and what to look out for. A plan in the older format (rows of
+    // text) shows its rows as cards: builds and scouts to do, reads to look out for.
+    readonly property var dos: Sc2.dos.length ? Sc2.dos : Sc2.checks.filter(c => c.kind !== "read")
+        .map(c => ({ t: c.t, time: c.time, supply: 0, icon: iconFor(c), label: c.text }))
+    readonly property var ifs: Sc2.dos.length ? Sc2.ifs : Sc2.checks.filter(c => c.kind === "read")
+        .map(c => ({ t: c.t, time: c.time, icon: iconFor(c), what: c.text, then: c.then }))
+    readonly property int next: { const i = dos.findIndex(d => d.t > Sc2.clock); return i < 0 ? dos.length : i }
+    // The next 16 steps; a step just done stays 8 s, ticked.
+    readonly property var upcoming: dos.filter(d => d.t > Sc2.clock - 8).slice(0, 16)
+    // Reads from 45 s before they're likely to 2 minutes after: you'll see them late.
+    readonly property var watching: ifs.filter(r => Sc2.clock >= r.t - 45 && Sc2.clock <= r.t + 120).slice(-4)
+
+    // A sound as a scout, army step or read comes due, so your eyes can stay on the game.
     readonly property var chimes: ({ scout: "message-new-instant", read: "dialog-warning", army: "bell" })
     property real heard: 0
     Connections {
@@ -43,29 +57,17 @@ PanelWindow {
         function onClockChanged() {
             const now = Sc2.clock;
             if (now < panel.heard) panel.heard = now;
-            const due = Sc2.checks.filter(c => c.t > panel.heard && c.t <= now && now - c.t < 2);
+            const due = t => t > panel.heard && t <= now && now - t < 2;
+            const sounds = panel.dos.filter(d => due(d.t)).map(d => panel.chimes[panel.groupOf(d.icon, d.label)])
+                .concat(panel.ifs.filter(r => due(r.t)).map(() => panel.chimes.read));
             panel.heard = now;
-            const sound = due.map(c => panel.chimes[panel.group(c)]).find(Boolean);
+            const sound = sounds.find(Boolean);
             if (sound && Sc2.inGame && Sc2.ticking)
                 Quickshell.execDetached(["pw-play", `/usr/share/sounds/freedesktop/stereo/${sound}.oga`]);
         }
     }
-    function group(c) {
-        if (c.kind === "eco") return "macro";
-        if (c.kind !== "tech") return c.kind;
-        if (buildingWords.test(c.text)) return "building";
-        const i = iconFor(c);
-        return macroIcons.includes(i) ? "macro" : armyIcons.includes(i) ? "army" : "building";
-    }
 
-    // A phase's checkpoints, from its start to the next phase's, and where
-    // they start in checks (QML hands the Repeater copies, so no indexOf).
-    function within(i) {
-        const from = phases[i].t, to = i + 1 < phases.length ? phases[i + 1].t : 1e9;
-        return checks.filter(c => c.t >= from && c.t < to);
-    }
-    function offset(i) { const k = checks.findIndex(c => c.t >= phases[i].t); return k < 0 ? checks.length : k }
-    // A row's icon: the first building or unit its text names, else its kind.
+    // Older plans: a row's icon is the first building or unit its text names.
     readonly property var words: [
         [/\bhatch/i, "hatch"], [/\bpool\b/i, "pool"], [/ling speed|roach speed/i, "speed"],
         [/\bqueens?\b/i, "queen"], [/roach warren|\broach(es)?\b/i, "roach"], [/ravager/i, "ravager"],
@@ -90,11 +92,6 @@ PanelWindow {
         }
         return best || c.kind;
     }
-    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;") }
-    function line(c) {
-        return c.then ? "<font color='" + Theme.yellow + "'>" + esc(c.text) + "</font>  " + Theme.glyph(0x2192) + " " + esc(c.then)
-            : esc(c.text);
-    }
 
     component T: Text {
         font { family: Theme.mono; pointSize: Theme.size + 3 }
@@ -105,7 +102,7 @@ PanelWindow {
 
     Column {
         x: 28; y: 20; width: panel.width - 56
-        spacing: 8
+        spacing: 14
 
         Item {
             width: parent.width; height: clock.height
@@ -157,9 +154,8 @@ PanelWindow {
                         Rectangle {
                             anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 1
                             width: parent.width - 16; height: 3; radius: 2
-                            color: panel.colors[panel.group({ kind: "tech", text: step.modelData.label })]
+                            color: panel.colors[panel.groupOf(step.modelData.icon, step.modelData.label)]
                         }
-                        opacity: step.done ? 0.45 : 1
                         Sc2Icon {
                             anchors.horizontalCenter: parent.horizontalCenter; y: 8
                             size: 44
@@ -187,77 +183,70 @@ PanelWindow {
             }
         }
 
-        // Two cards, read left to right: the current phase, then the next. At each
-        // phase change the next card slides left and the one after appears on the right.
-        Row {
-            width: parent.width
-            spacing: 40
+        // What to do next, as cards like the tech path: icon, a word or two, and
+        // the supply to do it at (your own build) or the time (scouts, army).
+        Heading {
+            name: "DO NEXT"
+            detail: Sc2.phaseIndex >= 0 && Sc2.phases.length ? Sc2.phases[Sc2.phaseIndex].name.toLowerCase() + "  ·  @ = at this supply" : "@ = at this supply"
+        }
+        Grid {
+            id: todo
+            columns: 8; columnSpacing: 10; rowSpacing: 10
+            readonly property real card: (parent.width - columnSpacing * (columns - 1)) / columns
             Repeater {
-                model: 2
-                Column {
-                    id: side
-                    required property int index
-                    readonly property int half: Math.ceil(panel.phases.length / 2)
-                    readonly property int now: Math.max(0, Sc2.phaseIndex)
-                    readonly property var phases: panel.phases.map((p, i) => i).filter(i => i === now + index)
-                    width: (parent.width - parent.spacing) / 2
-                    spacing: 8
-                Repeater {
-                    model: side.phases
-                    Item {
-                        id: section
-                        required property int modelData       // the phase's index
-                        readonly property int phaseAt: modelData
-                        readonly property var phase: panel.phases[modelData]
-                        readonly property bool current: phaseAt === Sc2.phaseIndex
-                        readonly property bool past: phaseAt < Sc2.phaseIndex
-                        width: parent.width; height: col.height
-                        opacity: past ? 0.35 : current ? 1 : 0.7
-                        Behavior on opacity { NumberAnimation { duration: 400 } }
-
-                        Rectangle { visible: section.current; x: -14; width: 3; height: parent.height; radius: 2; color: Theme.accent }
-                        // The line between the two columns.
-                        Rectangle { visible: side.index === 1; x: -22; width: 2; height: parent.height; color: Theme.overlay }
-                        Column {
-                            id: col
-                            width: parent.width
-                            spacing: 5
-                            Heading { name: section.phase.name.toUpperCase(); detail: "from " + Sc2.time(section.phase.t) }
-                            Repeater {
-                                model: panel.within(section.phaseAt)
-                                Rectangle {
-                                    id: row
-                                    required property var modelData
-                                    required property int index
-                                    readonly property int at: panel.offset(section.phaseAt) + index
-                                    readonly property bool done: at < panel.next
-                                    readonly property bool isNext: at === panel.next
-                                    readonly property bool justNow: done && Sc2.clock - modelData.t < 20
-                                    width: parent.width; height: Math.max(text.height, 40) + 8
-                                    radius: Theme.radius / 2
-                                    color: Qt.alpha(tint, isNext || justNow ? 0.28 : panel.group(modelData) === "army" ? 0.2 : 0.1)
-                                    opacity: section.current && done && !justNow ? 0.45 : 1
-
-                                    readonly property color tint: panel.colors[panel.group(modelData)]
-                                    Rectangle { x: 0; y: 0; width: 6; height: parent.height; radius: 2; color: row.tint }
-                                    T { x: 14; y: 9; color: row.tint; font.bold: true; text: row.modelData.time }
-                                    Sc2Icon { x: 80; y: 4; size: 40; name: panel.iconFor(row.modelData); color: row.tint }
-                                    T {
-                                        id: text
-                                        x: 132; y: 9; width: parent.width - x - (row.isNext ? 80 : 6)
-                                        text: panel.line(row.modelData)
-                                    }
-                                    T {
-                                        visible: row.isNext
-                                        anchors.right: parent.right; anchors.rightMargin: 6; y: 9
-                                        color: Theme.accent
-                                        text: "in " + Math.ceil(row.modelData.t - Sc2.clock) + "s"
-                                    }
-                                }
-                            }
-                        }
+                model: panel.upcoming
+                Rectangle {
+                    id: step
+                    required property var modelData
+                    readonly property bool done: modelData.t <= Sc2.clock
+                    readonly property bool isNext: !done && panel.dos[panel.next] && panel.dos[panel.next].t === modelData.t && panel.dos[panel.next].label === modelData.label
+                    readonly property color tint: panel.colors[panel.groupOf(modelData.icon, modelData.label)]
+                    width: todo.card; height: 132
+                    radius: Theme.radius / 2
+                    color: isNext ? Qt.alpha(tint, 0.25) : Qt.alpha(tint, 0.08)
+                    border { width: isNext ? 3 : 1; color: isNext ? Theme.accent : Qt.alpha(tint, 0.6) }
+                    Rectangle {
+                        anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 2
+                        width: parent.width - 16; height: 4; radius: 2; color: step.tint
+                    }
+                    Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 8; size: 52; name: step.modelData.icon; color: step.tint }
+                    Sc2Icon { visible: step.done; anchors { right: parent.right; top: parent.top; margins: 4 } size: 18; name: "done"; color: Theme.green }
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter; y: 64; width: parent.width - 8
+                        horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
+                        font { family: Theme.mono; pointSize: Theme.size; bold: true }
+                        color: Theme.fg; text: step.modelData.label
+                    }
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter; y: 92
+                        font { family: Theme.mono; pointSize: Theme.size + 2; bold: true }
+                        color: step.isNext ? Theme.accent : step.tint
+                        text: step.modelData.supply ? "@" + step.modelData.supply
+                            : step.isNext ? "in " + Math.ceil(step.modelData.t - Sc2.clock) + "s" : step.modelData.time
                     }
                 }
+            }
+        }
+
+        // If you see this, do that: the building or unit, then the action.
+        Heading { visible: panel.watching.length > 0; name: "IF YOU SEE"; detail: "" }
+        Grid {
+            id: reads
+            columns: 2; columnSpacing: 10; rowSpacing: 10
+            Repeater {
+                model: panel.watching
+                Rectangle {
+                    id: read
+                    required property var modelData
+                    width: (reads.parent.width - reads.columnSpacing) / 2; height: 96
+                    radius: Theme.radius / 2
+                    color: Qt.alpha(Theme.yellow, 0.1); border { width: 2; color: Qt.alpha(Theme.yellow, 0.6) }
+                    Sc2Icon { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 64; name: read.modelData.icon; color: Theme.yellow }
+                    Column {
+                        x: 92; anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - 12; spacing: 4
+                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3; bold: true } color: Theme.yellow; text: read.modelData.what }
+                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3 } color: Theme.fg; text: Theme.glyph(0x2192) + " " + read.modelData.then }
+                    }
                 }
             }
         }

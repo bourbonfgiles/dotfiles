@@ -21,41 +21,55 @@ look 4:00 factory armory starport cc
 look 5:30 fusion armory ghost starport
 look 7:00 tank thor bc banshee
 phase 0:00 Opening
-0:45 tech Hatch at 16, gas at 18, pool at 17
-1:30 read Reaper | keep drones mining, queens on creep
-1:57 tech 2 lings, overlord; drones 20
-1:57 tech Queens 1 and 2: one per hatch, inject
-2:00 read No CC at natural | 1-base attack: spine, Roach Warren
-2:12 tech Ling speed; pull drones off gas
 phase 2:30 Early game
-2:30 scout Lings at their natural and 3rd
-2:30 read Early 3rd CC | drone hard, 4th hatch
-2:22 tech 3rd hatch, 2 overlords
-2:43 tech Queen 3: for the 3rd hatch
-3:25 tech Roach Warren
-3:20 tech 4th gas; drones back to gas
-3:21 tech Queen 4: creep
-3:39 tech Queen 5: creep
-4:08 tech Queen 6: guards vs hellions, Banshee
-4:29 tech Roaches nonstop: 18 by 7:00, lings with them
-4:00 scout Lings on their side
-4:30 read Armory before 4:30 | hellbats coming: spine per base
-4:50 tech Spore in each mineral line
-5:30 read You have 12+ roaches, no tanks seen | push: kill the 3rd CC
-5:36 tech Lair; roach speed
-4:47 tech Evo once they take a 3rd CC: +1 missile
 phase 5:00 Mid game
-5:00 read Your lings run in unopposed | send everything at the 3rd CC
-5:30 scout Overseer over their main
-6:00 eco Stop drones at 72 and spend
-6:30 read No 3rd CC | attack coming: 2 spines at the front
-6:30 tech Infestation Pit; Hive at 8:18
-6:48 tech Bane Nest; ravagers by 7:06 vs tanks, bunkers
-7:00 scout Changeling
 phase 8:00 Late game
-8:00 eco Gas over 1,000: spend it now on banes, mutas, tech
-8:30 scout Overseer
-10:00 read Mech moving out | counterattack its bases
+
+# Do, in order: m:ss [@supply] icon Label (the supply when it's your own build)
+do 0:12 @13 overlord Overlord
+do 0:46 @16 hatch Natural
+do 1:08 @18 gas Gas
+do 1:11 @17 pool Pool
+do 1:30 @19 overlord Overlord
+do 1:57 @20 queen 2 Queens
+do 2:00 ling 4 Lings
+do 2:22 @29 hatch 3rd Hatch
+do 2:30 scout Lings: nat, 3rd
+do 2:37 @32 speed Ling Speed
+do 2:43 @32 queen Queen 3
+do 3:21 @42 queen Queen 4
+do 3:25 @43 roach Roach Warren
+do 3:39 @48 queen Queen 5
+do 4:00 scout Lings: their side
+do 4:08 @58 queen Queen 6
+do 4:29 @64 gas Gas 2
+do 4:30 roach Roaches nonstop
+do 4:47 @70 evo Evo: +1 Missile
+do 4:50 @71 spore Spore/base
+do 5:04 @75 gas Gas 3
+do 5:22 @81 gas Gas 4
+do 5:30 roach 12 Roaches
+do 5:30 scout Overseer: main
+do 5:36 @85 lair Lair
+do 6:00 @93 drone Drones: 72 stop
+do 6:30 @104 roach Roach Speed
+do 6:30 @104 infestor Infest. Pit
+do 6:48 @111 banenest Bane Nest
+do 7:00 roach 18 Roaches
+do 7:00 scout Changeling
+do 7:06 ravager Ravagers
+do 8:18 hive Hive
+do 8:30 scout Overseer
+# If you see: m:ss icon What | do this
+if 1:30 reaper Reaper | Drones keep mining
+if 2:00 cc No natural CC | Spine, Roach Warren
+if 2:30 cc Early 3rd CC | Drone hard, 4th hatch
+if 4:27 factory Factory units | Roach Warren
+if 4:30 armory Armory before 4:30 | Warren, spine per base
+if 5:30 tank No tanks, you 12+ roaches | Kill the 3rd CC
+if 6:30 cc No 3rd CC | 2 spines at the front
+if 8:00 gas Gas over 1,000 | Spend: banes, mutas
+if 10:00 factory Mech moving out | Hit its bases
 
 # Counters: single units until mid game (cheese, early pressure)
 counter reaper | ling queen

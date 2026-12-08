@@ -1,11 +1,11 @@
 title: ZvT · macro (Serral, Dark: 49 games)
-path 0:45 hatch Natural
+path 0:46 hatch Natural
 path 1:11 pool Pool
-path 2:30 hatch Third
-path 5:18 evo 2 Evos
-path 5:29 lair Lair
-path 5:44 banenest Bane Nest
-path 9:01 hive Hive
+path 2:28 hatch Third
+path 5:07 evo 2 Evos
+path 5:31 lair Lair
+path 5:52 banenest Bane Nest
+path 9:00 hive Hive
 # Pro targets (drones/queens/bases due by then) and what to scout for
 macro 2:00 drones 20 queens 2 bases 2 army 6
 macro 3:00 drones 25 queens 2 bases 3 army 10
@@ -20,42 +20,63 @@ look 4:00 factory armory starport cc
 look 5:30 fusion armory ghost starport
 look 7:00 tank thor bc banshee
 phase 0:00 Opening
-0:45 tech Hatch at 16, gas at 18, pool at 17
-1:30 read Reaper | keep drones mining, queens on creep
-1:57 tech 2 lings, overlord; drones 20
-1:57 tech Queens 1 and 2: one per hatch, inject
-2:00 read No CC at natural | 1-base attack: spine, Roach Warren
-2:12 tech Ling speed; pull drones off gas
 phase 2:30 Early game
-2:30 scout Lings at their natural and 3rd
-2:30 read Early 3rd CC | drone hard, 4th hatch
-2:30 tech 3rd hatch, 2 overlords
-2:43 tech Queen 3: for the 3rd hatch
-4:27 tech Roach Warren only if you saw Factory units
-3:20 tech 4th gas; drones back to gas
-3:21 tech Queen 4: creep
-3:39 tech Queen 5: creep
-4:08 tech Queen 6: guards vs hellions, Banshee
-4:40 tech Queen 7: for the 4th base
-5:00 tech Queen 8: creep to their side
-5:44 tech Bane Nest: 40+ lings by 7:00
-6:00 tech Lings, banes every round: 31 army by 6:00, 47 by 7:00
-4:00 scout Lings on their side
-4:30 read Armory before 4:30 | hellbats coming: Warren, spine per base
-4:50 tech Spore in each mineral line
-5:29 tech Lair; 2 more gas
-5:18 tech 2 Evos once they take a 3rd CC
 phase 5:00 Mid game
-5:00 read Your lings run in unopposed | send everything at the 3rd CC
-5:30 scout Overseer over their main
-6:30 read No 3rd CC | attack coming: 2 spines at the front
-6:37 tech Infestation Pit; Hive at 9:00, Vipers after
-6:30 tech Bane speed; +2 when Lair is done
-7:00 scout Changeling
 phase 8:00 Late game
-8:00 eco Gas over 1,000: spend it now on banes, mutas, tech
-8:30 scout Overseer
-10:00 read Mech moving out | counterattack its bases
+
+# Do, in order: m:ss [@supply] icon Label (the supply when it's your own build)
+do 0:12 @13 overlord Overlord
+do 0:46 @16 hatch Natural
+do 1:08 @18 gas Gas
+do 1:11 @17 pool Pool
+do 1:30 @19 overlord Overlord
+do 1:57 @20 queen 2 Queens
+do 2:00 ling 4 Lings
+do 2:28 @30 hatch 3rd Hatch
+do 2:30 scout Lings: nat, 3rd
+do 2:37 @32 speed Ling Speed
+do 2:43 @32 queen Queen 3
+do 3:21 @42 queen Queen 4
+do 3:39 @48 queen Queen 5
+do 4:00 scout Lings: their side
+do 4:00 ling 6 Lings
+do 4:08 @58 queen Queen 6
+do 4:29 @64 gas Gas 2
+do 4:40 @68 queen Queen 7
+do 4:50 @71 spore Spore/base
+do 5:00 @74 queen Queen 8
+do 5:00 ling 12 Lings
+do 5:04 @75 gas Gas 3
+do 5:07 @76 evo Evo
+do 5:22 @81 gas Gas 4
+do 5:28 @83 hatch 4th Hatch
+do 5:30 scout Overseer: main
+do 5:31 @84 lair Lair
+do 5:32 @84 evo Evo 2
+do 5:33 @84 gas Gas 5
+do 5:52 @90 banenest Bane Nest
+do 6:00 @93 evo +1 Carapace
+do 6:00 ling Army 31
+do 6:15 @99 gas Gas 6
+do 6:22 @101 evo +1 Melee
+do 6:51 @113 banenest Bane Speed
+do 7:00 @116 infestor Infest. Pit
+do 7:00 scout Changeling
+do 7:00 bane Army 47
+do 8:18 @142 evo +2 Carapace
+do 8:30 scout Overseer
+do 8:33 @147 evo +2 Melee
+do 9:00 hive Hive
+# If you see: m:ss icon What | do this
+if 1:30 reaper Reaper | Drones keep mining
+if 2:00 cc No natural CC | Spine, Roach Warren
+if 2:30 cc Early 3rd CC | Drone hard, 4th hatch
+if 4:27 factory Factory units | Roach Warren
+if 4:30 armory Armory before 4:30 | Warren, spine per base
+if 5:00 ling Lings run in free | Hit the 3rd CC
+if 6:30 cc No 3rd CC | 2 spines at the front
+if 8:00 gas Gas over 1,000 | Spend: banes, mutas
+if 10:00 factory Mech moving out | Hit its bases
 
 # Counters: single units until mid game (cheese, early pressure)
 counter reaper | ling queen
