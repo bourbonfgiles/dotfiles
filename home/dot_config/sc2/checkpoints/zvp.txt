@@ -47,13 +47,15 @@ phase 5:00 Mid game
 5:00 read Sentries, Stalkers | ravagers: 1 bile breaks a Force Field
 5:30 scout Overseer over their main
 - robobay Robo Bay | colossus disruptor | lurker ling roach
-- archives Templar Arch | storm archon | ling lurker bane
+- archives Templar Arch | storm archon | roach ravager lurker
 - stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
 - shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
 6:00 eco First fights from here
+6:00 read Fleet Beacon | attack now, before the Mothership
 6:30 read Probes under 40, no 3rd | army is small: attack now
-7:00 read Templar Archives | lings, lurkers, banes; hydras behind
-9:50 tech Hive
+7:15 read Their 3rd Nexus, no battery | kill it; never fight at batteries
+7:00 read Templar Archives | roaches, lurkers; lings raid bases
+9:50 tech Hive: Ultras vs chargelot, archon; not vs immortals
 7:30 scout Lings at their 4th: kill it
 phase 8:00 Late game
 8:00 eco Maxed by 9:00
@@ -61,7 +63,7 @@ phase 8:00 Late game
 - beacon Fleet Beacon | carrier tempest | corruptor viper | attack now, before Carriers
 - archives Storm, Colossus | storm colossus | lurker ling / broodlord viper
 - stargate Void Rays | voidray | hydra queen
-- archon Chargelot, Archon | zealot archon storm | ling lurker bane
+- archon Chargelot, Archon | zealot archon storm | ultra lurker roach
 
 # Counters: single units until mid game (cheese, early pressure)
 counter adept | ling queen
@@ -73,8 +75,8 @@ counter voidray | queen spore hydra | corruptor
 counter dt | overseer spore
 
 # Armies from mid game: Name | theirs | build | don't build (pro spending, 105 games)
-army Templar | zealot archon ht | ling lurker hydra roach
-army Robo | immortal colossus disruptor | roach ling lurker hydra
+army Templar | zealot archon ht | roach ravager lurker ultra
+army Robo | immortal colossus disruptor | ling hydra lurker | ultra
 army Skytoss | voidray carrier tempest | lurker hydra ling corruptor | roach
 army Stalkers | stalker | ling roach hydra
 army DTs | dt | overseer spore
