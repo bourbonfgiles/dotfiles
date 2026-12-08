@@ -6,6 +6,19 @@ path 5:18 evo 2 Evos
 path 5:29 lair Lair
 path 5:44 banenest Bane Nest
 path 9:01 hive Hive
+# Pro targets (drones/queens/bases due by then) and what to scout for
+macro 2:00 drones 20 queens 2 bases 2
+macro 3:00 drones 25 queens 2 bases 3
+macro 4:00 drones 39 queens 4 bases 3
+macro 5:00 drones 52 queens 6 bases 3
+macro 6:00 drones 66 queens 7 bases 4
+macro 7:00 drones 73 queens 8 bases 5
+macro 8:00 drones 78 queens 8 bases 5
+look 0:00 barracks reaper
+look 2:30 barracks factory starport cc
+look 4:00 factory armory starport cc
+look 5:30 fusion armory ghost starport
+look 7:00 tank thor bc banshee
 phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:30 read Reaper | queens and lings, drones mine
@@ -19,11 +32,9 @@ phase 2:30 Early game
 - starport Early Starport | banshee liberator | spore queen
 - cc 3rd CC early | | drone hatch
 2:30 tech 3rd hatch, 3rd queen, 2 overlords
-3:00 eco Drones 25
 4:27 tech Roach Warren only vs hellions, mines, tanks
 3:20 tech 4th queen, 4th gas; drones back to gas
 5:44 tech Bane Nest: 40+ lings, 8 queens by 7:00
-4:00 eco Drones 39, queens 4
 4:00 scout Lings on their side
 - factory 2+ Factories | tank hellion mine | roach ravager
 - armory Early Armory | tank thor cyclone | roach ravager
@@ -33,14 +44,12 @@ phase 2:30 Early game
 5:29 tech Lair; 2 more gas
 5:18 tech 2 Evos once they take a 3rd CC
 phase 5:00 Mid game
-5:00 eco Drones 52, queens 6
 5:00 read SCVs under 35, small army | they're behind: attack now
 5:30 scout Overseer over their main
 - fusion Fusion Core | bc | queen corruptor
 - starport 2+ Starports | liberator banshee viking | spore hydra
 - factory Mech, 3 bases | tank thor | roach ravager hydra
 - ghost Ghost Academy | ghost | ling ultra
-6:00 eco Drones 66, queens 7
 6:00 read No 3rd CC | attack coming: roaches, spines
 6:37 tech Infestation Pit; Hive at 9:00, Vipers after
 6:30 tech Bane speed; +2 when Lair is done
@@ -70,3 +79,5 @@ army Bio | marine marauder medivac | ling bane hydra | roach
 army Bio, Tanks | marine tank medivac | ling roach bane ravager
 army Mech | tank thor cyclone | ling roach ravager hydra | muta
 army Air | bc liberator banshee | corruptor queen hydra | roach
+army Light mech | cyclone hellion banshee | roach queen ling spore | bane
+army Battlemech | bc tank thor | corruptor viper ravager ling | muta

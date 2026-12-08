@@ -6,6 +6,19 @@ path 3:14 roach Warren
 path 3:32 spire Spire
 path 5:03 hatch Third
 path 7:00 ravager Ravager
+# Pro targets (drones/queens/bases due by then) and what to scout for
+macro 2:00 drones 21 queens 2 bases 2
+macro 3:00 drones 25 queens 2 bases 3
+macro 4:00 drones 35 queens 2 bases 3
+macro 5:00 drones 41 queens 3 bases 3
+macro 6:00 drones 46 queens 3 bases 3
+macro 7:00 drones 52 queens 3 bases 4
+macro 8:00 drones 58 queens 3 bases 4
+look 1:00 pool gas ling
+look 2:30 banenest roach lair
+look 4:00 spire roach lair
+look 6:00 spire hydra lurker
+look 8:00 hive broodlord
 phase 0:00 Opening
 0:35 tech Hatch at 15, 2 gas tricks, pool at 1:00
 0:50 scout Overlord or drone

@@ -267,6 +267,47 @@ PanelWindow {
                     }
                 }
 
+                    // NOW, under the current phase: read in a glance. The next pro
+                    // targets as big numbers, and the buildings to scout for (30 s ahead).
+                    Column {
+                        id: glance
+                        readonly property var target: Sc2.macro.find(m => m.t >= Sc2.clock) || Sc2.macro[Sc2.macro.length - 1] || null
+                        readonly property var look: Sc2.looks.filter(l => l.t <= Sc2.clock + 30).pop() || Sc2.looks[0] || null
+                        visible: side.index === 0 && (target !== null || look !== null)
+                        width: parent.width
+                        spacing: 6
+                        topPadding: 10
+                        Heading { name: "NOW"; detail: glance.target ? "pro targets by " + glance.target.time : "" }
+                        Row {
+                            visible: glance.target !== null
+                            spacing: 10
+                            Repeater {
+                                model: glance.target ? [["DRONES", glance.target.drones], ["QUEENS", glance.target.queens], ["BASES", glance.target.bases]].filter(x => x[1] !== undefined) : []
+                                Rectangle {
+                                    required property var modelData
+                                    width: 130; height: 74; radius: Theme.radius / 2
+                                    color: "transparent"; border { width: 1; color: Theme.overlay }
+                                    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 2; font { family: Theme.mono; pointSize: Theme.size + 14; bold: true } color: Theme.green; text: parent.modelData[1] }
+                                    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 52; font { family: Theme.mono; pointSize: Theme.size - 2 } color: Theme.muted; text: parent.modelData[0] }
+                                }
+                            }
+                        }
+                        T { visible: glance.look !== null; topPadding: 4; color: Theme.aqua; text: "SCOUT FOR" }
+                        Row {
+                            spacing: 14
+                            Repeater {
+                                model: glance.look ? glance.look.icons : []
+                                Column {
+                                    id: seek
+                                    required property string modelData
+                                    spacing: 2
+                                    Sc2Icon { id: seekIcon; anchors.horizontalCenter: parent.horizontalCenter; size: 60; name: seek.modelData; color: Theme.aqua }
+                                    Text { anchors.horizontalCenter: parent.horizontalCenter; font { family: Theme.mono; pointSize: Theme.size - 1 } color: Theme.aqua; text: seekIcon.label }
+                                }
+                            }
+                        }
+                    }
+
                     // Counters, always on: their units, your answers, and what not to build.
                     // Single units (cheese, early pressure) until mid game, then whole armies.
                     // They sit under the next phase (alone, in the last), away from the current one's forks.

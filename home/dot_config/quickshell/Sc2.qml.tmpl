@@ -95,6 +95,8 @@ Singleton {
     property var checks: []   // { t, time, kind, text, then, branches }, by time
     property var route: []    // the build's tech path: { t, time, icon, label }
     property var counters: [] // { name, them: [icons], good: [icons], bad: [icons], army }
+    property var macro: []    // pro targets: { t, time, drones, queens, bases }
+    property var looks: []    // what to scout for: { t, icons }
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {
         id: load
@@ -105,7 +107,7 @@ Singleton {
     }
     // See sc2/README.md for the format.
     function parse(s) {
-        let title = "", phases = [], checks = [], route = [], counters = [];
+        let title = "", phases = [], checks = [], route = [], counters = [], macro = [], looks = [];
         for (const l of s.split("\n")) {
             let m;
             if ((m = l.match(/^title:\s*(.*)$/))) title = m[1];
@@ -120,6 +122,14 @@ Singleton {
                 const [them, good, bad] = parts.map(x => (x || "").split(/\s+/).filter(Boolean));
                 counters.push({ name: name, them: them || [], good: good || [], bad: bad || [], army: m[1] === "army" });
             }
+            else if ((m = l.match(/^macro\s+(\d+):(\d\d)\s+(.*)$/))) {
+                const v = {};
+                const kv = m[3].split(/\s+/);
+                for (let i = 0; i + 1 < kv.length; i += 2) v[kv[i]] = +kv[i + 1];
+                macro.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], drones: v.drones, queens: v.queens, bases: v.bases });
+            }
+            else if ((m = l.match(/^look\s+(\d+):(\d\d)\s+(.*)$/)))
+                looks.push({ t: +m[1] * 60 + +m[2], icons: m[3].split(/\s+/).filter(Boolean) });
             else if ((m = l.match(/^path\s+(\d+):(\d\d)\s+(\w+)\s+(.*)$/)))
                 route.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], icon: m[3], label: m[4] });
             else if ((m = l.match(/^(\d+):(\d\d)\s+(eco|scout|read|tech)\s+(.*)$/))) {
@@ -142,5 +152,7 @@ Singleton {
         sc2.checks = checks;
         sc2.route = route;
         sc2.counters = counters;
+        sc2.macro = macro;
+        sc2.looks = looks;
     }
 }

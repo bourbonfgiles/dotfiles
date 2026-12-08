@@ -50,6 +50,12 @@ plan. Pick with `sc2-style macro` or `sc2-style roach` between games: the panel 
 each game starts. Both are measured from pro replays (Spawning Tool, 12-worker patches), split
 by whether the Roach Warren went down before 4:00.
 
+## Now
+
+`macro m:ss drones N queens N bases N` (pro medians due by then) and `look m:ss <icons>`
+(buildings to scout for) fill the NOW card under the current phase: three big numbers and a
+row of icons, readable in a glance.
+
 ## Counters
 
 `counter <their icons> | <your answers> | <don't build>` (single units, shown until mid

@@ -7,6 +7,19 @@ path 4:35 roach Warren
 path 5:15 evo Evo
 path 5:40 lair Lair
 path 9:50 hive Hive
+# Pro targets (drones/queens/bases due by then) and what to scout for
+macro 2:00 drones 20 queens 2 bases 2
+macro 3:00 drones 25 queens 2 bases 3
+macro 4:00 drones 37 queens 4 bases 3
+macro 5:00 drones 52 queens 5 bases 3
+macro 6:00 drones 60 queens 6 bases 4
+macro 7:00 drones 67 queens 6 bases 4
+macro 8:00 drones 76 queens 6 bases 5
+look 0:00 pylon gateway forge
+look 2:30 stargate twilight robo gateway
+look 4:00 shrine robobay archives stargate
+look 6:00 archives robobay beacon shrine
+look 8:30 beacon archives stargate
 phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:00 read Pylon at your natural | 4 drones per Pylon, kill it
@@ -20,32 +33,30 @@ phase 2:30 Early game
 - robo Robo | immortal colossus | roach hydra / spire
 - gateway 3+ gates | zealot stalker | spine roach | all-in: spines, roaches
 2:43 tech 3rd hatch, 3rd queen, 2 overlords
-3:00 eco Drones 25
 3:00 read Contained by cannons | macro hatch in main, 6 ravagers
 3:27 tech 1 spore per mining base; 4th queen
 4:35 tech Roach Warren, 10 lings
-4:00 eco Drones 37, queens 4
 4:00 scout Lings at their 3rd
 - nexus 3rd Nexus | | drone hatch | drone to 66, 4th hatch
 - gateway No 3rd | zealot stalker | roach ravager | stop drones, mass roaches
 - cannon Cannons | voidray dt | spore overseer | rush over: spores, drone
 4:30 read 1-2 air units only | 1 spore per base, no more
+4:00 read Twilight, Dark Shrine | spore each base now, overseer
 5:15 tech Evo once they take a 3rd; Lair at 5:40
 phase 5:00 Mid game
-5:00 eco Drones 52, queens 5
 5:00 read Sentries, Stalkers | ravagers: 1 bile breaks a Force Field
 5:30 scout Overseer over their main
 - robobay Robo Bay | colossus disruptor | lurker ling roach
 - archives Templar Arch | storm archon | ling lurker bane
 - stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
 - shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
-6:00 eco Drones 60, queens 6: first fights from here
+6:00 eco First fights from here
 6:30 read Probes under 40, no 3rd | army is small: attack now
 7:00 read Templar Archives | lings, lurkers, banes; hydras behind
 9:50 tech Hive
 7:30 scout Lings at their 4th: kill it
 phase 8:00 Late game
-8:00 eco Drones 76; maxed by 9:00
+8:00 eco Maxed by 9:00
 8:30 scout Overseer
 - beacon Fleet Beacon | carrier tempest | corruptor viper | attack now, before Carriers
 - archives Storm, Colossus | storm colossus | lurker ling / broodlord viper
@@ -66,3 +77,4 @@ army Templar | zealot archon ht | ling lurker hydra roach
 army Robo | immortal colossus disruptor | roach ling lurker hydra
 army Skytoss | voidray carrier tempest | lurker hydra ling corruptor | roach
 army Stalkers | stalker | ling roach hydra
+army DTs | dt | overseer spore
