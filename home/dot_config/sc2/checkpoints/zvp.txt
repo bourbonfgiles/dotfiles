@@ -1,17 +1,17 @@
 title: ZvP
 phase 0:00 Opening | Drone every larva | Overlords: their natural, your natural | Spend: no bank
-2:00 eco Drones 18 (pro 20), queens 2
+2:00 eco Drones 20, queens 2
 2:00 read No natural Nexus | all-in: lings, spine
 phase 2:30 Early game | 3 bases, ling speed, drone hard | Roaches, not banes, vs Protoss | Spore the moment you see Stargate
 2:30 scout Ling at natural: Stargate or Twilight?
-3:00 eco Drones 28 (pro 32)
-3:30 eco Drones 36 (pro 42), queens 4
+3:00 eco Drones 32
+3:30 eco Drones 42, queens 4
 3:30 read Stargate | spore in every base
-4:00 eco Drones 42 (pro 50)
+4:00 eco Drones 50
 4:00 scout Lings: 3rd Nexus? Gate count?
 4:30 read No 3rd, many gates | roaches, stop at 55
 phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s | Kill their 4th Nexus
-5:00 eco Drones 58 (pro 66), queens 6-8
+5:00 eco Drones 66, queens 6-8
 5:00 read Sentries, Stalkers | ravagers: bile Force Fields
 5:30 scout Overseer: Stargate, Robo Bay, Templar?
 6:00 eco 66 drones: make army now

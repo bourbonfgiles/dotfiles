@@ -8,14 +8,13 @@ shows `checkpoints/<matchup>.txt` beside the game window while you play: `zvt.tx
 ```text
 title: ZvP
 phase 2:30 Early game | 3 bases | Scout their tech  # a phase and its overall goals
-4:00 eco Drones 42 (pro 50)                         # m:ss kind text
+4:00 eco Drones 50                                  # m:ss kind text
 2:30 scout Ling at natural: Stargate?               # kinds: eco, scout, read, tech
 4:30 read No 3rd, many gates | roaches              # read: what you see | what to do
 ```
 
 The panel shows the whole game in phase sections, the current one lit. Keep each line a
-glance: one short line, no explanations. Worker counts are a realistic aim, about 85% of
-the pro number in brackets.
+glance: one short line, no explanations. Worker counts are pro targets.
 
 Worker targets came from well-rated Spawning Tool macro builds where a build states one
 (verthimax's ZvT, ZvP and ZvZ standards, Harstem's phoenix PvT); the others are estimated

@@ -4,4 +4,4 @@ phase 0:00 Opening | Probes non-stop | Find their race | Spend: no bank
 1:30 read Terran | Reaper at 2:00
 1:30 read Zerg | early lings = wall
 1:30 read Protoss | no Gateway = proxy
-2:00 eco Probes 18 (pro 21)
+2:00 eco Probes 21

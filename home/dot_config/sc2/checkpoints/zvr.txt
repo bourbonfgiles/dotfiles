@@ -4,4 +4,4 @@ phase 0:00 Opening | Drone every larva | Find their race | Spend: no bank
 1:30 read Terran | watch for a Reaper
 1:30 read Protoss | overlord at your natural
 1:30 read Zerg | lings by 1:40 = 12 pool
-2:00 eco Drones 18 (pro 20), queens 2
+2:00 eco Drones 20, queens 2
