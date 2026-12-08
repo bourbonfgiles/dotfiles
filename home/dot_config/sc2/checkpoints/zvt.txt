@@ -1,12 +1,11 @@
-title: ZvT
+title: ZvT · macro (Serral, Dark: 49 games)
 path 0:45 hatch Natural
 path 1:11 pool Pool
 path 2:30 hatch Third
-path 4:00 roach Warren
 path 5:18 evo 2 Evos
-path 5:27 lair Lair
-path 6:08 banenest Bane Nest
-path 8:17 hive Hive
+path 5:29 lair Lair
+path 5:44 banenest Bane Nest
+path 9:01 hive Hive
 phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:30 read Reaper | queens and lings, drones mine
@@ -21,9 +20,9 @@ phase 2:30 Early game
 - cc 3rd CC early | | drone hatch
 2:30 tech 3rd hatch, 3rd queen, 2 overlords
 3:00 eco Drones 25
-4:00 tech Roach Warren
+4:27 tech Roach Warren only vs hellions, mines, tanks
 3:20 tech 4th queen, 4th gas; drones back to gas
-5:30 tech First roaches; ravagers by 7:30
+5:44 tech Bane Nest: 40+ lings, 8 queens by 7:00
 4:00 eco Drones 39, queens 4
 4:00 scout Lings on their side
 - factory 2+ Factories | tank hellion mine | roach ravager
@@ -31,7 +30,7 @@ phase 2:30 Early game
 - barracks Bio, Medivacs | marine marauder medivac | ling bane muta / hydra
 - marauder Marauders | marauder | ling bane
 4:50 tech Spore in each mineral line
-5:27 tech Lair; 2 more gas
+5:29 tech Lair; 2 more gas
 5:18 tech 2 Evos once they take a 3rd CC
 phase 5:00 Mid game
 5:00 eco Drones 52, queens 6
@@ -43,7 +42,7 @@ phase 5:00 Mid game
 - ghost Ghost Academy | ghost | ling ultra
 6:00 eco Drones 66, queens 7
 6:00 read No 3rd CC | attack coming: roaches, spines
-6:24 tech Infestation Pit; Hive at 8:17, Vipers by 8:50
+6:37 tech Infestation Pit; Hive at 9:00, Vipers after
 6:30 tech Bane speed; +2 when Lair is done
 7:00 scout Changeling
 - tank Mass Tanks | tank mine | swarmhost ravager

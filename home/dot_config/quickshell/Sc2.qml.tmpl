@@ -98,7 +98,9 @@ Singleton {
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {
         id: load
-        command: ["sh", "-c", 'cat "$HOME/.config/sc2/checkpoints/$1.txt" 2>/dev/null', "sh", sc2.matchup]
+        // The style from sc2-style (macro or roach), when the matchup has a file for it.
+        command: ["sh", "-c", 'd="$HOME/.config/sc2/checkpoints"; s=$(cat "$HOME/.local/state/sc2/style" 2>/dev/null)
+            if [ -n "$s" ] && [ -f "$d/$1-$s.txt" ]; then cat "$d/$1-$s.txt"; else cat "$d/$1.txt"; fi 2>/dev/null', "sh", sc2.matchup]
         stdout: StdioCollector { onStreamFinished: sc2.parse(text) }
     }
     // See sc2/README.md for the format.

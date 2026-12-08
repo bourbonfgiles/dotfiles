@@ -43,6 +43,13 @@ python3 -m venv /tmp/sc2-venv && /tmp/sc2-venv/bin/pip install s2protocol
 /tmp/sc2-venv/bin/python ~/.config/sc2/replay.py "<replay>.SC2Replay"
 ```
 
+## Styles
+
+`<matchup>.txt` is the macro plan; `<matchup>-roach.txt`, where there is one, the early-roach
+plan. Pick with `sc2-style macro` or `sc2-style roach` between games: the panel reads it as
+each game starts. Both are measured from pro replays (Spawning Tool, 12-worker patches), split
+by whether the Roach Warren went down before 4:00.
+
 ## Counters
 
 `counter <their icons> | <your answers> | <don't build>` draws an always-on chart at the
