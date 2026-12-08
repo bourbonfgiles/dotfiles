@@ -53,7 +53,7 @@ phase 5:00 Mid game
 6:00 eco First fights from here
 6:00 read Fleet Beacon | attack now, before the Mothership
 6:30 read Probes under 40, no 3rd | army is small: attack now
-7:15 read Their 3rd Nexus, no battery | kill it; never fight at batteries
+7:15 read 3rd Nexus, no battery | kill it; never fight at batteries
 7:00 read Templar Archives | roaches, lurkers; lings raid bases
 9:50 tech Hive: Ultras vs chargelot, archon; not vs immortals
 7:30 scout Lings at their 4th: kill it
