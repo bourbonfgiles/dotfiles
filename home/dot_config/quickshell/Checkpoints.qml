@@ -202,45 +202,50 @@ PanelWindow {
                                 id: forks
                                 x: 70; y: text.height + 4
                                 width: parent.width - x - 6
-                                bottomPadding: row.modelData.branches.length ? 4 : 0
+                                bottomPadding: children.length > 1 ? 4 : 0
                                 Repeater {
-                                    model: row.modelData.branches
+                                    // Folded away 90 s after the scout.
+                                    model: Sc2.clock - row.modelData.t > 90 ? [] : row.modelData.branches
                                     Item {
                                         id: fork
                                         required property var modelData
                                         required property int index
-                                        width: parent.width; height: 54
-                                        T { y: 12; color: Theme.overlay; text: fork.index === row.modelData.branches.length - 1 ? Theme.glyph(0x2514) : Theme.glyph(0x251C) }
+                                        width: parent.width; height: 66
+                                        T { y: 16; color: Theme.overlay; text: fork.index === row.modelData.branches.length - 1 ? Theme.glyph(0x2514) : Theme.glyph(0x251C) }
                                         Item {
-                                            x: 20; width: 96; height: parent.height
-                                            Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 2; size: 30; name: fork.modelData.icon; color: Theme.yellow }
+                                            x: 20; width: 104; height: parent.height
+                                            Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 2; size: 38; name: fork.modelData.icon; color: Theme.yellow }
                                             Text {
-                                                anchors.horizontalCenter: parent.horizontalCenter; y: 35
+                                                anchors.horizontalCenter: parent.horizontalCenter; y: 43
                                                 width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
-                                                font { family: Theme.mono; pointSize: Theme.size - 3 }
+                                                font { family: Theme.mono; pointSize: Theme.size - 2 }
                                                 color: Theme.yellow; text: fork.modelData.label
                                             }
                                         }
                                         Row {
-                                            x: 124; y: 7; spacing: 6
+                                            x: 132; y: 9; spacing: 6
                                             T { visible: fork.modelData.maybe.length > 0; y: 2; color: Theme.muted; text: "?" }
                                             Repeater {
                                                 model: fork.modelData.maybe
-                                                Sc2Icon { required property string modelData; size: 24; name: modelData; color: Theme.muted }
+                                                Sc2Icon { required property string modelData; size: 28; name: modelData; color: Theme.muted }
                                             }
                                         }
                                         Row {
-                                            x: 262; y: 1; spacing: 2
-                                            T { y: 4; color: Theme.muted; text: Theme.glyph(0x2192) }
+                                            x: 276; y: 1; spacing: 2
+                                            T { y: 10; color: Theme.muted; text: Theme.glyph(0x2192) }
                                             Repeater {
                                                 model: fork.modelData.answer
                                                 Item {
+                                                    id: pick
                                                     required property string modelData
-                                                    width: 64; height: 50
-                                                    Sc2Icon { id: answer; anchors.horizontalCenter: parent.horizontalCenter; size: 32; name: parent.modelData; color: Theme.green }
+                                                    readonly property bool or: modelData === "or"
+                                                    width: or ? 30 : 70; height: 62
+                                                    T { visible: pick.or; anchors.centerIn: parent; anchors.verticalCenterOffset: -10; color: Theme.muted; text: "or" }
+                                                    Sc2Icon { id: answer; visible: !pick.or; anchors.horizontalCenter: parent.horizontalCenter; size: 40; name: pick.modelData; color: Theme.green }
                                                     Text {
-                                                        anchors.horizontalCenter: parent.horizontalCenter; y: 35
-                                                        font { family: Theme.mono; pointSize: Theme.size - 3 }
+                                                        visible: !pick.or
+                                                        anchors.horizontalCenter: parent.horizontalCenter; y: 43
+                                                        font { family: Theme.mono; pointSize: Theme.size - 2 }
                                                         color: Theme.green; text: answer.label
                                                     }
                                                 }

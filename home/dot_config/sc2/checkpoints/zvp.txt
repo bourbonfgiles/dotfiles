@@ -16,7 +16,7 @@ phase 2:30 Early game | 3 bases, drone hard | Roaches, not banes, vs Protoss | S
 2:30 scout Ling at their natural: which tech?
 - stargate Stargate | oracle phoenix voidray | spore queen | spore each base
 - twilight Twilight | stalker zealot dt | roach overseer | roaches by 5:00
-- robo Robo | immortal colossus | roach hydra | drone on, roach-hydra
+- robo Robo | immortal colossus | roach hydra / spire
 - gateway 3+ gates | zealot stalker | spine roach | all-in: spines, roaches
 2:43 tech 3rd hatch, 3rd queen, 2 overlords
 3:00 eco Drones 32
