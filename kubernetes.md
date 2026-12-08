@@ -92,7 +92,7 @@ Then switch to `kube_local` and run `./overlays/local/bootstrap.sh`.
 | --- | --- |
 | Flux CLI from `fluxcd/tap` | brew's `flux` is InfluxData's |
 | `hubble`, `k9s`, `helm`, `cilium-cli` | The cluster. k9s gets the Flux plugins (`home/dot_config/k9s/plugins.yaml`) |
-| `mkcert`, `sops`, `age`, `ko`, `kwok` | The kube_local lessons |
+| `sops`, `age`, `ko`, `kwok` | The kube_local lessons |
 | `eks-node-viewer`, `iamlive` | EKS; `iamlive` shows the IAM actions a command needs |
 | krew's `access-matrix`, `rbac-tool` | Reading RBAC |
 | Starship's kube context | `k3d-*` in the palette's `comment` colour, anything else in `warn`, EKS ARNs shortened to `eks:<cluster>` |

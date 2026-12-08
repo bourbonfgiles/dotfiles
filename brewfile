@@ -104,9 +104,8 @@ brew "kwok"
 brew "aws/tap/eks-node-viewer"
 brew "ko"
 
-# Secrets and local TLS
+# Secrets
 brew "age"
-brew "mkcert"
 brew "sops"
 
 

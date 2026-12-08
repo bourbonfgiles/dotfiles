@@ -1,0 +1,5 @@
+{{- /* Lets `git log --show-signature` verify commits signed with this machine's key. */ -}}
+{{- $pub := joinPath .chezmoi.homeDir ".ssh/id_ed25519.pub" -}}
+{{- if stat $pub -}}
+{{ .git.email }} namespaces="git" {{ include $pub | trim }}
+{{ end -}}
