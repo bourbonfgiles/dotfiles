@@ -4,9 +4,9 @@ import QtQuick
 
 // The StarCraft II matchup's checkpoints (Sc2.qml), right beside the game
 // window (over the right panel) while a game is on screen: the build's tech
-// path as icon cards, then one section per phase (opening to late game) with
-// its checkpoints. The current phase is lit with a bar beside it;
-// past ones fade, then scroll away two minutes into the next. Each row's icon
+// path as icon cards, then the phases (opening to late game) in two fixed
+// columns, each with its checkpoints. The current phase is lit with a bar beside it;
+// past ones fade. Each row's icon
 // is the building or unit it names (Sc2Icon.qml), coloured by kind: green
 // workers, aqua scouting, yellow reads, purple tech.
 PanelWindow {
@@ -139,111 +139,120 @@ PanelWindow {
             }
         }
 
-        Repeater {
-            model: panel.phases
-            Item {
-                id: section
-                required property var modelData
-                required property int index
-                readonly property bool current: index === Sc2.phaseIndex
-                readonly property bool past: index < Sc2.phaseIndex
-                // Two minutes into the next phase, a finished one scrolls away.
-                readonly property bool gone: past && Sc2.clock >= panel.phases[index + 1].t + 120
-                property real shift: gone ? col.height : 0
-                Behavior on shift { NumberAnimation { duration: 800; easing.type: Easing.InOutQuad } }
-                width: parent.width; height: col.height - shift
-                visible: height > 0.5
-                clip: shift > 0
-                opacity: past ? 0.35 : current ? 1 : 0.7
-                Behavior on opacity { NumberAnimation { duration: 400 } }
-
-                Rectangle { visible: section.current; x: -14; width: 3; height: parent.height; radius: 2; color: Theme.accent }
+        // Two columns of phases, fixed in place: the first half, then the rest.
+        Row {
+            width: parent.width
+            spacing: 40
+            Repeater {
+                model: 2
                 Column {
-                    id: col
-                    y: -section.shift
-                    width: parent.width
-                    spacing: 3
-                    Heading { name: section.modelData.name.toUpperCase(); detail: "from " + Sc2.time(section.modelData.t) }
-                    Repeater {
-                        model: panel.within(section.index)
-                        Rectangle {
-                            id: row
-                            required property var modelData
-                            required property int index
-                            readonly property int at: panel.offset(section.index) + index
-                            readonly property bool done: at < panel.next
-                            readonly property bool isNext: at === panel.next
-                            readonly property bool justNow: done && Sc2.clock - modelData.t < 20
-                            width: parent.width; height: Math.max(text.height, 32) + 6 + forks.height
-                            radius: Theme.radius / 2
-                            color: justNow ? Theme.overlay : isNext ? Theme.surface : "transparent"
-                            opacity: section.current && done && !justNow ? 0.45 : 1
+                    id: side
+                    required property int index
+                    readonly property int half: Math.ceil(panel.phases.length / 2)
+                    readonly property var phases: panel.phases.map((p, i) => i).slice(index ? half : 0, index ? panel.phases.length : half)
+                    width: (parent.width - parent.spacing) / 2
+                    spacing: 8
+                Repeater {
+                    model: side.phases
+                    Item {
+                        id: section
+                        required property int modelData       // the phase's index
+                        readonly property int phaseAt: modelData
+                        readonly property var phase: panel.phases[modelData]
+                        readonly property bool current: phaseAt === Sc2.phaseIndex
+                        readonly property bool past: phaseAt < Sc2.phaseIndex
+                        width: parent.width; height: col.height
+                        opacity: past ? 0.35 : current ? 1 : 0.7
+                        Behavior on opacity { NumberAnimation { duration: 400 } }
 
-                            T { x: 6; y: 7; color: Theme.muted; text: row.modelData.time }
-                            Sc2Icon { x: 62; y: 3; size: 32; name: panel.iconFor(row.modelData); color: panel.colors[row.modelData.kind] }
-                            T {
-                                id: text
-                                x: 106; y: 7; width: parent.width - x - (row.isNext ? 66 : 6)
-                                text: panel.line(row.modelData)
-                            }
-                            T {
-                                visible: row.isNext
-                                anchors.right: parent.right; anchors.rightMargin: 6; y: 7
-                                color: Theme.accent
-                                text: "in " + Math.ceil(row.modelData.t - Sc2.clock) + "s"
-                            }
-                            // What the scout can find, in icons: their tech (captioned),
-                            // "?" over the units it makes, then your answer.
-                            Grid {
-                                id: forks
-                                x: 106; y: Math.max(text.height, 32) + 8
-                                width: parent.width - x - 8
-                                columns: 2; columnSpacing: 10; rowSpacing: 8
-                                bottomPadding: children.length > 1 ? 8 : 0
-                                Repeater {
-                                    // Folded away 90 s after the scout.
-                                    model: Sc2.clock - row.modelData.t > 90 ? [] : row.modelData.branches
-                                    Item {
-                                        id: fork
-                                        required property var modelData
-                                        required property int index
-                                        width: (forks.width - forks.columnSpacing) / 2; height: 84
-                                        Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
-                                        Item {
-                                            x: 6; width: 120; height: parent.height
-                                            Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 4; size: 52; name: fork.modelData.icon; color: Theme.yellow }
-                                            Text {
-                                                anchors.horizontalCenter: parent.horizontalCenter; y: 59
-                                                width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
-                                                font { family: Theme.mono; pointSize: Theme.size - 2 }
-                                                color: Theme.yellow; text: fork.modelData.label
-                                            }
-                                        }
-                                        Row {
-                                            x: 134; y: 22; spacing: 6
-                                            T { visible: fork.modelData.maybe.length > 0; y: 2; color: Theme.muted; text: "?" }
-                                            Repeater {
-                                                model: fork.modelData.maybe
-                                                Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.muted; faded: true }
-                                            }
-                                        }
-                                        Row {
-                                            x: parent.width - width - 8; y: 2; spacing: 2
-                                            T { y: 18; color: Theme.muted; text: Theme.glyph(0x2192) }
-                                            Repeater {
-                                                model: fork.modelData.answer
+                        Rectangle { visible: section.current; x: -14; width: 3; height: parent.height; radius: 2; color: Theme.accent }
+                        Column {
+                            id: col
+                            width: parent.width
+                            spacing: 3
+                            Heading { name: section.phase.name.toUpperCase(); detail: "from " + Sc2.time(section.phase.t) }
+                            Repeater {
+                                model: panel.within(section.phaseAt)
+                                Rectangle {
+                                    id: row
+                                    required property var modelData
+                                    required property int index
+                                    readonly property int at: panel.offset(section.phaseAt) + index
+                                    readonly property bool done: at < panel.next
+                                    readonly property bool isNext: at === panel.next
+                                    readonly property bool justNow: done && Sc2.clock - modelData.t < 20
+                                    width: parent.width; height: Math.max(text.height, 32) + 6 + forks.height
+                                    radius: Theme.radius / 2
+                                    color: justNow ? Theme.overlay : isNext ? Theme.surface : "transparent"
+                                    opacity: section.current && done && !justNow ? 0.45 : 1
+
+                                    T { x: 6; y: 7; color: Theme.muted; text: row.modelData.time }
+                                    Sc2Icon { x: 62; y: 3; size: 32; name: panel.iconFor(row.modelData); color: panel.colors[row.modelData.kind] }
+                                    T {
+                                        id: text
+                                        x: 106; y: 7; width: parent.width - x - (row.isNext ? 66 : 6)
+                                        text: panel.line(row.modelData)
+                                    }
+                                    T {
+                                        visible: row.isNext
+                                        anchors.right: parent.right; anchors.rightMargin: 6; y: 7
+                                        color: Theme.accent
+                                        text: "in " + Math.ceil(row.modelData.t - Sc2.clock) + "s"
+                                    }
+                                    // What the scout can find, in icons: their tech (captioned),
+                                    // "?" over the units it makes, then your answer.
+                                    Grid {
+                                        id: forks
+                                        x: 106; y: Math.max(text.height, 32) + 8
+                                        width: parent.width - x - 8
+                                        columns: 1; columnSpacing: 10; rowSpacing: 8
+                                        bottomPadding: children.length > 1 ? 8 : 0
+                                        Repeater {
+                                            // Folded away 90 s after the scout.
+                                            model: Sc2.clock - row.modelData.t > 90 ? [] : row.modelData.branches
+                                            Item {
+                                                id: fork
+                                                required property var modelData
+                                                required property int index
+                                                width: forks.width; height: 84
+                                                Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
                                                 Item {
-                                                    id: pick
-                                                    required property string modelData
-                                                    readonly property bool or: modelData === "or"
-                                                    width: or ? 30 : 80; height: 80
-                                                    T { visible: pick.or; anchors.centerIn: parent; anchors.verticalCenterOffset: -10; color: Theme.muted; text: "or" }
-                                                    Sc2Icon { id: answer; visible: !pick.or; anchors.horizontalCenter: parent.horizontalCenter; size: 54; name: pick.modelData; color: Theme.green }
+                                                    x: 6; width: 120; height: parent.height
+                                                    Sc2Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 4; size: 52; name: fork.modelData.icon; color: Theme.yellow }
                                                     Text {
-                                                        visible: !pick.or
                                                         anchors.horizontalCenter: parent.horizontalCenter; y: 59
+                                                        width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
                                                         font { family: Theme.mono; pointSize: Theme.size - 2 }
-                                                        color: Theme.green; text: answer.label
+                                                        color: Theme.yellow; text: fork.modelData.label
+                                                    }
+                                                }
+                                                Row {
+                                                    x: 134; y: 22; spacing: 6
+                                                    T { visible: fork.modelData.maybe.length > 0; y: 2; color: Theme.muted; text: "?" }
+                                                    Repeater {
+                                                        model: fork.modelData.maybe
+                                                        Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.muted; faded: true }
+                                                    }
+                                                }
+                                                Row {
+                                                    x: parent.width - width - 8; y: 2; spacing: 2
+                                                    T { y: 18; color: Theme.muted; text: Theme.glyph(0x2192) }
+                                                    Repeater {
+                                                        model: fork.modelData.answer
+                                                        Item {
+                                                            id: pick
+                                                            required property string modelData
+                                                            readonly property bool or: modelData === "or"
+                                                            width: or ? 30 : 80; height: 80
+                                                            T { visible: pick.or; anchors.centerIn: parent; anchors.verticalCenterOffset: -10; color: Theme.muted; text: "or" }
+                                                            Sc2Icon { id: answer; visible: !pick.or; anchors.horizontalCenter: parent.horizontalCenter; size: 54; name: pick.modelData; color: Theme.green }
+                                                            Text {
+                                                                visible: !pick.or
+                                                                anchors.horizontalCenter: parent.horizontalCenter; y: 59
+                                                                font { family: Theme.mono; pointSize: Theme.size - 2 }
+                                                                color: Theme.green; text: answer.label
+                                                            }
+                                                        }
                                                     }
                                                 }
                                             }
@@ -253,6 +262,7 @@ PanelWindow {
                             }
                         }
                     }
+                }
                 }
             }
         }
