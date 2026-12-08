@@ -1,4 +1,4 @@
-title: ZvP
+title: ZvP · macro (5 pros: 99 games)
 path 0:45 hatch Natural
 path 1:12 pool Pool
 path 2:12 speed Speed
@@ -35,28 +35,28 @@ phase 5:00 Mid game
 5:00 eco Drones 52, queens 5
 5:00 read Sentries, Stalkers | ravagers: 1 bile breaks a Force Field
 5:30 scout Overseer over their main
-- robobay Robo Bay | colossus disruptor | corruptor hydra | 2 corruptors per Colossus
-- archives Templar Arch | storm archon | roach ravager lurker | hit before storm lands
+- robobay Robo Bay | colossus disruptor | lurker ling roach
+- archives Templar Arch | storm archon | ling lurker bane
 - stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
 - shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
 6:00 eco Drones 60, queens 6: first fights from here
 6:30 read Probes under 40, no 3rd | army is small: attack now
-7:00 read Templar Archives | storm kills hydras outright: roaches
+7:00 read Templar Archives | lings, lurkers, banes; hydras behind
 9:50 tech Hive
 7:30 scout Lings at their 4th: kill it
 phase 8:00 Late game
 8:00 eco Drones 76; maxed by 9:00
 8:30 scout Overseer
 - beacon Fleet Beacon | carrier tempest | corruptor viper | attack now, before Carriers
-- archives Storm, Colossus | storm colossus | broodlord viper corruptor | Brood Lords, Vipers
+- archives Storm, Colossus | storm colossus | lurker ling / broodlord viper
 - stargate Void Rays | voidray | hydra queen
-- archon Chargelot, Archon | zealot archon storm | ultra viper / lurker
+- archon Chargelot, Archon | zealot archon storm | ling lurker bane
 
 # Counters (always on): their units | build | don't build
-counter zealot archon storm | roach ravager lurker ultra | hydra ling
+counter zealot archon storm | ling lurker bane roach
 counter immortal | ling hydra | roach
-counter colossus | corruptor ling | hydra
-counter disruptor | ling ravager | hydra
+counter colossus | lurker ling corruptor
+counter disruptor | ling ravager lurker
 counter stalker | ling roach | muta
 counter voidray | hydra queen | corruptor
 counter carrier tempest | corruptor viper | hydra
