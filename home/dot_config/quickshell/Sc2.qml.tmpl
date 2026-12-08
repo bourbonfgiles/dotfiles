@@ -42,7 +42,26 @@ Singleton {
                 [ -n "$r" ] && [ $(stat -c %Y "$r") -ge "$1" ] && exec "$HOME/.local/share/sc2/venv/bin/python" -I "$HOME/.config/sc2/report.py" "$r" "$2" "$3"
                 sleep 3
             done', "sh", String(sc2.startedAt), sc2.me, JSON.stringify(sc2.macro)]
-        stdout: StdioCollector { onStreamFinished: { try { sc2.report = JSON.parse(text) } catch (e) {} } }
+        stdout: StdioCollector { onStreamFinished: { try { sc2.report = JSON.parse(text) } catch (e) { return } sc2.setFocus() } }
+    }
+    // The one thing to work on next game: drones or army, whichever the last
+    // game was furthest below target on. Kept across games and restarts.
+    property string focus: ""
+    FileView {
+        id: focusFile
+        path: `${Quickshell.env("HOME")}/.local/state/sc2/focus`
+        blockLoading: true
+        onLoaded: sc2.focus = text().trim()
+    }
+    function focusOf(r) {
+        const rows = r ? r.rows.filter(x => x.what === "drones" || x.what === "army") : [];
+        return rows.length ? rows.reduce((a, b) => b.have / b.want < a.have / a.want ? b : a) : null;
+    }
+    function setFocus() {
+        const f = focusOf(report);
+        if (!f) return;
+        focus = (f.what === "army" ? "army supply" : f.what) + " " + f.want + " by " + f.time;
+        Quickshell.execDetached(["sh", "-c", 'mkdir -p "${1%/*}" && printf "%s\\n" "$2" > "$1"', "sh", focusFile.path, focus]);
     }
 
     // ── The game ────────────────────────────────────────────────────────────

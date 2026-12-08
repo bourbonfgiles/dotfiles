@@ -35,6 +35,21 @@ PanelWindow {
     readonly property var armyIcons: ["ling", "roach", "ravager", "hydra", "bane", "muta", "lurker", "ultra", "corruptor",
         "viper", "swarmhost", "broodlord", "infestor", "overseer"]
     readonly property var buildingWords: /warren|nest|\bden\b|\bpit\b|spire|\bevos?\b|\blair\b|\bhive\b|spores?\b|spines?\b|cavern|speed|\+\d/i
+    // A sound as a scout, a read or an army row comes due, so your eyes can stay on the game.
+    readonly property var chimes: ({ scout: "message-new-instant", read: "dialog-warning", army: "bell" })
+    property real heard: 0
+    Connections {
+        target: Sc2
+        function onClockChanged() {
+            const now = Sc2.clock;
+            if (now < panel.heard) panel.heard = now;
+            const due = Sc2.checks.filter(c => c.t > panel.heard && c.t <= now && now - c.t < 2);
+            panel.heard = now;
+            const sound = due.map(c => panel.chimes[panel.group(c)]).find(Boolean);
+            if (sound && Sc2.inGame && Sc2.ticking)
+                Quickshell.execDetached(["pw-play", `/usr/share/sounds/freedesktop/stereo/${sound}.oga`]);
+        }
+    }
     function group(c) {
         if (c.kind === "eco") return "macro";
         if (c.kind !== "tech") return c.kind;
@@ -315,6 +330,12 @@ PanelWindow {
                         spacing: 6
                         topPadding: 10
                         Heading { name: "NOW"; detail: glance.target ? "pro targets by " + glance.target.time : "" }
+                        // This session's focus, from the last game's report (Sc2Report.qml).
+                        Text {
+                            visible: Sc2.focus !== ""
+                            font { family: Theme.mono; pointSize: Theme.size + 6; bold: true }
+                            color: Theme.orange; text: "FOCUS: " + Sc2.focus
+                        }
                         Row {
                             visible: glance.target !== null
                             spacing: 10

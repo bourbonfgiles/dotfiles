@@ -25,11 +25,8 @@ PanelWindow {
     readonly property var times: report ? [...new Set(report.rows.map(r => r.time))] : []
     readonly property var gradeColor: ({ good: Theme.green, close: Theme.yellow, low: Theme.red, none: Theme.muted })
     function cell(time, what) { return report ? report.rows.find(r => r.time === time && r.what === what) || null : null }
-    // The focus: drones or army, whichever was furthest below target (earliest among equals).
-    readonly property var focus: {
-        const r = report ? report.rows.filter(x => x.what === "drones" || x.what === "army") : [];
-        return r.length ? r.reduce((a, b) => b.have / b.want < a.have / a.want ? b : a) : null;
-    }
+    // The focus for next game (Sc2.focus), with what you had.
+    readonly property var focus: Sc2.focusOf(report)
 
     Column {
         x: 28; y: 20; width: panel.width - 56
