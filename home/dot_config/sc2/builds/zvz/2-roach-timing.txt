@@ -1,0 +1,39 @@
+name: ZvZ roach +1 timing at 5:30 (Ground Zero)
+type: timing
+source: spian · 100% of 12 votes · patch 5.0.11 · https://lotv.spawningtool.com/build/201515/
+workers: 51 by 3:29
+workers: 56 by 5:30 — then 56-58 on 5 gases
+0:00 12 Drone — rally to extractor trick
+0:00 ? Overlord to their natural: early pool or hatch first?
+0:08 13 Drone
+0:16 14 Drone — rally to natural
+0:35 15 Hatchery — extractor trick, rally the 15th drone
+0:38 14 Extractor — trick
+0:40 14 Drone — extractor trick
+0:46 15 Overlord — send to natural
+1:00 15 Spawning Pool — not from rally
+1:13 17 Drone — rally to gas to make extractor
+1:25 18 Extractor
+1:27 17 Drone — rally to natural
+1:37 18 Drone — rally to gas; change main rally to natural
+1:49 19 Queen x2 — then 1 main drone to gas
+2:00 25 Drone — rally to gas, now 3/3
+2:03 26 Overlord — in main; when it finishes, main drone to gas (3/3)
+2:26 30 Queen x2 — main then natural; double inject, queens to the front against scouting
+2:35 34 Overlord
+2:49 36 Roach Warren — front of natural
+3:00 ? Ling at their wall: Baneling Nest or Roach Warren?
+3:13 44 Lair
+3:17 44 Overlord
+3:25 44 Evolution Chamber x2 — front of natural; queen on hold position in the wall
+3:29 44 Extractor x2 — in natural, drone up to 51
+3:37 50 Overlord
+3:51 50 Zerg Missile Weapons Level 1 — then saturate natural gas
+4:00 50 Hatchery — 3rd, timing can change
+4:10 50 Glial Reconstitution — when Lair finishes; only roaches until speed is done, then attack
+4:12 50 Overseer — outside main, then scout
+5:30 - Attack: roach speed and +1 done
+if you can't kill them when speed finishes: stop roaches, drone to 56-58 on 5 gases (author's note)
+if moving out: take the 2nd main gas, start +2 attack then +1 carapace (author's note)
+if their mutas: spores in every base; keep the roaches pushing their main
+if banelings: roaches beat them, keep lings at home

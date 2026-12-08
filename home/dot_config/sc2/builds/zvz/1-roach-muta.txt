@@ -1,0 +1,55 @@
+name: ZvZ standard 2-base roach-muta
+type: macro
+source: verthimax · 100% of 32 votes · patch 5.0.11 · https://lotv.spawningtool.com/build/199493/
+workers: 45 by 3:55 — then pause for roaches
+workers: 66 by 5:03
+0:00 12 Drone
+0:00 ? OV1 straight to their natural: a drone going to the 3rd? Hide on high ground
+0:08 13 Drone
+0:14 14 Extractor — extractor trick
+0:15 14 Drone
+0:35 15 Hatchery
+0:40 14 Extractor, Drone — extractor trick
+0:47 15 Overlord
+1:01 15 Spawning Pool
+1:05 14 Drone x2
+1:11 16 Drone x2
+1:25 18 Extractor — 3 drones in gas
+1:27 18 Drone
+1:38 18 Drone
+1:48 19 Queen x2
+2:00 ? Lings to their wall: Baneling Nest? Roach Warren? Drone count
+2:01 26 Overlord
+2:23 30 Queen
+2:33 32 Lair
+2:37 33 Overlord
+3:12 43 Overlord
+3:14 44 Evolution Chamber — natural entrance
+3:19 44 Extractor x3
+3:24 44 Roach Warren — natural entrance
+3:32 41 Spire — straight after Lair
+3:45 48 Overlord
+3:50 ? Ling at their 3rd: compare their drones with yours; all-in or not?
+3:55 49 Zerg Missile Weapons Level 1 — stop drones at 45
+4:05 52 Roach x3
+4:18 58 Roach x3
+4:43 64 Mutalisk x4
+4:58 71 Mutalisk — at least 5 to one-shot drones and scout
+5:03 73 Hatchery — escort out with roaches; drone to 66
+5:07 78 Glial Reconstitution
+5:18 80 Roach x2 — only 5 mutas to harass; rest roaches as needed, otherwise drones
+5:20 80 Overseer
+5:28 84 Evolution Chamber
+5:32 84 Roach x2
+6:05 97 Zerg Missile Weapons Level 2
+6:06 97 Zerg Ground Armor Level 1
+6:08 97 Extractor
+6:33 121 Extractor
+7:00 127 Ravager x4
+7:07 139 Ravager x2
+7:09 145 Hatchery — max out on roach-ravager; attack when upgrades are done
+if no Baneling Nest: ling pressure at about 28 workers; mass lings or wall (author's note)
+if Baneling Nest: spine and queens in the natural, your own banes
+if early pool (12 pool): pull drones with queens, spine, lings
+if fewer drones than you at their 3rd: all-in coming; roaches and spines now
+if their mutas: spores and queens, keep roaches home

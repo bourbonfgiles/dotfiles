@@ -123,6 +123,12 @@ key(mod .. " + J",             hl.dsp.layout("swapwithmaster"),      "Window to 
 key(mod .. " + L",             hl.dsp.exec_cmd("loginctl lock-session"), "Lock")
 hl.bind(win .. " + L",         hl.dsp.exec_cmd("loginctl lock-session"))
 key(mod .. " + SHIFT + E",     hl.dsp.exec_cmd(bin .. "hypr-exit"),  "Log out (press twice)")
+key(mod .. " + Z",             hl.dsp.exec_cmd("qs ipc call builds next"), "StarCraft II: next build order")
+key(mod .. " + SHIFT + Z",     hl.dsp.exec_cmd("qs ipc call builds prev"), "StarCraft II: previous build order")
+key(mod .. " + X",             hl.dsp.exec_cmd("qs ipc call builds ask"), "StarCraft II: ask about what you scouted")
+key(mod .. " + SHIFT + X",     hl.dsp.exec_cmd("qs ipc call builds toggleAsk"), "StarCraft II: asking on or off")
+key(mod .. " + D",             hl.dsp.exec_cmd("qs ipc call builds done"), "StarCraft II: step done (the build waits for you)")
+key(mod .. " + SHIFT + D",     hl.dsp.exec_cmd("qs ipc call builds undo"), "StarCraft II: step back")
 key("Print",                   hl.dsp.exec_cmd(bin .. "screenshot"), "Screenshot a region to the clipboard")
 key("SHIFT + Print",           hl.dsp.exec_cmd(bin .. "screenshot save"), "Screenshot, also saved to Pictures")
 
@@ -244,6 +250,24 @@ hl.window_rule({
     -- SC2's own confine option doesn't work under Wine.
     confine_pointer = true,
     idle_inhibit    = "focus",
+})
+
+-- The build panel's ask box (quickshell/Ask.qml, Alt+X): a real window, as a
+-- layer can't take the keyboard from SC2. Over the box in the panel, which
+-- starts 20 px right of SC2; 560 px wide, as a floating window can't reach into
+-- the right panel's reserved space. stay_focused: a nudge of the mouse over
+-- SC2 can't take the keyboard back mid-word.
+hl.window_rule({
+    name         = "sc2-ask",
+    match        = { class = "^org\\.quickshell$", title = "^sc2-ask$" },
+    float        = true,
+    pin          = true,
+    size         = "560 40",
+    move         = "3822 207", -- 1346 + 2428 + 20 + 28; the box's y in the panel
+    stay_focused = true,
+    border_size  = 0,
+    no_shadow    = true,
+    no_anim      = true,
 })
 
 -- No idle lock while any window is fullscreen: a game or a

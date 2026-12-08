@@ -1,0 +1,45 @@
+name: ZvT standard opening — 3 hatch, safety roaches
+type: macro
+source: verthimax · 98% of 54 votes · patch 5.0.11 · https://lotv.spawningtool.com/build/199819/
+workers: 66 by 5:00
+0:00 12 Drone
+0:00 ? Overlord to their natural: watch for the CC (about 1:40) and a Reaper
+0:09 13 Drone
+0:14 14 Extractor — extractor trick
+0:21 15 Overlord
+0:39 15 Drone
+0:45 16 Hatchery — natural
+0:49 16 Drone x2
+0:56 16 Drone
+1:06 18 Extractor — 3 drones
+1:10 17 Spawning Pool
+1:14 16 Drone x2
+1:26 18 Drone
+1:57 21 Queen x2
+1:59 21 Zergling x2
+2:00 21 Overlord
+2:12 27 Metabolic Boost — take drones off gas
+2:30 ? Lings to their natural: 3rd CC yet? Count Barracks and Factory
+2:33 31 Queen — natural
+2:43 34 Hatchery — third
+2:48 33 Overlord
+2:54 33 Overlord — ring of vision around your base
+3:11 40 Roach Warren — wall
+3:18 45 Extractor
+3:20 45 Queen — 1st inject; drones back to gas
+3:29 47 Queen
+3:35 47 Overlord
+3:50 55 Roach x4 — safety roaches
+4:00 ? Ling at their 3rd: CC at 4:00-5:00 means Starport pressure is coming
+4:27 65 Spore Crawler x2 — main and natural
+4:36 71 Extractor x2
+4:40 75 Lair
+5:00 82 Action — 66 drones
+5:40 ? Overseer over their main: count Factories (2+ = mech) and Starports
+if 3rd CC at 2:30-3:00: greedy Terran, extra Barracks or Ebays; drone hard
+if 3rd CC at 4:00-5:00: extra Barracks before Starport; expect Starport pressure
+if no 3rd CC by 6:00: big attack or economy drop; roaches and spines, stop drones
+if a big roach-ravager attack can hit before 5:30, it wins often (author's note)
+if bio (Marines, Medivacs): ling-bane-muta or roach-ravager; spores against drops
+if 2+ Factories or Tanks (mech): ravagers to bile Tanks, swarm hosts, take more bases
+if Banshee or Liberator: spores in every mineral line, queens at home

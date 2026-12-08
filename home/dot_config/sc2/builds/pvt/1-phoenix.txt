@@ -1,0 +1,38 @@
+name: Harstem's phoenix PvT
+type: macro
+source: ASEA · 97% of 40 votes · patch 5.0.11 · https://lotv.spawningtool.com/build/183991/
+workers: 60 by 6:05
+0:17 14 Pylon
+0:37 16 Gateway — chrono Nexus
+0:48 17 Assimilator — send the 17th worker to scout
+0:50 ? Probe scout: Barracks and gas? Reaper or proxy Barracks (no Barracks)?
+1:25 20 Cybernetics Core
+1:34 20 Nexus — chrono
+1:40 ? Probe at their natural: CC should start about 1:40
+1:43 21 Pylon
+1:51 22 Assimilator
+2:00 23 Adept — chrono
+2:20 26 Adept
+2:30 29 Stargate
+2:40 35 Warp Gate
+2:45 ? Shade the adepts into their main: count Barracks and Factory
+3:10 35 Stalker, Pylon
+3:15 38 Phoenix — chrono; keep making Phoenixes until Terran has 3 bases
+3:17 39 Gateway — wall
+3:37 47 Pylon
+4:00 51 Nexus — after 3 Phoenixes
+4:00 ? Phoenix over their bases: 3rd CC? Starport? Mines or Thors?
+4:12 54 Assimilator
+4:20 57 Twilight Council, Forge — chrono; only if Terran isn't all-in (Charge, then armour and weapons)
+4:30 59 Pylon
+5:00 69 Pylon
+5:12 71 Gateway x2 — wall
+5:35 80 Gateway x4 — go 8 gates
+5:45 84 Pylon
+6:00 87 Robotics Facility
+6:05 89 Assimilator — 60 probes, 4 gas, 6 Phoenixes and 1 Sentry
+if Terran is all-in (no 3rd CC, many Barracks): skip Charge and Forge; batteries, Stalkers
+if bio (Marines, Medivacs): storm or Colossus, Phoenixes against Medivacs
+if mech (2+ Factories, Tanks, Thors): stop Phoenixes; Immortals, Tempests or Carriers
+if proxy Barracks: pull probes with the Adept; batteries
+if Banshee or Liberator: Phoenixes cover it; cannon in each mineral line

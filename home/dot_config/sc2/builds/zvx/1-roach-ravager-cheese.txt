@@ -1,0 +1,66 @@
+name: Roach-ravager cheese (looks like a 3-hatch macro opener)
+type: cheese
+source: Juniya · 96% of 31 votes · patch 5.0.11 · https://lotv.spawningtool.com/build/188070/
+0:00 12 Drone
+0:00 ? Overlord to their natural
+0:12 13 Overlord
+0:18 13 Drone
+0:30 14 Drone x2
+0:43 14 Action — 1 drone to the natural
+0:50 15 Drone x2
+0:56 16 Hatchery
+0:57 17 Drone
+1:08 18 Extractor
+1:13 17 Spawning Pool
+1:16 17 Drone
+1:19 17 Drone
+1:27 18 Drone
+1:38 19 Drone
+1:48 20 Drone
+2:00 21 Queen x2 — 1 in main, 1 in natural
+2:01 21 Zergling x4
+2:08 27 Metabolic Boost
+2:09 27 Action — 1 drone to the 3rd
+2:21 27 Hatchery
+2:25 26 Overlord
+2:28 26 Spore Crawler
+2:30 ? Lings to their natural: wall, units, tech
+2:32 25 Drone
+2:34 25 Drone
+2:44 27 Drone x3
+2:46 27 Queen — main
+2:51 27 Overlord
+2:55 32 Drone
+2:57 32 Drone
+2:59 34 Drone
+3:08 35 Queen — natural
+3:10 35 Drone
+3:11 35 Drone x2
+3:13 40 Drone
+3:17 40 Overlord
+3:22 41 Drone
+3:23 41 Drone
+3:32 43 Queen — 3rd
+3:33 43 Roach Warren
+3:35 44 Drone x2
+3:38 44 Drone
+3:44 47 Extractor
+3:45 47 Drone x3
+3:46 47 Extractor
+3:49 48 Overlord
+3:51 48 Drone
+4:01 49 Zergling x10
+4:14 53 Roach x5
+4:26 63 Roach
+4:34 65 Roach x3
+4:45 71 Zergling x6
+4:50 ? Lings in front of their base: what guards the wall?
+5:09 75 Ravager x4
+5:18 84 Ravager x2
+5:29 93 Ravager
+5:41 99 Ravager
+5:46 100 Zergling x30 — spam lings
+if Terran: bile the Bunker and Tanks; lings in the mineral line
+if Protoss: bile the shield batteries first
+if Zerg: roaches beat lings and banes; watch for their roaches
+if it fails: you have 3 bases and 60+ drones; play on
