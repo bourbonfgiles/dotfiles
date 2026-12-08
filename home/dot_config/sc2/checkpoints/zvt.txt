@@ -56,3 +56,13 @@ phase 8:00 Late game
 - tank Tanks sieged | tank | swarmhost ravager
 - ghost Ghosts | ghost | ultra ling
 10:00 read Mech moving out | counterattack its bases
+
+# Counters (always on): their units | build | don't build
+counter marine | bane ling | hydra
+counter marauder | ling hydra | roach
+counter tank | ravager swarmhost ling | roach
+counter thor | ling broodlord | muta
+counter hellion | roach queen | ling bane
+counter mine | overseer ling | muta bane
+counter liberator | hydra corruptor | ling
+counter bc | corruptor queen hydra | roach

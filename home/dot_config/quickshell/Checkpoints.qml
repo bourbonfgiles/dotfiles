@@ -263,6 +263,50 @@ PanelWindow {
                         }
                     }
                 }
+
+                    // Counters, always on: their units, your answers, and what not to build.
+                    Column {
+                        visible: side.index === 0 && Sc2.counters.length > 0
+                        width: parent.width
+                        spacing: 4
+                        topPadding: 6
+                        Heading { name: "COUNTERS"; detail: "their units: build, or don't" }
+                        Repeater {
+                            model: side.index === 0 ? Sc2.counters : []
+                            Item {
+                                id: counter
+                                required property var modelData
+                                width: parent.width; height: 44
+                                Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
+                                Row {
+                                    x: 8; y: 4; spacing: 4
+                                    Repeater {
+                                        model: counter.modelData.them
+                                        Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.yellow }
+                                    }
+                                    T { y: 6; width: 26; horizontalAlignment: Text.AlignHCenter; color: Theme.muted; text: Theme.glyph(0x2192) }
+                                    Repeater {
+                                        model: counter.modelData.good
+                                        Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.green }
+                                    }
+                                }
+                                Row {
+                                    anchors.right: parent.right; anchors.rightMargin: 8; y: 4; spacing: 4
+                                    visible: counter.modelData.bad.length > 0
+                                    T { y: 6; color: Theme.red; text: "not" }
+                                    Repeater {
+                                        model: counter.modelData.bad
+                                        Item {
+                                            required property string modelData
+                                            width: 36; height: 36
+                                            Sc2Icon { anchors.fill: parent; size: 36; name: parent.modelData; color: Theme.red }
+                                            T { anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: -4; color: Theme.red; font.pointSize: Theme.size + 2; font.bold: true; text: Theme.glyph(0x2715) }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }

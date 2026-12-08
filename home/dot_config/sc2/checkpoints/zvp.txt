@@ -51,3 +51,13 @@ phase 8:00 Late game
 - archives Storm, Colossus | storm colossus | broodlord viper corruptor | Brood Lords, Vipers
 - stargate Void Rays | voidray | hydra queen
 - archon Chargelot, Archon | zealot archon storm | ultra viper / lurker
+
+# Counters (always on): their units | build | don't build
+counter zealot archon storm | roach ravager lurker ultra | hydra ling
+counter immortal | ling hydra | roach
+counter colossus | corruptor ling | hydra
+counter disruptor | ling ravager | hydra
+counter stalker | ling roach | muta
+counter voidray | hydra queen | corruptor
+counter carrier tempest | corruptor viper | hydra
+counter oracle phoenix dt | queen spore overseer | muta
