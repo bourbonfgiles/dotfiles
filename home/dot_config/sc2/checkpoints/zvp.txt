@@ -33,7 +33,7 @@ phase 2:30 Early game
 4:36 tech 3 more gas, Lair
 phase 5:00 Mid game
 5:00 eco Drones 66 if they took a 3rd, queens 6-8
-5:00 read Sentries, Stalkers | ravagers: bile Force Fields
+5:00 read Sentries, Stalkers | ravagers: 1 bile breaks a Force Field
 5:30 scout Overseer over their main
 - robobay Robo Bay | colossus disruptor | corruptor hydra | 2 corruptors per Colossus
 - archives Templar Arch | storm archon | roach ravager lurker | hit before storm lands
@@ -41,6 +41,7 @@ phase 5:00 Mid game
 - shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
 6:00 eco Make army now
 6:30 read Probes under 40, no 3rd | army is small: attack now
+7:00 read Templar Archives | storm kills hydras outright: roaches
 6:15 tech Hive
 7:30 scout Lings at their 4th: kill it
 phase 8:00 Late game
@@ -49,4 +50,4 @@ phase 8:00 Late game
 - beacon Fleet Beacon | carrier tempest | corruptor viper | attack now, before Carriers
 - archives Storm, Colossus | storm colossus | broodlord viper corruptor | Brood Lords, Vipers
 - stargate Void Rays | voidray | hydra queen
-- archon Chargelot, Archon | zealot archon storm | ultra viper / lurker | hydras, queens, spores
+- archon Chargelot, Archon | zealot archon storm | ultra viper / lurker

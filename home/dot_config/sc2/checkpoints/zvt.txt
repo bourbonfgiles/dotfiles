@@ -46,13 +46,13 @@ phase 5:00 Mid game
 6:20 tech Hive
 6:30 tech Bane speed; +2 when Lair is done
 7:00 scout Changeling
-- tank Mass Tanks | tank mine | swarmhost viper / ravager
+- tank Mass Tanks | tank mine | swarmhost ravager
 - thor Thors | thor | ling viper
 - bc Battlecruisers | bc | queen corruptor
 phase 8:00 Late game
 8:00 eco Gas over 1,000: spend it on banes, mutas, tech
 8:30 scout Overseer
 - bc BCs | bc | corruptor viper
-- tank Tanks sieged | tank | swarmhost viper
+- tank Tanks sieged | tank | swarmhost ravager
 - ghost Ghosts | ghost | ultra ling
 10:00 read Mech moving out | counterattack its bases

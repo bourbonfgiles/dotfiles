@@ -43,3 +43,11 @@ python3 -m venv /tmp/sc2-venv && /tmp/sc2-venv/bin/pip install s2protocol
 /tmp/sc2-venv/bin/python ~/.config/sc2/replay.py "<replay>.SC2Replay"
 ```
 
+## Patch facts the notes rely on (5.0.17)
+
+From Blizzard's [5.0.17 patch notes](https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes):
+12 starting workers; Viper Abduct can no longer target Siege Tanks (bile them instead); one
+bile breaks a Force Field; Psi Storm does 110 (a hydra has 90 HP); Colossus 10 (+5 vs Light);
+Carapace upgrades cost 150/200/250; Hatcheries cost 275 and give 6 supply; larvae spawn every
+10.7 s; Command Centers cost 400.
+
