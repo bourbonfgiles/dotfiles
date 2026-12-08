@@ -1,11 +1,12 @@
 title: ZvT
 path 0:45 hatch Natural
-path 1:10 pool Pool
-path 2:12 speed Speed
-path 2:43 hatch Third
-path 3:11 roach Warren
-path 4:36 lair Lair
-path 6:20 hive Hive
+path 1:11 pool Pool
+path 2:30 hatch Third
+path 4:00 roach Warren
+path 5:18 evo 2 Evos
+path 5:27 lair Lair
+path 6:08 banenest Bane Nest
+path 8:17 hive Hive
 phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:30 read Reaper | queens and lings, drones mine
@@ -18,32 +19,31 @@ phase 2:30 Early game
 - factory Factory first | hellion mine cyclone | queen roach
 - starport Early Starport | banshee liberator | spore queen
 - cc 3rd CC early | | drone hatch
-2:43 tech 3rd hatch, 3rd queen, 2 overlords
-3:00 eco Drones 32
-3:11 tech Roach Warren
+2:30 tech 3rd hatch, 3rd queen, 2 overlords
+3:00 eco Drones 25
+4:00 tech Roach Warren
 3:20 tech 4th queen, 4th gas; drones back to gas
-3:30 eco Drones 42, queens 4
-3:50 tech 4 safety roaches
-4:00 eco Drones 50
+5:30 tech First roaches; ravagers by 7:30
+4:00 eco Drones 39, queens 4
 4:00 scout Lings on their side
 - factory 2+ Factories | tank hellion mine | roach ravager
 - armory Early Armory | tank thor cyclone | roach ravager
 - barracks Bio, Medivacs | marine marauder medivac | ling bane muta / hydra
 - marauder Marauders | marauder | ling bane
-4:27 tech Spores in main and natural
-4:36 tech 2 more gas, Lair
-4:45 tech 2 Evos once they take a 3rd CC
+4:50 tech Spore in each mineral line
+5:27 tech Lair; 2 more gas
+5:18 tech 2 Evos once they take a 3rd CC
 phase 5:00 Mid game
-5:00 eco Drones 66, queens 6-8
+5:00 eco Drones 52, queens 6
 5:00 read SCVs under 35, small army | they're behind: attack now
 5:30 scout Overseer over their main
 - fusion Fusion Core | bc | queen corruptor
 - starport 2+ Starports | liberator banshee viking | spore hydra
 - factory Mech, 3 bases | tank thor | swarmhost viper
 - ghost Ghost Academy | ghost | ling ultra
-6:00 eco Make army now
+6:00 eco Drones 66, queens 7
 6:00 read No 3rd CC | attack coming: roaches, spines
-6:20 tech Hive
+6:24 tech Infestation Pit; Hive at 8:17, Vipers by 8:50
 6:30 tech Bane speed; +2 when Lair is done
 7:00 scout Changeling
 - tank Mass Tanks | tank mine | swarmhost ravager

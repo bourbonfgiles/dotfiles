@@ -209,7 +209,8 @@ PanelWindow {
                                         bottomPadding: children.length > 1 ? 8 : 0
                                         Repeater {
                                             // Folded away 90 s after the scout.
-                                            model: Sc2.clock - row.modelData.t > 90 ? [] : row.modelData.branches
+                                            // A scout's forks show from 30 s before it to 60 s after, so two never stack.
+                                            model: Sc2.clock < row.modelData.t - 30 || Sc2.clock - row.modelData.t > 60 ? [] : row.modelData.branches
                                             Item {
                                                 id: fork
                                                 required property var modelData
@@ -265,21 +266,22 @@ PanelWindow {
                 }
 
                     // Counters, always on: their units, your answers, and what not to build.
+                    // They sit opposite the current phase, whose scouting forks need the room.
                     Column {
-                        visible: side.index === 0 && Sc2.counters.length > 0
+                        visible: side.index !== (Sc2.phaseIndex >= side.half ? 1 : 0) && Sc2.counters.length > 0
                         width: parent.width
                         spacing: 4
                         topPadding: 6
                         Heading { name: "COUNTERS"; detail: "their units: build, or don't" }
                         Repeater {
-                            model: side.index === 0 ? Sc2.counters : []
+                            model: Sc2.counters
                             Item {
                                 id: counter
                                 required property var modelData
-                                width: parent.width; height: 44
+                                width: parent.width; height: 40
                                 Rectangle { anchors.fill: parent; radius: Theme.radius / 2; color: "transparent"; border { width: 1; color: Theme.overlay } }
                                 Row {
-                                    x: 8; y: 4; spacing: 4
+                                    x: 8; y: 2; spacing: 4
                                     Repeater {
                                         model: counter.modelData.them
                                         Sc2Icon { required property string modelData; size: 36; name: modelData; color: Theme.yellow }
@@ -291,7 +293,7 @@ PanelWindow {
                                     }
                                 }
                                 Row {
-                                    anchors.right: parent.right; anchors.rightMargin: 8; y: 4; spacing: 4
+                                    anchors.right: parent.right; anchors.rightMargin: 8; y: 2; spacing: 4
                                     visible: counter.modelData.bad.length > 0
                                     T { y: 6; color: Theme.red; text: "not" }
                                     Repeater {

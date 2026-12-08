@@ -46,7 +46,7 @@ python3 -m venv /tmp/sc2-venv && /tmp/sc2-venv/bin/pip install s2protocol
 ## Counters
 
 `counter <their icons> | <your answers> | <don't build>` draws an always-on chart at the
-bottom of the left-hand column: their units in yellow, your answers in green, and the units
+bottom of the column opposite the current phase: their units in yellow, your answers in green, and the units
 not to build crossed out in red.
 
 ## Patch facts the notes rely on (5.0.17)
