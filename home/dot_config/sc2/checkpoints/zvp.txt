@@ -29,16 +29,18 @@ phase 2:30 Early game
 - nexus 3rd Nexus | | drone hatch | drone to 66, 4th hatch
 - gateway No 3rd | zealot stalker | roach ravager | stop drones, mass roaches
 - cannon Cannons | voidray dt | spore overseer | rush over: spores, drone
+4:30 read 1-2 air units only | 1 spore per base, no more
 4:36 tech 3 more gas, Lair
 phase 5:00 Mid game
 5:00 eco Drones 66 if they took a 3rd, queens 6-8
 5:00 read Sentries, Stalkers | ravagers: bile Force Fields
 5:30 scout Overseer over their main
 - robobay Robo Bay | colossus disruptor | corruptor hydra | 2 corruptors per Colossus
-- archives Templar Arch | storm archon | roach ravager | hit before storm lands
+- archives Templar Arch | storm archon | roach ravager lurker | hit before storm lands
 - stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
 - shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
 6:00 eco Make army now
+6:30 read Probes under 40, no 3rd | army is small: attack now
 6:15 tech Hive
 7:30 scout Lings at their 4th: kill it
 phase 8:00 Late game
@@ -46,4 +48,5 @@ phase 8:00 Late game
 8:30 scout Overseer
 - beacon Fleet Beacon | carrier tempest | corruptor viper | attack now, before Carriers
 - archives Storm, Colossus | storm colossus | broodlord viper corruptor | Brood Lords, Vipers
-- stargate Void Rays | voidray | hydra queen | hydras, queens, spores
+- stargate Void Rays | voidray | hydra queen
+- archon Chargelot, Archon | zealot archon storm | ultra viper / lurker | hydras, queens, spores
