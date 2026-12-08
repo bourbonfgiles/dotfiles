@@ -1,0 +1,10 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+# The StarCraft II report (sc2/report.py) reads replays with Blizzard's
+# s2protocol, in its own venv. Latest release; a new game build reads with the
+# nearest older protocol until s2protocol catches up.
+set -eu
+venv="$HOME/.local/share/sc2/venv"
+[ -x "$venv/bin/python" ] || python3 -m venv "$venv"
+"$venv/bin/pip" install --quiet --upgrade s2protocol
+{{ end -}}

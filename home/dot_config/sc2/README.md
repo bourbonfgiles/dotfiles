@@ -56,6 +56,14 @@ by whether the Roach Warren went down before 4:00.
 (buildings to scout for) fill the NOW card under the current phase: three big numbers and a
 row of icons, readable in a glance.
 
+## Report
+
+When a game ends, the panel grades its replay (`report.py`, run from the venv that
+`run_onchange_after_75-sc2` installs) against the same `macro` targets: drones, army supply,
+queens and bases each minute 3:00 to 8:00 (green from 90 %, yellow from 75 %), supply blocked
+and money banked. It names one focus for the next game: drones or army, whichever was furthest
+behind. It shows right of the game (Sc2Report.qml) until the next game starts.
+
 ## Counters
 
 `counter <their icons> | <your answers> | <don't build>` (single units, shown until mid

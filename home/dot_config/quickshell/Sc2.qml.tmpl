@@ -31,6 +31,19 @@ Singleton {
     property real polled: -1
     property real polledAt: 0
     property bool ticking: false  // false while the game is paused
+    property int startedAt: 0     // when this game started (epoch seconds)
+    // The last game graded against the pro targets (sc2/report.py), shown until the next starts.
+    property var report: null
+    Process {
+        id: grade
+        // The newest replay written since the game started (up to a minute to appear).
+        command: ["sh", "-c", 'for i in $(seq 20); do
+                r=$(ls -t "$HOME"/.local/share/Steam/steamapps/compatdata/*/pfx/drive_c/users/steamuser/Documents/"StarCraft II"/Accounts/*/*/Replays/Multiplayer/*.SC2Replay 2>/dev/null | head -1)
+                [ -n "$r" ] && [ $(stat -c %Y "$r") -ge "$1" ] && exec "$HOME/.local/share/sc2/venv/bin/python" -I "$HOME/.config/sc2/report.py" "$r" "$2" "$3"
+                sleep 3
+            done', "sh", String(sc2.startedAt), sc2.me, JSON.stringify(sc2.macro)]
+        stdout: StdioCollector { onStreamFinished: { try { sc2.report = JSON.parse(text) } catch (e) {} } }
+    }
 
     // ── The game ────────────────────────────────────────────────────────────
     Timer {
@@ -53,7 +66,11 @@ Singleton {
     function update(g) {
         const live = g && !g.isReplay && g.players && g.players.length >= 2 &&
             g.players.every(p => p.result === "Undecided");
-        if (!live) { inGame = false; polled = -1; return; }
+        if (!live) {
+            // A game just ended (results in): grade its replay once it's written.
+            if (inGame && g && !g.isReplay && g.players && g.players.length >= 2) grade.running = true;
+            inGame = false; polled = -1; return;
+        }
         if (!inGame || g.displayTime < polled - 1) start(g.players);
         // Races can still read "random" at the start: follow the API until they settle.
         else if (pick(g.players) !== matchup) { matchup = pick(g.players); load.running = true; }
@@ -69,6 +86,8 @@ Singleton {
             Quickshell.execDetached(["sh", "-c", 'mkdir -p "${1%/*}" && printf "%s\\n" "$2" > "$1"', "sh", meFile.path, learnt]);
         }
         matchup = pick(players);
+        startedAt = Math.floor(Date.now() / 1000);
+        report = null;
         load.running = true;
     }
     // "zvt": you, then the opponent.
