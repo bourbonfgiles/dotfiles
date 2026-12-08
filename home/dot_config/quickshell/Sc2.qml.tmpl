@@ -134,7 +134,7 @@ Singleton {
     property var counters: [] // { name, them: [icons], good: [icons], bad: [icons], army }
     property var macro: []    // pro targets: { t, time, drones, army, queens, bases }
     property var looks: []    // what to scout for: { t, icons }
-    property var dos: []      // what to do, in order: { t, time, supply, icon, label }
+    property var dos: []      // what to do, in order: { t, time, supply (drones), icon, label }
     property var ifs: []      // if you see: { t, time, icon, what, then }
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {

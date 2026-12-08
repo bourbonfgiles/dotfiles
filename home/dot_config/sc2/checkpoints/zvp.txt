@@ -17,7 +17,7 @@ phase 2:30 Early game
 phase 5:00 Mid game
 phase 8:00 Late game
 
-# Do, in order: m:ss [@supply] icon Label (the supply when it's your own build)
+# Do, in order: m:ss [@drones] icon Label (your drone count, for your own build)
 do 0:12 @13 overlord Overlord
 do 0:46 @16 hatch Natural
 do 1:08 @18 gas Gas
@@ -25,37 +25,37 @@ do 1:11 @17 pool Pool
 do 1:30 @19 overlord Overlord
 do 1:58 @20 queen 2 Queens
 do 2:00 ling 2 Lings
-do 2:14 @27 speed Ling Speed
-do 2:20 @28 drone Off gas
+do 2:14 @21 speed Ling Speed
+do 2:20 @22 drone Off gas
 do 2:30 scout Ling: natural
-do 2:42 @32 hatch 3rd Hatch
-do 2:45 @32 queen Queen 3
+do 2:42 @24 hatch 3rd Hatch
+do 2:45 @24 queen Queen 3
 do 3:00 ling 4 Lings
-do 3:27 @43 spore Spore/base
-do 3:30 @44 queen Queen 4
-do 3:45 @48 queen Queen 5
+do 3:27 @30 spore Spore/base
+do 3:30 @31 queen Queen 4
+do 3:45 @34 queen Queen 5
 do 4:00 scout Lings: 3rd
 do 4:00 ling 8 Lings
-do 4:34 @63 roach Roach Warren
-do 4:46 @67 gas Gas 2
-do 4:55 @70 evo Evo
+do 4:34 @46 roach Roach Warren
+do 4:46 @48 gas Gas 2
+do 4:55 @51 evo Evo
 do 5:00 ling 14 Lings
-do 5:07 @73 gas Gas 3
-do 5:18 @77 queen Queen 6
-do 5:20 @78 hatch 4th Hatch
-do 5:27 @80 gas Gas 4
-do 5:28 @81 evo +1 Melee
+do 5:07 @53 gas Gas 3
+do 5:18 @54 queen Queen 6
+do 5:20 @55 hatch 4th Hatch
+do 5:27 @56 gas Gas 4
+do 5:28 @56 evo +1 Melee
 do 5:30 scout Overseer: main
-do 5:30 @82 drone Drones: 60 stop
-do 5:43 @86 lair Lair
-do 5:46 @87 gas Gas 5
+do 5:30 @56 drone Drones: 60 stop
+do 5:43 @58 lair Lair
+do 5:46 @58 gas Gas 5
 do 6:00 roach Army 31
-do 6:04 @94 gas Gas 6
-do 6:06 @95 roach Roach Speed
-do 6:25 @103 hydra Hydra Den
-do 6:29 @105 evo +1 Missile
+do 6:04 @60 gas Gas 6
+do 6:06 @61 roach Roach Speed
+do 6:25 @63 hydra Hydra Den
+do 6:29 @63 evo +1 Missile
 do 7:00 roach Army 50
-do 7:09 @122 infestor Infest. Pit
+do 7:09 @68 infestor Infest. Pit
 do 7:30 scout Lings: 4th
 do 8:30 scout Overseer
 do 8:43 lurker Lurker Den

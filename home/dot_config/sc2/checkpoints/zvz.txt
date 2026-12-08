@@ -16,7 +16,7 @@ phase 0:00 Opening
 phase 2:00 Early game
 phase 4:30 Mid game
 
-# Do, in order: m:ss [@supply] icon Label (the supply when it's your own build)
+# Do, in order: m:ss [@drones] icon Label (your drone count, for your own build)
 do 0:12 @13 overlord Overlord
 do 0:46 @16 hatch Natural
 do 0:50 scout Overlord: nat
@@ -26,27 +26,27 @@ do 1:30 @19 overlord Overlord
 do 1:48 @20 queen 2 Queens
 do 2:00 ling 2 Lings
 do 2:00 scout Ling: natural
-do 2:11 @27 speed Ling Speed
-do 2:37 @30 hatch 3rd Hatch
-do 2:48 @32 banenest Bane Nest
+do 2:11 @22 speed Ling Speed
+do 2:37 @23 hatch 3rd Hatch
+do 2:48 @24 banenest Bane Nest
 do 3:00 ling 4 Lings
-do 3:23 @40 queen Queen 3
+do 3:23 @29 queen Queen 3
 do 3:30 ling 8 Lings
-do 3:38 @45 roach Roach Warren
+do 3:38 @31 roach Roach Warren
 do 3:50 scout Ling: 3rd
 do 4:00 bane 12 Lings, Banes
-do 4:08 @55 gas Gas 2
-do 4:15 @57 evo Evo
+do 4:08 @36 gas Gas 2
+do 4:15 @36 evo Evo
 do 4:40 roach Roaches
-do 4:48 @67 gas Gas 3
+do 4:48 @40 gas Gas 3
 do 5:00 ling 22 Lings
-do 5:12 @75 evo +1 Missile
-do 5:27 @80 gas Gas 4
+do 5:12 @42 evo +1 Missile
+do 5:27 @43 gas Gas 4
 do 5:30 scout Overseer
-do 5:45 @85 lair Lair
+do 5:45 @45 lair Lair
 do 6:00 roach 10 Roaches
-do 6:07 @93 roach Roach Speed
-do 6:17 @96 gas Gas 5
+do 6:07 @47 roach Roach Speed
+do 6:17 @48 gas Gas 5
 do 7:00 roach 20 Roaches
 do 7:00 ravager Ravagers
 # If you see: m:ss icon What | do this

@@ -17,7 +17,7 @@ phase 2:30 Early game
 phase 5:00 Mid game
 phase 8:00 Late game
 
-# Do, in order: m:ss [@supply] icon Label (the supply when it's your own build)
+# Do, in order: m:ss [@drones] icon Label (your drone count, for your own build)
 do 0:12 @13 overlord Overlord
 do 0:46 @16 hatch Natural
 do 1:08 @18 gas Gas
@@ -25,40 +25,40 @@ do 1:11 @17 pool Pool
 do 1:30 @19 overlord Overlord
 do 1:57 @20 queen 2 Queens
 do 2:00 ling 4 Lings
-do 2:28 @30 hatch 3rd Hatch
+do 2:28 @22 hatch 3rd Hatch
 do 2:30 scout Lings: nat, 3rd
-do 2:37 @32 speed Ling Speed
-do 2:43 @32 queen Queen 3
-do 3:21 @42 queen Queen 4
-do 3:39 @48 queen Queen 5
+do 2:37 @23 speed Ling Speed
+do 2:43 @24 queen Queen 3
+do 3:21 @30 queen Queen 4
+do 3:39 @34 queen Queen 5
 do 4:00 scout Lings: map
 do 4:00 ling 6 Lings
-do 4:08 @58 queen Queen 6
-do 4:29 @64 gas Gas 2
-do 4:40 @68 queen Queen 7
-do 4:50 @71 spore Spore/base
-do 5:00 @74 queen Queen 8
+do 4:08 @41 queen Queen 6
+do 4:29 @45 gas Gas 2
+do 4:40 @48 queen Queen 7
+do 4:50 @50 spore Spore/base
+do 5:00 @52 queen Queen 8
 do 5:00 ling 12 Lings
-do 5:04 @75 gas Gas 3
-do 5:07 @76 evo Evo
-do 5:22 @81 gas Gas 4
-do 5:28 @83 hatch 4th Hatch
+do 5:04 @53 gas Gas 3
+do 5:07 @54 evo Evo
+do 5:22 @57 gas Gas 4
+do 5:28 @59 hatch 4th Hatch
 do 5:30 scout Overseer: main
-do 5:31 @84 lair Lair
-do 5:32 @84 evo Evo 2
-do 5:33 @84 gas Gas 5
-do 5:52 @90 banenest Bane Nest
-do 6:00 @93 evo +1 Carapace
+do 5:31 @59 lair Lair
+do 5:32 @59 evo Evo 2
+do 5:33 @60 gas Gas 5
+do 5:52 @64 banenest Bane Nest
+do 6:00 @66 evo +1 Carapace
 do 6:00 ling Army 31
-do 6:15 @99 gas Gas 6
-do 6:22 @101 evo +1 Melee
-do 6:51 @113 banenest Bane Speed
-do 7:00 @116 infestor Infest. Pit
+do 6:15 @68 gas Gas 6
+do 6:22 @69 evo +1 Melee
+do 6:51 @72 banenest Bane Speed
+do 7:00 @73 infestor Infest. Pit
 do 7:00 scout Changeling
 do 7:00 bane Army 47
-do 8:18 @142 evo +2 Carapace
+do 8:18 @78 evo +2 Carapace
 do 8:30 scout Overseer
-do 8:33 @147 evo +2 Melee
+do 8:33 @78 evo +2 Melee
 do 9:00 hive Hive
 # If you see: m:ss icon What | do this
 if 1:30 reaper Reaper | Drones keep mining

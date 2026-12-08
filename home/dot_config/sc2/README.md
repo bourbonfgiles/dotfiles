@@ -8,7 +8,7 @@ shows `checkpoints/<matchup>.txt` beside the game window while you play: `zvt.tx
 ```text
 title: ZvP
 phase 2:30 Early game                  # a phase, named over DO NEXT
-do 2:42 @32 hatch 3rd Hatch            # a step: time, @supply for your own build, icon, label
+do 2:42 @22 hatch 3rd Hatch            # a step: pro time, @drones for your own build, icon, label
 do 4:00 scout Lings: 3rd               # no @: a time (scouts, army)
 if 4:00 shrine Dark Shrine | Spores    # if you see: time it's likely, icon, what | do this
 ```
@@ -16,13 +16,13 @@ if 4:00 shrine Dark Shrine | Spores    # if you see: time it's likely, icon, wha
 The right side is all cards, read at a glance: DO NEXT (the next 8 steps in one row;
 done ones leave), SCOUT FOR (the `if` reads from 45 s before they're likely to
 2 minutes after, then the `look` tech with no read, marked "units: left") and NOW (the
-pro targets), fixed at the bottom. Your own build is by supply, so it waits for you when
-you're behind; scouts and army are by time, as attacks are. Labels stay a word or two;
+pro targets), fixed at the bottom. Your own build is by drone count (the opening's 13/16/18/17/19 are
+supply, the same number then), so it waits for you when you're behind; scouts and army are by time, as attacks are. Labels stay a word or two;
 nothing is greyed out. Unit answers are the `counter` and `army` lines, shown left of the
 game, never on the right.
 
 Steps come from pro replays (12-worker patches): each building, gas, queen and upgrade at
-its median start, the supply pros had then (interpolated from their supply each minute), and
+its median start, the drones pros had then (interpolated from their drones each minute), and
 army counts at each minute. Upgrades start at their completion less research time.
 
 The Protoss files are still rows of text (`m:ss kind text`, `- icon` forks): the panel
