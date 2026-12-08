@@ -59,7 +59,7 @@ phase 5:00 Mid game
 6:48 tech Bane Nest; ravagers by 7:06 vs tanks, bunkers
 7:00 scout Changeling
 - tank Mass Tanks | tank mine | ravager roach ling
-- thor Thors | thor | ling viper
+- thor Thors | thor | roach ravager / viper
 - bc Battlecruisers | bc | queen corruptor
 phase 8:00 Late game
 8:00 eco Gas over 1,000: spend it on banes, mutas, tech
@@ -82,7 +82,7 @@ counter marauder | ling | roach
 # Armies from mid game: Name | theirs | build | don't build (pro spending, 125 games)
 army Bio | marine marauder medivac | ling bane hydra | roach
 army Bio, Tanks | marine tank medivac | ling roach bane ravager
-army Mech | tank thor cyclone | ling roach ravager hydra | muta
+army Mech | tank thor cyclone | roach ravager hydra ling | muta
 army Air | bc liberator banshee | corruptor queen hydra | roach
 army Light mech | cyclone hellion banshee | roach queen ling spore | bane
-army Battlemech | bc tank thor | corruptor viper ravager ling | muta
+army Battlemech | bc tank thor | corruptor viper ravager roach | muta
