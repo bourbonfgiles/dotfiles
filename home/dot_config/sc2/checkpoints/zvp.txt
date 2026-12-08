@@ -2,7 +2,7 @@ title: ZvP
 phase 0:00 Opening | Drone every larva | Overlords: your natural, then theirs | Spend: no bank
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:57 tech 2 queens, 2 lings, overlord; drones 20
-1:00 read Probe and Pylon at your natural | 4 drones per Pylon, kill it
+1:00 read Pylon at your natural | 4 drones per Pylon, kill it
 2:00 read No natural Nexus | all-in: lings, spine
 2:12 tech Ling speed; pull drones off gas
 phase 2:30 Early game | 3 bases, drone hard | Roaches, not banes, vs Protoss | Spore only if you see Stargate
