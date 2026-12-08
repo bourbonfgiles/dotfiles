@@ -5,6 +5,9 @@
 set -euo pipefail
 export PATH=/usr/bin:$PATH
 
+# Outside Hyprland (GNOME) there is no pop-out: plain Zen.
+[[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]] || exec flatpak run app.zen_browser.zen "$@"
+
 popout() { ~/.local/bin/hypr-dropdown zen app.zen_browser.zen flatpak run app.zen_browser.zen "$@"; }
 
 # Not running: start it with the URL, popped out.
