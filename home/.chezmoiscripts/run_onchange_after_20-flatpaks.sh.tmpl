@@ -20,4 +20,9 @@ for type in text/plain text/markdown text/x-log application/json application/x-y
   text/csv text/x-makefile text/x-dockerfile; do
   /usr/bin/gio mime "$type" dev.neovide.neovide.desktop >/dev/null
 done
+
+# Web links open in Zen's pop-out on Hyprland (zen-open), plain Zen on GNOME.
+for type in x-scheme-handler/http x-scheme-handler/https text/html; do
+  /usr/bin/gio mime "$type" zen-open.desktop >/dev/null
+done
 {{ end -}}
