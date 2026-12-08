@@ -1,21 +1,26 @@
 title: ZvP
 phase 0:00 Opening | Drone every larva | Overlords to their natural and yours (cannons) | Spend: no bank
+2:00 eco Drones: aim 18, pro 20. Queens: 2
 2:00 read No Nexus at their natural | all-in: lings, queens, spine
-phase 2:30 Early game | 3 bases, 4+ queens, ling speed | Scout their tech: Stargate, Twilight, Robo? | Drone until you see a threat
-2:30 scout Ling at their natural: Stargate or Twilight?
+phase 2:30 Early game | 3 bases, ling speed, drone hard | Scout their tech at 2:30 and 4:00 | Spores the moment you see a Stargate
+2:30 scout Ling at their natural: gas count, Stargate or Twilight?
+3:00 eco Drones: aim 28, pro 32
+3:30 eco Drones: aim 36, pro 42. Queens: 4
 3:30 read Stargate | spore in every mineral line
 4:00 eco Drones: aim 42, pro 50
+4:00 scout Lings at their 3rd and natural: 3rd Nexus? Gate count?
 4:30 read No 3rd Nexus, lots of gates | all-in: roach-ravager, hold at 55 drones
-phase 5:00 Mid game | Lair, +1, Hydra Den | Know their army; build its counter | Kill their 4th Nexus
-5:00 eco Drones: aim 58, pro 66
-6:00 scout Overseer: Templar Archives? Robo Bay? more Stargates?
-6:30 read Templar Archives | lurkers; spread out against storm
-7:30 scout Lings at their 4th: kill it early
-phase 8:00 Late game | Hive, Vipers, 4-5 bases | Bank a remax before every fight | Fight on creep; hit their bases instead
-9:00 read Fleet Beacon or 2+ Stargates | attack now, before 3-4 Carriers
+phase 5:00 Mid game | Drones to 66, then army | Scout every 90 s: overseer or changeling | Kill their 4th Nexus
+5:00 eco Drones: aim 58, pro 66. Queens: 6-8
+5:00 read Sentries, Stalkers, Zealots | roach-ravager; bile the Force Fields; fight in the open
+5:30 scout Overseer over their main: how many Stargates? Robo? Twilight?
+6:00 eco Drones: 66 now (pro). Stop and make army
+6:30 scout Changeling or overseer: Templar Archives or Fleet Beacon?
+6:30 read 2+ Stargates or Void Rays | skytoss coming: hydras, corruptors, spores at every base
+7:30 scout Lings at their 4th: kill it early. Overseer: Stargate count again
+phase 8:00 Late game | Hive, Vipers, 4-5 bases | Scout every 90 s: what is their air count? | Bank a remax before every fight
+8:00 eco Drones: 75-80
+8:30 scout Overseer: Fleet Beacon? Carriers or Tempests in production?
+9:00 read Fleet Beacon | attack now, before 3-4 Carriers
+10:00 scout Overseer: Mothership? Tempest count?
 10:00 read Carriers out | corruptors, vipers, hydras; avoid cannons
-12:00 read 3/3 deathball | never fight it in the open; trade on creep
-2:00 eco Queens: 2
-3:30 eco Queens: 4
-5:00 eco Queens: 6-8 (transfuse, creep, defence)
-5:00 read Sentries, Stalkers, Zealots (gateway army) | roach-ravager; bile the Force Fields; fight in the open on creep
