@@ -25,7 +25,7 @@ phase 0:00 Opening
 - pool Pool first | ling | spine queen / ling
 - gas Pool and gas | bane ling | spine queen bane
 - hatch Hatch first | | drone hatch
-1:40 read Lings on the map at 1:40 | pull drones, queens, spine
+1:40 read Their lings on the map | spine, queens front, drones fight
 1:48 tech 2 queens; drones 18
 phase 2:00 Early game
 3:00 tech Lings at home: 8 army by 3:00, 26 by 5:00

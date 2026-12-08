@@ -24,7 +24,7 @@ phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:30 read Reaper | queens and lings, drones mine
 1:57 tech 2 queens, 2 lings, overlord; drones 20
-2:00 read No CC at natural | 1 base: roaches, spine
+2:00 read No CC at natural | 1-base attack: 1 spine, 4 roaches
 2:12 tech Ling speed; pull drones off gas
 phase 2:30 Early game
 2:30 scout Lings at their natural and 3rd
@@ -41,20 +41,20 @@ phase 2:30 Early game
 - armory Early Armory | hellbat cyclone tank | roach queen ravager
 - barracks Bio, Medivacs | marine marauder medivac | ling bane muta / hydra
 - marauder Marauders | marauder | ling bane
-4:30 read Armory before 4:30 | hellbats: roaches, queens, spines
+4:30 read Armory before 4:30 | hellbats coming: 6 roaches, spine per base
 4:50 tech Spore in each mineral line
-5:30 read 12+ roaches, no tanks yet | push: kill the 3rd CC
+5:30 read You have 12+ roaches, no tanks seen | push: kill the 3rd CC
 5:36 tech Lair; roach speed
 4:47 tech Evo once they take a 3rd CC: +1 missile
 phase 5:00 Mid game
-5:00 read SCVs under 35, small army | they're behind: attack now
+5:00 read Your lings run in unopposed | send everything at the 3rd CC
 5:30 scout Overseer over their main
 - fusion Fusion Core | bc | queen corruptor
 - starport 2+ Starports | liberator banshee viking | spore hydra
 - factory Mech, 3 bases | tank thor | roach ravager hydra
 - ghost Ghost Academy | ghost | ling ultra
 6:00 eco Stop drones at 72 and spend
-6:00 read No 3rd CC | attack coming: roaches, spines
+6:30 read No 3rd CC | attack coming: 8 roaches, 2 spines at the front
 6:30 tech Infestation Pit; Hive at 8:18
 6:48 tech Bane Nest; ravagers by 7:06 vs tanks, bunkers
 7:00 scout Changeling
@@ -62,7 +62,7 @@ phase 5:00 Mid game
 - thor Thors | thor | roach ravager / viper
 - bc Battlecruisers | bc | queen corruptor
 phase 8:00 Late game
-8:00 eco Gas over 1,000: spend it on banes, mutas, tech
+8:00 eco Gas over 1,000: spend it now on banes, mutas, tech
 8:30 scout Overseer
 - bc BCs | bc | corruptor viper
 - tank Tanks sieged | tank | ravager ling roach

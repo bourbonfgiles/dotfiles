@@ -24,7 +24,7 @@ phase 0:00 Opening
 0:45 tech Hatch at 16, gas at 18, pool at 17
 1:00 read Pylon at your natural | 4 drones per Pylon, kill it
 1:57 tech 2 queens, 2 lings, overlord; drones 20
-2:00 read No natural Nexus | all-in: lings, spine
+2:00 read No natural Nexus | 1-base all-in: 1 spine, 8 lings, scout again
 2:12 tech Ling speed; pull drones off gas
 phase 2:30 Early game
 2:30 scout Ling at their natural
@@ -44,22 +44,20 @@ phase 2:30 Early game
 4:00 read Twilight, Dark Shrine | spore each base now, overseer
 5:15 tech Evo once they take a 3rd; Lair at 5:40
 phase 5:00 Mid game
-5:00 read Sentries, Stalkers | ravagers: 1 bile breaks a Force Field
+5:00 read Sentries | make 4+ ravagers: bile the Force Fields
 5:30 scout Overseer over their main
 - robobay Robo Bay | colossus disruptor | lurker ling / corruptor muta
 - archives Templar Archives | storm archon | roach ravager lurker
 - stargate 2+ Stargates | voidray carrier | hydra queen spore | hydras; no corruptors
 - shrine Dark Shrine | dt | spore overseer | spores, Overseer at army
-6:00 eco 60 drones, 5 queens: stop, ~30 army, hit their 3rd
-5:30 tech Roaches, lings now: 31 army by 6:00, 50 by 7:00
-6:00 read Fleet Beacon | attack now, before the Mothership
-6:30 read Probes under 40, no 3rd | army is small: attack now
-7:15 read 3rd Nexus, no battery | kill it; never fight at batteries
+5:30 tech Every larva roach-ling, no drones past 60: 31 army by 6:00
+6:00 read Fleet Beacon | attack with everything now, before the Mothership
+7:00 read 3rd Nexus, no battery | attack it at 40+ army, else raid
 7:00 read Templar Archives | roaches, lurkers; lings raid bases
 9:50 tech Hive: Ultras vs chargelot, archon; not vs immortals
 7:30 scout Lings at their 4th: kill it
 phase 8:00 Late game
-8:00 eco Maxed by 9:00
+8:00 eco Overlords in pairs, remax nonstop: maxed by 9:00
 8:30 scout Overseer
 - beacon Fleet Beacon | carrier tempest | corruptor viper | attack now, before Carriers
 - archives Storm, Colossus | storm colossus | lurker ling / broodlord viper
