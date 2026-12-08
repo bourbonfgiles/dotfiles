@@ -8,25 +8,32 @@ path 5:03 hatch Third
 path 7:00 ravager Ravager
 phase 0:00 Opening | Assume early pool until you see otherwise | Overlord to their natural | Ling scout as soon as you have lings
 0:35 tech Hatch at 15, 2 gas tricks, pool at 1:00
-0:50 scout Overlord or drone: pool started? Natural hatch?
-1:00 read Pool first, no hatch | 12 pool: pool now, cancel hatch
-1:20 read Gas and pool, no hatch | 13/12 banes: spine, queens, wall
+0:50 scout Overlord or drone: pool or hatch first?
+- pool Pool first | ling | spine queen / ling
+- gas Pool and gas | bane ling | spine queen bane
+- hatch Hatch first | | drone hatch
 1:40 read Lings on the map at 1:40 | pull drones, queens, spine
 1:48 tech 2 queens; drones 18
 phase 2:00 Early game | Ling speed first, match their lings | Spine at the natural if unsure | Never send drones to a lost base
-2:00 scout Ling at their natural: drones? Bane Nest?
-2:30 read Baneling Nest | spine, own banes, split drones
-2:30 read Low drones, lots of lings | all-in: drones mine, spines
+2:00 scout Ling at their natural: what's coming?
+- banenest Bane Nest | bane | spine queen bane
+- roach Roach Warren | roach ravager | spine roach
+- ling Lings, few drones | ling | spine queen
+- lair Early Lair | muta | spore queen
 2:33 tech Lair, 3rd queen; drones 28
 3:14 tech Evo, Roach Warren, 3 gas
-3:30 read Roach Warren, 1 base | roach rush: spines, own roaches
 3:32 tech Spire
-3:50 scout Ling at their 3rd: fewer drones = all-in
+3:50 scout Ling at their 3rd: all-in or macro?
+- hatch 3rd hatch | | drone roach
+- roach No 3rd, roaches | roach ravager | spine roach
 3:55 tech +1 missile; stop drones at 45
 4:05 tech 6 roaches
 phase 4:30 Mid game | 5 mutas harass, roaches hold | Scout every 90 s | Spores if they have Spire
-4:30 read Their Spire | spores and queens
 4:43 tech 5 mutas
 5:03 tech 3rd hatch, roach speed; drones 66
+5:30 scout Overseer: their tech?
+- spire Spire | muta corruptor | spore hydra
+- hydra Hydra Den | hydra lurker | roach ravager
+- roach Mass roaches | roach ravager | roach ravager / lurker
 6:05 tech +2 missile, +1 armour
 7:00 tech Ravagers; max out, attack on upgrades
