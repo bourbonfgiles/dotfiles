@@ -218,14 +218,15 @@ PanelWindow {
     Menu {
         id: commands
         button: launcher
+        hold: 4000
         items: [
             { header: "Apps" },
             { label: "Terminals (quake)", key: "Alt+`", cmd: "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"dropdown\")'" },
-            { label: "Browser (Zen)", key: "Alt+B", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
+            { label: "Browser (Zen)", key: "Alt+Z", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
             { label: "Work (Neovide, sofka)", key: "Alt+W", cmd: bar.work },
             { label: "Files", key: "Alt+E", cmd: bar.popout("files org.gnome.Nautilus nautilus --new-window") },
             { label: "Music (Spotify)", key: "Alt+S", cmd: bar.popout("spotify spotify flatpak run com.spotify.Client") },
-            { label: "ONLYOFFICE", key: "Alt+O", cmd: bar.popout("office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors") },
+            { label: "ONLYOFFICE", key: "Alt+D", cmd: bar.popout("office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors") },
             { label: "Calendar", key: "Alt+C", cmd: bar.calendar },
             { label: "Messaging (Signal, WhatsApp)", key: "Alt+M", cmd: bar.popout("messaging org.signal.Signal flatpak run org.signal.Signal -- com.rtosta.zapzap flatpak run com.rtosta.zapzap") },
             { label: "Gaming (Discord, Steam)", key: "Alt+G", cmd: bar.popout("gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam") },

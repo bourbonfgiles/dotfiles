@@ -2,11 +2,12 @@ import Quickshell
 import QtQuick
 
 // A flyout under a bar button: { header }, { sep: true } and { label, key, cmd }
-// rows. Closes on a choice, or shortly after the pointer leaves it.
+// rows. Closes on a choice, or hold ms after the pointer leaves it.
 PopupWindow {
     id: menu
     required property Item button
     property var items: []
+    property int hold: 1200
     function toggle() { visible = !visible }
 
     anchor { item: menu.button; edges: Edges.Bottom; gravity: Edges.Bottom }
@@ -15,7 +16,7 @@ PopupWindow {
     implicitWidth: 330
     implicitHeight: list.implicitHeight + 12 + 8
 
-    Timer { interval: 1200; running: menu.visible && !hover.hovered; onTriggered: menu.visible = false }
+    Timer { interval: menu.hold; running: menu.visible && !hover.hovered; onTriggered: menu.visible = false }
 
     Rectangle {
         anchors { fill: parent; topMargin: 8 }
