@@ -6,7 +6,7 @@ set -euo pipefail
 H=$(cd "$(dirname "$0")" && pwd); V="$H/../../venv/bin/python"   # the research venv (README)
 D="$HOME/.local/share/Steam/steamapps/compatdata/3932096620/pfx/drive_c/Program Files (x86)/StarCraft II"
 raw=$(mktemp -d)
-while read -r name stem; do
+while read -r _ stem; do
   "$H/cascx" "$D" get "*$stem.dds" "$raw" 2>/dev/null || echo "not found: $stem"
 done < "$H/icons.txt"
 "$V" -I "$H/convert.py" "$raw" "$HOME/.cache/sc2/icons" "$H/icons.txt"
