@@ -14,6 +14,13 @@ email = {{ .email | quote }}
 [data.weather]
 location = {{ . | quote }}
 {{- end }}
+{{- /* Your StarCraft II name, so the checkpoint panel (~/.local/share/sc2/quickshell/Sc2.qml) knows which
+       player you are; added here by hand, kept by init. */ -}}
+{{- with dig "sc2" "name" "" . }}
+
+[data.sc2]
+name = {{ . | quote }}
+{{- end }}
 {{- $default := (include ".chezmoidata.toml" | fromToml).theme.palette }}
 {{- $palette := dig "theme" "palette" $default . }}
 {{- if ne $palette $default }}

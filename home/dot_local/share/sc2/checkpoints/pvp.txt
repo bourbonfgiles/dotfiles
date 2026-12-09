@@ -1,0 +1,67 @@
+title: PvP · 2 Gate into Robo (pros: 336 games)
+# Targets: the median Platinum 1 Protoss (55 games, 50 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
+macro 3:00 drones 24 bases 2 army 6
+macro 4:00 drones 26 bases 2 army 10
+macro 5:00 drones 32 bases 2 army 16
+macro 6:00 drones 38 bases 2 army 23
+macro 7:00 drones 43 bases 2 army 29
+macro 8:00 drones 49 bases 3 army 33
+phase 0:00 Opening
+phase 2:30 Early game
+phase 4:30 Mid game
+phase 8:00 Late game
+
+# Your build: supply from the pro curve; army steps and scouts by time
+do 0:17 @14 pylon Pylon
+do 0:30 drone Probe: their main
+do 0:37 @16 gateway Gateway
+do 0:46 @17 gas Gas
+do 0:55 @17 gas Gas 2
+do 1:08 @18 gateway Gateway 2
+do 1:24 @19 core Cyber Core
+do 1:35 @21 pylon Pylon
+do 1:50 adept Adept
+do 2:02 @26 warpgate Warp Gate
+do 2:14 @27 pylon Pylon
+do 2:15 stalker Stalker
+do 2:30 sentry Sentry
+do 2:46 @33 nexus Nexus
+do 3:05 @34 battery Battery
+do 3:30 stalker 2 Stalkers
+do 3:34 @39 twilight Twilight
+do 3:44 @41 blink Blink
+do 3:47 @41 robo Robo
+do 4:30 stalker 3 Stalkers
+do 4:35 @50 gateway Gateway 3
+do 4:45 observer Observer: their base
+do 5:00 immortal Immortal
+do 5:23 @60 nexus 3rd Nexus
+do 5:26 @60 gas Gas 3
+do 5:30 stalker 3 Stalkers
+do 5:46 @65 forge Forge
+do 6:30 stalker 3 Stalkers
+do 6:45 immortal Immortal
+do 7:30 stalker 2 Stalkers
+do 8:00 zealot 3 Zealots
+
+# Scout for: what you might see, and what to do about it
+if 1:30 gateway 2+ Gates, no gas | Battery, Stalkers home
+if 2:30 stargate Stargate | Stalkers, Battery per mineral line
+if 3:00 robo Robo | Immortal, Observer
+if 3:00 twilight Twilight | Blink coming: Battery, Observer
+if 3:30 shrine Dark Shrine | Observer, cannon at home
+if 3:30 nexus No Nexus by 3:30 | 2 Batteries, hold the ramp
+if 4:00 gateway 4+ Gates, one base | 2 Batteries, Immortal, hold
+if 5:30+ nexus Minerals 500+ | 3 more Gateways
+if 6:00 robobay Robo Bay | Immortals, Stalkers to chase
+if 6:00 archives Templar Archives | Observer, Immortals
+
+# Counters, shown left of the game
+counter adept | stalker battery
+counter oracle | stalker battery cannon
+counter dt | observer cannon
+counter stalker | immortal battery
+army Blink Stalkers | stalker | immortal battery
+army Robo | immortal colossus | immortal stalker | zealot
+army Chargelot archon | zealot archon | immortal colossus
+army Skytoss | voidray carrier | stalker tempest | zealot

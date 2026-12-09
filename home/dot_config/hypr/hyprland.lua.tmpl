@@ -125,6 +125,10 @@ hl.bind(win .. " + L",         hl.dsp.exec_cmd("loginctl lock-session"))
 key(mod .. " + SHIFT + E",     hl.dsp.exec_cmd(bin .. "hypr-exit"),  "Log out (press twice)")
 key("Print",                   hl.dsp.exec_cmd(bin .. "screenshot"), "Screenshot a region to the clipboard")
 key("SHIFT + Print",           hl.dsp.exec_cmd(bin .. "screenshot save"), "Screenshot, also saved to Pictures")
+-- StarCraft II: a random opponent's race, once you've seen it.
+key(mod .. " + CTRL + Z",      hl.dsp.exec_cmd("qs ipc call sc2 race zerg"),    "SC2: random opponent is Zerg (T Terran, P Protoss)")
+hl.bind(mod .. " + CTRL + T",  hl.dsp.exec_cmd("qs ipc call sc2 race terran"))
+hl.bind(mod .. " + CTRL + P",  hl.dsp.exec_cmd("qs ipc call sc2 race protoss"))
 
 -- Animations: quick and springy.
 hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1}, {0.32, 1} } })

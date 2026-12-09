@@ -1,0 +1,221 @@
+pragma Singleton
+import Quickshell
+import Quickshell.Io
+import QtQuick
+import qs
+
+// StarCraft II: the game clock and matchup from the client's own API
+// (localhost:6119/game, polled while SC2 is open), and the matchup's
+// checkpoints from ~/.local/share/sc2/checkpoints/<matchup>.txt (../README.md),
+// re-read at the start of each game.
+Singleton {
+    id: sc2
+    // Your in-game name, to tell you from the opponent in a ZvP: machine-only
+    // data (.chezmoi.toml.tmpl), or else learnt from a game against the AI.
+    // Without either, you are the Zerg or Protoss player.
+    readonly property string configured: {{ dig "sc2" "name" "" . | quote }}
+    property string learnt: ""
+    readonly property string me: configured || learnt
+    FileView {
+        id: meFile
+        path: `${Quickshell.env("HOME")}/.local/state/sc2/me`
+        blockLoading: true
+        onLoaded: sc2.learnt = text().trim()
+    }
+
+    readonly property var window: Hypr.clients.find(c => /^steam_app_\d+$/.test(c.class) && c.title === "StarCraft II") || null
+    readonly property bool onScreen: window !== null && window.workspace.id === Hypr.active
+
+    property bool inGame: false
+    property string matchup: ""   // "zvt"
+    readonly property string workers: matchup[0] === "p" ? "probes" : "drones"
+    property real clock: 0        // game seconds, between polls too
+    property real polled: -1
+    property real polledAt: 0
+    property bool ticking: false  // false while the game is paused
+    property int startedAt: 0     // when this game started (epoch seconds)
+    // The last game graded against the pro targets (../report.py), shown until the next starts.
+    property var report: null
+    Process {
+        id: grade
+        // The newest replay written since the game started (up to a minute to appear).
+        command: ["sh", "-c", 'for i in $(seq 20); do
+                r=$(ls -t "$HOME"/.local/share/Steam/steamapps/compatdata/*/pfx/drive_c/users/steamuser/Documents/"StarCraft II"/Accounts/*/*/Replays/Multiplayer/*.SC2Replay 2>/dev/null | head -1)
+                [ -n "$r" ] && [ $(stat -c %Y "$r") -ge "$1" ] && exec "$HOME/.local/share/sc2/venv/bin/python" -I "$HOME/.local/share/sc2/report.py" "$r" "$2" "$3"
+                sleep 3
+            done', "sh", String(sc2.startedAt), sc2.me, JSON.stringify(sc2.macro)]
+        stdout: StdioCollector { onStreamFinished: { try { sc2.report = JSON.parse(text) } catch (e) { return } sc2.setFocus() } }
+    }
+    // The one thing to work on next game: drones or army, whichever the last
+    // game was furthest below target on. Kept across games and restarts.
+    property string focus: ""
+    FileView {
+        id: focusFile
+        path: `${Quickshell.env("HOME")}/.local/state/sc2/focus`
+        blockLoading: true
+        onLoaded: sc2.focus = text().trim()
+    }
+    function focusOf(r) {
+        const rows = r ? r.rows.filter(x => x.what === "drones" || x.what === "army") : [];
+        return rows.length ? rows.reduce((a, b) => b.have / b.want < a.have / a.want ? b : a) : null;
+    }
+    function setFocus() {
+        const f = focusOf(report);
+        if (!f) return;
+        focus = (f.what === "army" ? "army supply" : f.what) + " " + f.want + " by " + f.time;
+        Quickshell.execDetached(["sh", "-c", 'mkdir -p "${1%/*}" && printf "%s\\n" "$2" > "$1"', "sh", focusFile.path, focus]);
+    }
+
+    // ── The game ────────────────────────────────────────────────────────────
+    Timer {
+        interval: 1000; repeat: true; triggeredOnStart: true
+        running: sc2.window !== null
+        onTriggered: {
+            const x = new XMLHttpRequest();
+            x.onreadystatechange = () => {
+                if (x.readyState !== XMLHttpRequest.DONE) return;
+                let g = null;
+                try { if (x.status === 200) g = JSON.parse(x.responseText) } catch (e) {}
+                sc2.update(g);
+            };
+            x.open("GET", "http://localhost:6119/game");
+            x.send();
+        }
+        onRunningChanged: if (!running) sc2.inGame = false
+    }
+    // A finished game stays in the API with its results until the next starts.
+    function update(g) {
+        // 1v1 only: team games and arcade maps with more players have no matchup to
+        // follow. Not when you're watching: your name isn't among the players.
+        const live = g && !g.isReplay && g.players && g.players.length === 2 &&
+            (!me || g.players.some(p => p.name === me)) &&
+            g.players.every(p => p.result === "Undecided");
+        if (!live) {
+            // Someone else's game (watching, team, arcade) is running: last game's report goes.
+            if (g && !g.isReplay && g.players && g.players.every(p => p.result === "Undecided")) report = null;
+            // A game just ended (results in): grade its replay once it's written.
+            if (inGame && g && !g.isReplay && g.players && g.players.length === 2 && (!me || g.players.some(p => p.name === me))) grade.running = true;
+            inGame = false; polled = -1; return;
+        }
+        if (!inGame || g.displayTime < polled - 1) start(g.players);
+        // Races can still read "random" at the start: follow the API until they settle.
+        else if (pick(g.players) !== matchup) { matchup = pick(g.players); load.running = true; }
+        ticking = g.displayTime !== polled;
+        polled = g.displayTime;
+        polledAt = Date.now();
+        inGame = true;
+    }
+    function start(players) {
+        const humans = players.filter(p => p.type !== "computer");
+        if (humans.length === 1 && humans[0].name !== learnt) {
+            learnt = humans[0].name;
+            Quickshell.execDetached(["sh", "-c", 'mkdir -p "${1%/*}" && printf "%s\\n" "$2" > "$1"', "sh", meFile.path, learnt]);
+        }
+        told = "";
+        matchup = pick(players);
+        startedAt = Math.floor(Date.now() / 1000);
+        report = null;
+        load.running = true;
+    }
+    // "zvt": you, then the opponent.
+    function pick(players) {
+        const race = p => (p.race || "r")[0].toLowerCase(); // Terr, Zerg, Prot, random
+        const humans = players.filter(p => p.type !== "computer");
+        let self = humans.length === 1 ? humans[0] : players.find(p => me && p.name === me);
+        if (!self) {
+            const zp = players.filter(p => /^[zp]$/.test(race(p)));
+            self = zp.length === 1 ? zp[0] : players[0];
+        }
+        const them = race(players.find(p => p !== self));
+        return race(self) + "v" + (them === "r" && told ? told : them);
+    }
+    // A random opponent stays "random" in the API: once you see their race, say it with
+    // `qs ipc call sc2 race zerg` (Super+Ctrl+Z/T/P in Hyprland).
+    property string told: ""
+    IpcHandler {
+        target: "sc2"
+        function race(r: string): void {
+            sc2.told = (r || "r")[0].toLowerCase();
+            if (sc2.inGame && sc2.matchup && sc2.matchup[2] === "r") { sc2.matchup = sc2.matchup.slice(0, 2) + sc2.told; load.running = true; }
+        }
+    }
+    Timer {
+        interval: 100; repeat: true
+        running: sc2.inGame
+        onTriggered: sc2.clock = sc2.polled + (sc2.ticking ? Math.min(1.5, (Date.now() - sc2.polledAt) / 1000) : 0)
+    }
+    function time(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0") }
+
+    // ── The checkpoints ─────────────────────────────────────────────────────
+    property string title: ""
+    property var phases: []   // { t, name, goals }, by time
+    property var checks: []   // { t, time, kind, text, then, branches }, by time
+    property var counters: [] // { name, them: [icons], good: [icons], bad: [icons], army }
+    property var macro: []    // pro targets: { t, time, drones, army, queens, bases }
+    property var dos: []      // what to do, in order: { t, time, supply (drones), icon, label }
+    property var ifs: []      // if you see: { t, time, standing, icon, what, then }
+    readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
+    Process {
+        id: load
+        // The style from sc2-style (macro or roach), when the matchup has a file for it.
+        command: ["sh", "-c", 'd="$HOME/.local/share/sc2/checkpoints"; s=$(cat "$HOME/.local/state/sc2/style" 2>/dev/null)
+            if [ -n "$s" ] && [ -f "$d/$1-$s.txt" ]; then cat "$d/$1-$s.txt"; else cat "$d/$1.txt"; fi 2>/dev/null', "sh", sc2.matchup]
+        stdout: StdioCollector { onStreamFinished: sc2.parse(text) }
+    }
+    // See ../README.md for the format.
+    function parse(s) {
+        let title = "", phases = [], checks = [], counters = [], macro = [], dos = [], ifs = [];
+        for (const l of s.split("\n")) {
+            let m;
+            if ((m = l.match(/^title:\s*(.*)$/))) title = m[1];
+            else if ((m = l.match(/^phase\s+(\d+):(\d\d)\s+(.*)$/))) {
+                const [name, ...goals] = m[3].split(" | ");
+                phases.push({ t: +m[1] * 60 + +m[2], name: name, goals: goals });
+            }
+            // "counter them | good | bad": single units, early. "army Name | them | good | bad": compositions, later.
+            else if ((m = l.match(/^(counter|army)\s+(.*)$/))) {
+                const parts = m[2].split("|").map(x => x.trim());
+                const name = m[1] === "army" ? parts.shift() : "";
+                const [them, good, bad] = parts.map(x => (x || "").split(/\s+/).filter(Boolean));
+                counters.push({ name: name, them: them || [], good: good || [], bad: bad || [], army: m[1] === "army" });
+            }
+            else if ((m = l.match(/^macro\s+(\d+):(\d\d)\s+(.*)$/))) {
+                const v = {};
+                const kv = m[3].split(/\s+/);
+                for (let i = 0; i + 1 < kv.length; i += 2) v[kv[i]] = +kv[i + 1];
+                macro.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], drones: v.drones, army: v.army, queens: v.queens, bases: v.bases });
+            }
+            // "do m:ss [@supply] icon Label", "if m:ss icon What | then".
+            else if ((m = l.match(/^do\s+(\d+):(\d\d)\s+(?:@(\d+)\s+)?(\w+)\s+(.*)$/)))
+                dos.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], supply: +(m[3] || 0), icon: m[4], label: m[5] });
+            else if ((m = l.match(/^if\s+(\d+):(\d\d)(\+?)\s+(\w+)\s+(.*)$/))) {
+                // m:ss+ stands from then to the end of the game (things the API can't see, like a bank).
+                const [what, then] = m[5].split("|").map(x => x.trim());
+                ifs.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], standing: m[3] === "+", icon: m[4], what: what, then: then || "" });
+            }
+            else if ((m = l.match(/^(\d+):(\d\d)\s+(eco|scout|read|tech)\s+(.*)$/))) {
+                const [text, then] = m[4].split(" | ");
+                checks.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], kind: m[3], text: text, then: then || "", branches: [] });
+            }
+            // A scout's fork: "- icon Label | their maybe units | your answer | text".
+            else if ((m = l.match(/^\s*-\s+(\w+)\s+(.*)$/)) && checks.length) {
+                const [label, maybe, answer, text] = m[2].split("|").map(x => x.trim());
+                const icons = x => (x || "").split(/\s+/).filter(Boolean);
+                // Answers: options split by "/", e.g. "roach hydra / spire"; "or" marks the gap.
+                const options = (answer || "").split("/").map(icons).filter(o => o.length);
+                checks[checks.length - 1].branches.push({ icon: m[1], label: label, maybe: icons(maybe),
+                    answer: options.reduce((all, o, i) => all.concat(i ? ["or"] : [], o), []), text: text || "" });
+            }
+        }
+        checks.sort((a, b) => a.t - b.t);
+        dos.sort((a, b) => a.t - b.t);
+        ifs.sort((a, b) => a.t - b.t);
+        sc2.title = title;
+        sc2.phases = phases;
+        sc2.checks = checks;
+        sc2.counters = counters;
+        sc2.macro = macro;
+        sc2.dos = dos;
+        sc2.ifs = ifs;
+    }
+}

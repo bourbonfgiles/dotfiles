@@ -1,0 +1,78 @@
+title: PvT · Blink into Robo (pros: 388 games)
+# Targets: the median Platinum 1 Protoss (55 games, 50 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
+macro 3:00 drones 24 bases 2 army 6
+macro 4:00 drones 26 bases 2 army 10
+macro 5:00 drones 32 bases 2 army 16
+macro 6:00 drones 38 bases 2 army 23
+macro 7:00 drones 43 bases 2 army 29
+macro 8:00 drones 49 bases 3 army 33
+phase 0:00 Opening
+phase 2:30 Early game
+phase 4:30 Mid game
+phase 8:00 Late game
+
+# Your build: supply from the pro curve; army steps and scouts by time
+do 0:17 @14 pylon Pylon
+do 0:20 drone Probe: their main
+do 0:37 @16 gateway Gateway
+do 0:46 @17 gas Gas
+do 1:25 @19 core Cyber Core
+do 1:32 @20 nexus Nexus
+do 1:43 @21 pylon Pylon
+do 1:49 @20 gas Gas 2
+do 2:05 @24 warpgate Warp Gate
+do 2:15 adept Adept
+do 2:38 @30 twilight Twilight
+do 2:45 stalker Stalker
+do 2:55 @34 blink Blink
+do 3:05 @37 gateway Gateway 2
+do 3:23 @40 battery Battery
+do 3:33 @41 pylon Pylon
+do 3:40 @42 gateway Gateway 3
+do 3:44 @43 robo Robo
+do 3:45 stalker 2 Stalkers
+do 4:20 @50 gas Gas 3
+do 4:30 stalker 3 Stalkers
+do 4:38 @54 nexus 3rd Nexus
+do 4:45 observer Observer: their base
+do 5:11 @61 charge Charge
+do 5:12 @62 gas Gas 4
+do 5:30 stalker 3 Stalkers
+do 5:53 @72 forge Forge
+do 6:23 @81 robobay Robo Bay
+do 6:33 @84 forge +1 Weapons
+do 6:45 zealot 3 Zealots
+do 7:15 stalker 2 Stalkers
+do 7:30 zealot 6 Zealots
+do 7:43 @104 nexus 4th Nexus
+do 8:00 colossus Colossus
+
+# Scout for: what you might see, and what to do about it
+if 1:45 cc No natural CC | Battery, Stalkers home
+if 2:00 reaper Reaper | Adept or Stalker home
+if 2:30 barracks 3+ Barracks | Battery, Stalkers home
+if 3:00 hellion Hellions | Battery at the mineral line, Adept home
+if 3:30 banshee Banshee | Observer, cannon per mineral line
+if 4:30 medivac Medivac drop | Stalkers home, Battery each base
+if 5:00 cc 3 CCs | Take your 3rd, more Gateways
+if 5:30+ nexus Minerals 500+ | 3 more Gateways
+if 5:30 mine Widow Mines | Observer with the army
+if 5:30 tank Siege Tanks | Immortals, blink onto them
+if 6:00 liberator Liberators | Stalkers, cannons
+if 6:30 ghost Ghosts | Spread Templar, Zealots
+if 7:00 viking Vikings | Hide Colossi, go Templar
+if 8:00 bc Battlecruisers | Stargate, Void Rays
+
+# Counters, shown left of the game
+counter reaper | adept stalker | zealot
+counter hellion | adept stalker battery | zealot
+counter banshee | observer stalker cannon
+counter mine | observer
+counter cyclone | immortal zealot battery
+counter liberator | stalker phoenix
+counter medivac | stalker battery cannon
+army Bio | marine marauder medivac | storm colossus zealot | stalker
+army Bio, tanks | marine tank medivac | disruptor immortal zealot
+army Ghost bio | ghost marine marauder | zealot immortal colossus | ht
+army Mech | tank hellbat thor | immortal tempest | zealot
+army Battlecruisers | bc | voidray stalker | zealot

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# sc2-style [macro|roach]: the StarCraft II panel's plan for the next game.
+# Matchups with a <matchup>-roach.txt use it under roach; the rest stay macro.
+# With no argument, prints the current style.
+set -euo pipefail
+f=${XDG_STATE_HOME:-$HOME/.local/state}/sc2/style
+case ${1:-} in
+  "") cat "$f" 2>/dev/null || echo macro ;;
+  macro|roach) mkdir -p "${f%/*}" && echo "$1" >"$f" && echo "Next game: $1" ;;
+  *) echo "usage: sc2-style [macro|roach]" >&2; exit 1 ;;
+esac
