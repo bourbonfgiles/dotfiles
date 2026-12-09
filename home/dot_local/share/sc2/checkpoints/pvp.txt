@@ -7,9 +7,9 @@ macro 6:00 drones 38 bases 2 army 23
 macro 7:00 drones 43 bases 2 army 29
 macro 8:00 drones 49 bases 3 army 33
 phase 0:00 Opening
-phase 2:30 Early game
-phase 4:30 Mid game
-phase 8:00 Late game
+phase 2:56 Early game
+phase 5:26 Mid game
+phase 9:51 Late game
 
 # Your build: supply from the pro curve; army steps and scouts by time
 do 0:17 @14 pylon Pylon
@@ -20,29 +20,29 @@ do 0:55 @17 gas Gas 2
 do 1:08 @18 gateway Gateway 2
 do 1:24 @19 core Cyber Core
 do 1:35 @21 pylon Pylon
-do 1:50 adept Adept
-do 2:02 @26 warpgate Warp Gate
-do 2:14 @27 pylon Pylon
-do 2:15 stalker Stalker
-do 2:30 sentry Sentry
-do 2:46 @33 nexus Nexus
-do 3:05 @34 battery Battery
-do 3:30 stalker 2 Stalkers
-do 3:34 @39 twilight Twilight
-do 3:44 @41 blink Blink
-do 3:47 @41 robo Robo
-do 4:30 stalker 3 Stalkers
-do 4:35 @50 gateway Gateway 3
-do 4:45 observer Observer: their base
-do 5:00 immortal Immortal
-do 5:23 @60 nexus 3rd Nexus
-do 5:26 @60 gas Gas 3
-do 5:30 stalker 3 Stalkers
-do 5:46 @65 forge Forge
-do 6:30 stalker 3 Stalkers
-do 6:45 immortal Immortal
-do 7:30 stalker 2 Stalkers
-do 8:00 zealot 3 Zealots
+do 2:32 adept Adept
+do 2:30 @26 warpgate Warp Gate
+do 2:19 @25 pylon Pylon
+do 2:32 stalker Stalker
+do 2:56 sentry Sentry
+do 2:52 @29 nexus Nexus
+do 3:30 @34 battery Battery
+do 3:23 stalker 2 Stalkers
+do 4:06 @39 twilight Twilight
+do 4:42 @45 blink Blink
+do 3:58 @38 robo Robo
+do 3:30 stalker 3 Stalkers
+do 4:34 @43 gateway Gateway 3
+do 5:43 observer Observer: their base
+do 5:34 immortal Immortal
+do 6:06 @60 nexus 3rd Nexus
+do 5:26 @52 gas Gas 3
+do 6:48 stalker 3 Stalkers
+do 5:46 @56 forge Forge
+do 8:12 stalker 3 Stalkers
+do 6:19 immortal Immortal
+do 9:16 stalker 2 Stalkers
+do 9:51 zealot 3 Zealots
 
 # Scout for: what you might see, and what to do about it
 if 1:30 gateway 2+ Gates, no gas | Battery, Stalkers home

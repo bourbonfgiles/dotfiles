@@ -12,7 +12,7 @@ replay tools that measured the numbers (their data stays local, not in Git).
 ```text
 title: ZvP
 phase 2:30 Early game                  # a phase, named over DO NEXT
-do 2:42 @32 hatch 3rd Hatch            # a step: pro time, @supply for your own build, icon, label
+do 2:42 @32 hatch 3rd Hatch            # a step: ladder time, @supply for your own build, icon, label
 do 4:00 scout Lings: 3rd               # no @: a time (scouts, army)
 if 4:00 shrine Dark Shrine | Spores    # if you see: time it's likely, icon, what | do this
 if 5:30+ hatch Minerals 500+ | Macro Hatch   # m:ss+: stays up to the end (the API can't see your bank)
@@ -22,15 +22,22 @@ The right side is all cards, read at a glance: DO NEXT (the next 4 steps in one 
 done ones leave), SCOUT FOR (the `if` reads, from 45 s before they're likely to
 2 minutes after; each says what to build or do, never which units: those are left) and NOW (the
 targets), fixed at the bottom. Your own build is by supply, the usual build-order notation
-(the opening's 14 gas trick, 15 overlord, 16 hatch, 18 gas, 17 pool), so it waits for you when you're behind; scouts and army are by time, as attacks are. Labels stay a word or two;
+(the opening's 14 gas trick, 15 overlord, 16 hatch, 18 gas, 17 pool); scouts and army are by time, as attacks are. The panel can't see your supply, so every card shows at its time and leaves 8 s after. Labels stay a word or two;
 nothing is greyed out. Unit answers are the `counter` and `army` lines, shown left of the
 game, never on the right.
 
 Steps come from pro replays (12-worker patches): each building, gas, queen and upgrade at
 its median start, the supply pros had then (to 2:00 their drones, which is their supply; after that
 their drones plus the median non-worker supply, interpolated from each minute's stats), and
-army counts at each minute, and overlords as cards per 30 s window from when pros start them (`research/tools/overlords.py`). Upgrades start at their completion less research time. Macro hatches are hatches pros
-built within 15 cells of another (expansions are 20+ away). Unit stats and research times are
+army counts at each minute. Upgrades start at their completion less research time. Macro hatches are hatches pros
+built within 15 cells of another (expansions are 20+ away).
+
+From 2:00, each card it can measure is at the later of the pros' and ladder players' median
+start in that matchup (`research/tools/verify.py --fix`; Zerg: gas-trick games), then waits
+for its requirements and keeps numbered cards in order (`research/tools/feasible.py`). Its
+@supply is the median ladder supply at that time (`research/tools/supply.py`), one scale
+so supply only rises. Overlords come from when Diamond players start each one
+(`research/tools/overlords.py`). The opener before 2:00 is the pros' build. Unit stats and research times are
 checked against BurnySc2's sc2-techtree data for 5.0.17 (extracted from the game; Liquipedia
 refuses scripted fetches).
 
@@ -38,7 +45,7 @@ The targets (`macro` lines, also what the report card grades) are where you want
 pros: the median Diamond 2 Zerg and Platinum 1 Protoss on ladder, from Spawning Tool's
 Diamond- and Platinum-tagged 5.0.16-17 replays, by each player's MMR (EU season 69 bounds
 from SC2 Pulse: Diamond 2 3573-3987, Platinum 1 3013-3160), at most 3 games a player.
-Build steps stay pro, keyed to your supply.
+Build steps keep the pros' order and supply, at ladder pace.
 
 The Protoss files use the same `do` and `if` lines, keyed to supply the same way.
 

@@ -7,59 +7,57 @@ macro 6:00 drones 44 queens 3 bases 3 army 24
 macro 7:00 drones 51 queens 3 bases 3 army 36
 macro 8:00 drones 56 queens 3 bases 4 army 48
 phase 0:00 Opening
-phase 2:00 Early game
-phase 4:30 Mid game
+phase 2:25 Early game
+phase 5:17 Mid game
 
 # Do, in order: m:ss [@supply] icon Label (your supply, for your own build)
 do 0:16 @14 gas Gas trick
-do 0:18 @15 overlord Overlord
+do 0:22 @15 overlord Overlord
+do 2:04 @22 overlord Overlord
+do 2:52 @31 overlord Overlord
+do 3:22 @37 overlord Overlord
+do 3:47 @42 overlord Overlord
+do 4:14 @47 overlord 2 Overlords
+do 4:49 @56 overlord 3 Overlords
+do 5:47 @70 overlord Overlord
+do 5:59 @73 overlord Overlord
+do 6:09 @75 overlord Overlord
+do 6:25 @79 overlord 4 Overlords
 do 0:46 @16 hatch Natural
 do 0:50 scout Overlord: nat
 do 1:08 @18 gas Gas
 do 1:11 @17 pool Pool
-do 1:30 @19 overlord Overlord
-do 1:48 @20 queen 2 Queens
+do 1:57 @20 queen 2 Queens
 do 2:00 scout Ling: natural
-do 2:11 @28 speed Ling Speed
-do 2:30 @30 overlord Overlord
-do 2:37 @30 hatch 3rd Hatch
-do 2:48 @32 banenest Bane Nest
-do 3:00 ling 2 ling pairs
-do 3:00 @35 overlord Overlord
-do 3:23 @40 queen Queen 3
-do 3:30 @44 overlord Overlord
-do 3:38 @44 roach Roach Warren
+do 2:19 @25 speed Ling Speed
+do 2:45 @30 hatch 3rd Hatch
+do 2:55 @32 banenest Bane Nest
+do 2:48 ling 2 ling pairs
+do 3:00 scout Ling: their main
+do 3:38 @40 queen Queen 3
+do 3:38 @40 roach Roach Warren
 do 3:50 scout Ling: 3rd
-do 4:00 ling 5 ling pairs
-do 4:00 @52 overlord Overlord
-do 4:08 @52 gas Gas 2
-do 4:15 @54 evo Evo
-do 4:30 @62 overlord 2 Overlords
-do 4:48 @64 gas Gas 3
-do 5:00 ling 5 ling pairs
-do 5:00 bane 2 Banes
-do 5:00 roach 3 Roaches
-do 5:00 @71 overlord Overlord
-do 5:12 @71 evo +1 Missile
-do 5:27 @76 gas Gas 4
+do 3:55 ling 5 ling pairs
+do 4:05 @45 gas Gas 2
+do 4:08 @46 evo Evo
+do 4:32 @52 gas Gas 3
+do 4:24 ling 5 ling pairs
+do 4:20 bane 2 Banes
+do 5:02 roach 3 Roaches
+do 5:06 @60 evo +1 Missile
+do 5:13 @62 gas Gas 4
 do 5:30 scout Overseer
-do 5:30 @80 overlord 2 Overlords
-do 5:45 @82 lair Lair
-do 6:00 ling 4 ling pairs
-do 6:00 roach 7 Roaches
-do 6:00 @90 overlord 2 Overlords
-do 6:07 @90 roach Roach Speed
-do 6:17 @94 gas Gas 5
-do 6:30 @101 overlord 2 Overlords
-do 7:00 ling 4 ling pairs
-do 7:00 roach 9 Roaches
-do 7:00 ravager 1 Ravager
-do 7:00 @112 overlord 2 Overlords
-do 7:30 @124 overlord 2 Overlords
-do 8:00 roach 9 Roaches
-do 8:00 ling 3 ling pairs
-do 8:00 ravager 1 Ravager
-do 8:00 @135 overlord 2 Overlords
+do 5:56 @72 lair Lair
+do 4:45 ling 4 ling pairs
+do 5:35 roach 7 Roaches
+do 6:53 @87 roach Roach Speed
+do 6:15 @77 gas Gas 5
+do 5:12 ling 4 ling pairs
+do 6:39 roach 9 Roaches
+do 6:51 ravager 1 Ravager
+do 7:16 roach 9 Roaches
+do 5:24 ling 3 ling pairs
+do 7:35 ravager 1 Ravager
 # If you see: m:ss icon What | do this
 if 0:50 hatch Hatch first | Drone hard
 if 1:00 pool Pool first | Queens, no 3rd hatch yet
@@ -67,8 +65,10 @@ if 1:40 ling Their lings out | Spine, queens front
 if 2:00 banenest Early Bane Nest | Spine, queens wall
 if 2:00 lair Lair before 3:00 | Spore per base by 4:30
 if 2:30 roach Early Roach Warren | Spine, Roach Warren
+if 3:15 lair Nydus Network or early Lair | Spine + queens in main; lings hit their main
 if 3:50 hatch No 3rd hatch | Spine, stop drones
 if 5:30 spire Spire | Spore per base
+if 3:00+ overlord 6 supply from your cap | Overlord now; 2 at a time from 5:00
 if 5:30+ hatch Minerals 500+, no larvae | Macro Hatch at home
 if 6:00 hydra Hydra Den | Evo upgrades, your own Hydra Den
 if 6:00 lurker Lurker Den | Overseer with your army

@@ -7,9 +7,9 @@ macro 6:00 drones 38 bases 2 army 23
 macro 7:00 drones 43 bases 2 army 29
 macro 8:00 drones 49 bases 3 army 33
 phase 0:00 Opening
-phase 2:30 Early game
-phase 4:30 Mid game
-phase 8:00 Late game
+phase 2:56 Early game
+phase 5:26 Mid game
+phase 9:51 Late game
 
 # Your build: supply from the pro curve; army steps and scouts by time
 do 0:17 @14 pylon Pylon
@@ -20,32 +20,32 @@ do 1:25 @19 core Cyber Core
 do 1:32 @20 nexus Nexus
 do 1:43 @21 pylon Pylon
 do 1:49 @20 gas Gas 2
-do 2:05 @24 warpgate Warp Gate
-do 2:15 adept Adept
-do 2:38 @30 twilight Twilight
-do 2:45 stalker Stalker
-do 2:55 @34 blink Blink
-do 3:05 @37 gateway Gateway 2
-do 3:23 @40 battery Battery
-do 3:33 @41 pylon Pylon
-do 3:40 @42 gateway Gateway 3
-do 3:44 @43 robo Robo
-do 3:45 stalker 2 Stalkers
-do 4:20 @50 gas Gas 3
-do 4:30 stalker 3 Stalkers
-do 4:38 @54 nexus 3rd Nexus
-do 4:45 observer Observer: their base
-do 5:11 @61 charge Charge
-do 5:12 @62 gas Gas 4
-do 5:30 stalker 3 Stalkers
-do 5:53 @72 forge Forge
-do 6:23 @81 robobay Robo Bay
-do 6:33 @84 forge +1 Weapons
-do 6:45 zealot 3 Zealots
-do 7:15 stalker 2 Stalkers
-do 7:30 zealot 6 Zealots
-do 7:43 @104 nexus 4th Nexus
-do 8:00 colossus Colossus
+do 2:15 @24 warpgate Warp Gate
+do 2:32 adept Adept
+do 3:00 @30 twilight Twilight
+do 2:43 stalker Stalker
+do 3:36 @35 blink Blink
+do 3:05 @31 gateway Gateway 2
+do 3:53 @37 battery Battery
+do 3:33 @34 pylon Pylon
+do 3:57 @38 gateway Gateway 3
+do 4:12 @40 robo Robo
+do 3:41 stalker 2 Stalkers
+do 4:42 @45 gas Gas 3
+do 5:26 stalker 3 Stalkers
+do 5:34 @54 nexus 3rd Nexus
+do 5:43 observer Observer: their base
+do 5:56 @58 charge Charge
+do 5:13 @50 gas Gas 4
+do 6:48 stalker 3 Stalkers
+do 5:52 @57 forge Forge
+do 6:36 @65 robobay Robo Bay
+do 6:34 @65 forge +1 Weapons
+do 8:27 zealot 3 Zealots
+do 8:58 stalker 2 Stalkers
+do 9:16 zealot 6 Zealots
+do 8:49 @93 nexus 4th Nexus
+do 7:40 colossus Colossus
 
 # Scout for: what you might see, and what to do about it
 if 1:45 cc No natural CC | Battery, Stalkers home

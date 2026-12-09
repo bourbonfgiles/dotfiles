@@ -7,52 +7,52 @@ macro 6:00 drones 38 bases 2 army 23
 macro 7:00 drones 43 bases 2 army 29
 macro 8:00 drones 49 bases 3 army 33
 phase 0:00 Opening
-phase 2:30 Early game
-phase 4:30 Mid game
-phase 8:00 Late game
+phase 2:56 Early game
+phase 5:26 Mid game
+phase 9:51 Late game
 
 # Your build: supply from the pro curve; army steps and scouts by time
-do 0:17 @14 pylon Pylon
+do 0:20 @14 pylon Pylon
 do 0:20 drone Probe: their natural
-do 0:37 @16 gateway Gateway
+do 0:41 @16 gateway Gateway
 do 0:46 @17 gas Gas
 do 1:26 @20 nexus Nexus
 do 1:35 @20 core Cyber Core
 do 1:44 @21 gas Gas 2
 do 1:52 @20 pylon Pylon
-do 2:19 @27 stargate Stargate
-do 2:28 @29 warpgate Warp Gate
-do 2:35 adept Adept
-do 3:05 oracle Oracle: drones
-do 3:13 @41 pylon Pylon
-do 3:32 @44 gateway Gateway 2
-do 3:45 oracle Oracle 2
-do 3:51 @48 nexus 3rd Nexus
-do 4:00 oracle Oracle: their bases
-do 4:10 @52 gas Gas 3
-do 4:11 @52 twilight Twilight
-do 4:18 @54 gas Gas 4
-do 4:30 adept 3 Adepts
-do 4:31 @57 gateway Gateway 3
-do 4:45 @60 forge Forge
-do 4:59 @63 blink Blink
-do 5:17 @69 battery Battery
-do 5:20 @70 forge +1 Weapons
-do 5:32 @74 robo Robo
-do 5:45 stalker 3 Stalkers
-do 6:02 @84 archives Templar Archives
-do 6:10 @87 gas Gas 5
-do 6:12 @87 gas Gas 6
-do 6:30 observer Observer: main
-do 6:34 @94 charge Charge
-do 6:45 stalker 4 Stalkers
-do 6:46 @97 storm Storm
-do 6:52 @99 cannon Cannon per base
-do 7:00 zealot 2 Zealots
-do 7:30 @110 nexus 4th Nexus
-do 7:30 ht 2 High Templar
-do 7:45 stalker 4 Stalkers
-do 8:00 zealot 3 Zealots
+do 2:38 @27 stargate Stargate
+do 2:30 @26 warpgate Warp Gate
+do 2:45 adept Adept
+do 4:26 oracle Oracle: drones
+do 3:13 @32 pylon Pylon
+do 3:32 @34 gateway Gateway 2
+do 4:35 oracle Oracle 2
+do 5:03 @48 nexus 3rd Nexus
+do 4:51 oracle Oracle: their bases
+do 4:41 @44 gas Gas 3
+do 4:11 @40 twilight Twilight
+do 5:17 @51 gas Gas 4
+do 4:00 adept 3 Adepts
+do 4:31 @43 gateway Gateway 3
+do 4:45 @45 forge Forge
+do 4:59 @47 blink Blink
+do 5:17 @51 battery Battery
+do 5:27 @53 forge +1 Weapons
+do 5:31 @53 robo Robo
+do 7:11 stalker 3 Stalkers
+do 8:15 @84 archives Templar Archives
+do 6:10 @61 gas Gas 5
+do 6:16 @62 gas Gas 6
+do 8:13 observer Observer: main
+do 6:34 @65 charge Charge
+do 8:27 stalker 4 Stalkers
+do 6:47 @67 storm Storm
+do 9:16 @99 cannon Cannon per base
+do 8:43 zealot 2 Zealots
+do 7:31 @75 nexus 4th Nexus
+do 9:16 ht 2 High Templar
+do 9:33 stalker 4 Stalkers
+do 9:51 zealot 3 Zealots
 
 # Scout for: what you might see, and what to do about it
 if 1:30 pool Pool first | Wall the natural, Battery
