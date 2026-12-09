@@ -170,10 +170,9 @@ key(mod .. " + grave", hl.dsp.workspace.toggle_special("dropdown"), "Terminals (
 popout("zen",      mod .. " + B", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)")
 popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
 popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
--- ONLYOFFICE opens each document in its own window (Settings, Open file: in a
--- new window), so they split side by side here instead of stacking.
-popout("office",   mod .. " + O", "ONLYOFFICE",          "flatpak run org.onlyoffice.desktopeditors", "ONLYOFFICE", "dwindle")
-hl.window_rule({ -- however it was opened (Files, a link), so documents always pair up there
+-- ONLYOFFICE: one window, documents as tabs (Settings, Open file: in a tab).
+popout("office",   mod .. " + O", "ONLYOFFICE",          "flatpak run org.onlyoffice.desktopeditors", "ONLYOFFICE")
+hl.window_rule({ -- however it was opened (Files, a link), it lands in the office popout
     name      = "office-popout",
     match     = { class = "^ONLYOFFICE$" },
     workspace = "special:office",
