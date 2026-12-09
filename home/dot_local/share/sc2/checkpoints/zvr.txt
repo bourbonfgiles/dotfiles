@@ -1,0 +1,14 @@
+title: Zv Random
+# Targets: the median Diamond 2 Zerg (37 games, 33 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
+macro 3:00 drones 23 queens 1 bases 2 army 8
+macro 4:00 drones 30 queens 2 bases 3 army 11
+macro 5:00 drones 37 queens 3 bases 3 army 15
+macro 6:00 drones 44 queens 4 bases 3 army 24
+macro 7:00 drones 51 queens 5 bases 3 army 36
+macro 8:00 drones 56 queens 5 bases 4 army 48
+phase 0:00 Opening
+1:00 scout Drone and overlord: their race?
+1:30 read Terran | watch for a Reaper
+1:30 read Protoss | overlord at your natural
+1:30 read Zerg | lings by 1:40 = 12 pool
+2:00 eco Drones 20, queens 2

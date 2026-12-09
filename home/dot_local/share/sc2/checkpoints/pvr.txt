@@ -1,0 +1,14 @@
+title: Pv Random
+# Targets: the median Platinum 1 Protoss (55 games, 50 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
+macro 3:00 drones 24 bases 2 army 6
+macro 4:00 drones 26 bases 2 army 10
+macro 5:00 drones 32 bases 2 army 16
+macro 6:00 drones 38 bases 2 army 23
+macro 7:00 drones 43 bases 2 army 29
+macro 8:00 drones 49 bases 3 army 33
+phase 0:00 Opening
+0:40 scout Probe: their race?
+1:30 read Terran | Reaper at 2:00
+1:30 read Zerg | early lings = wall
+1:30 read Protoss | no Gateway = proxy
+2:00 eco Probes 21
