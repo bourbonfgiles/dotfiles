@@ -7,6 +7,7 @@ macro 6:00 drones 44 queens 4 bases 3 army 24
 macro 7:00 drones 51 queens 5 bases 3 army 36
 macro 8:00 drones 56 queens 5 bases 4 army 48
 phase 0:00 Opening
+0:25 scout Drone: stand on your nat spot
 1:00 scout Drone and overlord: their race?
 1:30 read Terran | watch for a Reaper
 1:30 read Protoss | overlord at your natural

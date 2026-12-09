@@ -1,81 +1,83 @@
 title: ZvP · macro (5 pros: 99 games)
-# Targets: the median Diamond 2 Zerg (37 games, 33 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
-macro 3:00 drones 23 queens 1 bases 2 army 8
-macro 4:00 drones 30 queens 2 bases 3 army 11
-macro 5:00 drones 37 queens 3 bases 3 army 15
-macro 6:00 drones 44 queens 4 bases 3 army 24
-macro 7:00 drones 51 queens 5 bases 3 army 36
-macro 8:00 drones 56 queens 5 bases 4 army 48
+# Targets: the median Diamond 2 Zerg (37 games, 33 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player); queens follow the queen cards (born 36 s after each card): Diamond 2 makes too few
+macro 3:00 drones 23 queens 2 bases 2 army 8
+macro 4:00 drones 30 queens 3 bases 3 army 11
+macro 5:00 drones 37 queens 5 bases 3 army 15
+macro 6:00 drones 44 queens 5 bases 3 army 24
+macro 7:00 drones 51 queens 6 bases 3 army 36
+macro 8:00 drones 56 queens 6 bases 4 army 48
 phase 0:00 Opening
-phase 2:30 Early game
-phase 5:00 Mid game
-phase 8:00 Late game
+phase 2:50 Early game
+phase 5:56 Mid game
+phase 11:07 Late game
 
 # Do, in order: m:ss [@supply] icon Label (your supply, for your own build)
 do 0:16 @14 gas Gas trick
-do 0:18 @15 overlord Overlord
+do 0:23 @15 overlord Overlord
+do 2:04 @22 overlord Overlord
+do 2:58 @33 overlord Overlord
+do 3:19 @36 overlord Overlord
+do 3:58 @44 overlord Overlord
+do 4:30 @51 overlord 2 Overlords
+do 5:07 @60 overlord 2 Overlords
+do 5:44 @69 overlord Overlord
+do 6:04 @74 overlord Overlord
+do 6:33 @82 overlord Overlord
+do 6:35 @82 overlord 4 Overlords
+do 7:12 @92 overlord Overlord
+do 0:25 drone Drone to nat spot
 do 0:46 @16 hatch Natural
+do 0:50 scout Overlord: their nat
 do 1:08 @18 gas Gas
 do 1:11 @17 pool Pool
-do 1:30 @19 overlord Overlord
 do 1:58 @20 queen 2 Queens
-do 2:00 ling 1 ling pair
-do 2:14 @27 speed Ling Speed
-do 2:20 @29 drone Off gas
+do 2:25 ling 1 ling pair
+do 2:30 @27 speed Ling Speed
+do 2:40 @29 drone Off gas
 do 2:30 scout Ling: natural
-do 2:30 @30 overlord Overlord
-do 2:42 @32 hatch 3rd Hatch
-do 2:45 @33 queen Queen 3
-do 3:00 ling 2 ling pairs
-do 3:00 @36 overlord Overlord
-do 3:27 @43 spore Spore/base
-do 3:30 @44 queen Queen 4
-do 3:30 @44 overlord Overlord
-do 3:45 @48 queen Queen 5
+do 2:55 @32 hatch 3rd Hatch
+do 3:00 @33 queen Queen 3
+do 3:16 ling 2 ling pairs
+do 3:55 @43 spore Spore/base
+do 4:00 @44 queen Queen 4
+do 4:17 @48 queen Queen 5
 do 4:00 scout Lings: 3rd
-do 4:00 ling 3 ling pairs
-do 4:00 @53 overlord Overlord
-do 4:30 @62 overlord 2 Overlords
-do 4:34 @65 roach Roach Warren
-do 4:46 @68 gas Gas 2
-do 4:55 @72 evo Evo
-do 5:00 ling 3 ling pairs
-do 5:00 @71 overlord 2 Overlords
-do 5:07 @75 gas Gas 3
-do 5:18 @78 queen Queen 6
-do 5:20 @79 hatch 4th Hatch
-do 5:27 @82 gas Gas 4
-do 5:28 @82 evo +1 Melee
+do 4:37 ling 3 ling pairs
+do 4:36 @53 roach Roach Warren
+do 4:42 @54 gas Gas 2
+do 5:00 @58 evo Evo
+do 5:14 ling 3 ling pairs
+do 5:00 @58 gas Gas 3
+do 5:42 @69 queen Queen 6
+do 5:51 @71 hatch 4th Hatch
+do 5:23 @64 gas Gas 4
+do 5:25 @65 evo +1 Melee
 do 5:30 scout Overseer: main
-do 5:30 drone 60 drones: stop
-do 5:30 @82 overlord 2 Overlords
-do 5:43 @86 lair Lair
-do 5:46 @87 gas Gas 5
-do 6:00 ling 6 ling pairs
-do 6:00 roach 2 Roaches
-do 6:00 @92 overlord 2 Overlords
-do 6:04 @92 gas Gas 6
-do 6:06 @94 roach Roach Speed
-do 6:25 @102 hydra Hydra Den
-do 6:29 @103 evo +1 Missile
-do 6:30 @105 overlord Overlord
-do 7:00 ling 8 ling pairs
-do 7:00 roach 5 Roaches
-do 7:00 hydra 1 Hydra
-do 7:00 @118 overlord 2 Overlords
-do 7:09 @121 infestor Infest. Pit
+do 6:35 drone 60 drones: stop
+do 5:43 @69 lair Lair
+do 6:54 @87 gas Gas 5
+do 6:18 ling 6 ling pairs
+do 5:58 roach 2 Roaches
+do 6:54 @87 gas Gas 6
+do 6:40 @83 roach Roach Speed
+do 6:40 @83 hydra Hydra Den
+do 6:29 @80 evo +1 Missile
+do 7:15 ling 8 ling pairs
+do 6:12 roach 5 Roaches
+do 7:29 hydra 1 Hydra
+do 7:19 @94 infestor Infest. Pit
 do 7:30 scout Lings: 4th
-do 7:30 @132 overlord 2 Overlords
-do 8:00 ling 8 ling pairs
-do 8:00 roach 5 Roaches
-do 8:00 hydra 3 Hydras
-do 8:00 @145 overlord 2 Overlords
+do 7:30 ling 8 ling pairs
+do 6:42 roach 5 Roaches
+do 7:38 hydra 3 Hydras
 do 8:30 scout Overseer
-do 8:43 lurker Lurker Den
-do 9:32 hive Hive
+do 8:33 lurker Lurker Den
+do 9:18 hive Hive
 # If you see: m:ss icon What | do this
-if 1:00 pylon Pylon at natural | 4 drones kill it
+if 1:00 pylon Pylon at natural | 4 drones right-click it (a-move skips buildings)
 if 1:00 forge Forge first | Scout for cannons, keep droning
+if 1:10 pylon Probe parked on the spot | Pool + gas now, roaches; hatch once it moves
+if 1:20 cannon Cannon at your natural | Cancel the hatch before it dies
 if 2:00 nexus No natural Nexus | Spine, drones to 30
 if 2:30 gateway 3+ Gateways | Spines, drones to 35
 if 2:30 stargate Stargate | Queens home, spores 3:30
@@ -87,7 +89,9 @@ if 4:00 nexus Early 3rd Nexus | Drone to 66, 4th hatch
 if 4:30 adept Glaive Adepts, 8+ | Warren now, 2 spines a base
 if 4:30 oracle 1-2 air units | 1 spore per base only
 if 4:30 robobay Robo Bay | Spire now
+if 3:00+ overlord 6 supply from your cap | Overlord now; 2 at a time from 5:00
 if 5:30+ hatch Minerals 500+, no larvae | Macro Hatch at home
+if 7:00+ gas Gas over 1,000 | Spend: Hydra Den, Infestation Pit, Hive
 if 6:00 beacon Fleet Beacon | Attack now
 if 6:00 stargate 2+ Stargates | Spore per base, Hydra Den
 if 6:00 shrine Dark Shrine | Overseer with your army
@@ -103,7 +107,7 @@ counter zealot | queen spine roach
 counter stalker | ling roach | muta
 counter sentry | ravager
 counter oracle | queen spore
-counter cannon | ling ravager
+counter cannon | drone ravager
 counter voidray | queen spore hydra | corruptor
 counter dt | overseer spore
 
@@ -111,6 +115,6 @@ counter dt | overseer spore
 army Templar Archives | zealot archon ht | roach ravager lurker ultra
 army Robo Facility | immortal | muta ling hydra | roach ultra
 army Robo Bay | colossus disruptor | corruptor muta lurker ling
-army Skytoss | voidray carrier tempest | lurker hydra ling corruptor | roach
+army Skytoss | voidray carrier tempest | hydra corruptor viper | roach ling lurker
 army Gateway | zealot stalker adept | roach ravager ling hydra
 army DTs | dt | overseer spore
