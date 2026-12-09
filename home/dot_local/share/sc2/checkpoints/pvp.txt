@@ -11,7 +11,7 @@ phase 2:30 Early game
 phase 4:30 Mid game
 phase 8:00 Late game
 
-# Your build: probe counts from the pro curve; army steps and scouts by time
+# Your build: supply from the pro curve; army steps and scouts by time
 do 0:17 @14 pylon Pylon
 do 0:30 drone Probe: their main
 do 0:37 @16 gateway Gateway
@@ -21,24 +21,24 @@ do 1:08 @18 gateway Gateway 2
 do 1:24 @19 core Cyber Core
 do 1:35 @21 pylon Pylon
 do 1:50 adept Adept
-do 2:02 @23 warpgate Warp Gate
-do 2:14 @23 pylon Pylon
+do 2:02 @26 warpgate Warp Gate
+do 2:14 @27 pylon Pylon
 do 2:15 stalker Stalker
 do 2:30 sentry Sentry
-do 2:46 @25 nexus Nexus
-do 3:05 @25 battery Battery
+do 2:46 @33 nexus Nexus
+do 3:05 @34 battery Battery
 do 3:30 stalker 2 Stalkers
-do 3:34 @27 twilight Twilight
-do 3:44 @28 blink Blink
-do 3:47 @28 robo Robo
+do 3:34 @39 twilight Twilight
+do 3:44 @41 blink Blink
+do 3:47 @41 robo Robo
 do 4:30 stalker 3 Stalkers
-do 4:35 @32 gateway Gateway 3
+do 4:35 @50 gateway Gateway 3
 do 4:45 observer Observer: their base
 do 5:00 immortal Immortal
-do 5:23 @37 nexus 3rd Nexus
-do 5:26 @37 gas Gas 3
+do 5:23 @60 nexus 3rd Nexus
+do 5:26 @60 gas Gas 3
 do 5:30 stalker 3 Stalkers
-do 5:46 @39 forge Forge
+do 5:46 @65 forge Forge
 do 6:30 stalker 3 Stalkers
 do 6:45 immortal Immortal
 do 7:30 stalker 2 Stalkers
@@ -52,7 +52,7 @@ if 3:00 twilight Twilight | Blink coming: Battery, Observer
 if 3:30 shrine Dark Shrine | Observer, cannon at home
 if 3:30 nexus No Nexus by 3:30 | 2 Batteries, hold the ramp
 if 4:00 gateway 4+ Gates, one base | 2 Batteries, Immortal, hold
-if 5:30 nexus Minerals 500+ | 3 more Gateways
+if 5:30+ nexus Minerals 500+ | 3 more Gateways
 if 6:00 robobay Robo Bay | Immortals, Stalkers to chase
 if 6:00 archives Templar Archives | Observer, Immortals
 

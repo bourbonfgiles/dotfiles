@@ -1,9 +1,10 @@
 import Quickshell
 import QtQuick
+import qs
 import QtQuick.Shapes
 
 // A StarCraft II icon: the game's own button art when it has been extracted
-// from the local install into ~/.cache/sc2/icons (sc2/README.md; never in
+// from the local install into ~/.cache/sc2/icons (../README.md; never in
 // this repo), else a silhouette drawn here on a 24 px grid. The checkpoint
 // kinds (eco, scout, read, tech, done) are always drawn.
 Item {

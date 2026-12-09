@@ -19,7 +19,7 @@
 .local/bin/hypr-snap
 .local/bin/calendar-events
 .config/quickshell
-.config/sc2
+.local/share/sc2
 .local/bin/screenshot
 .config/systemd
 .local/bin/volume

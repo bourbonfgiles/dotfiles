@@ -2,10 +2,11 @@ pragma Singleton
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import qs
 
 // StarCraft II: the game clock and matchup from the client's own API
 // (localhost:6119/game, polled while SC2 is open), and the matchup's
-// checkpoints from ~/.config/sc2/checkpoints/<matchup>.txt (sc2/README.md),
+// checkpoints from ~/.local/share/sc2/checkpoints/<matchup>.txt (../README.md),
 // re-read at the start of each game.
 Singleton {
     id: sc2
@@ -33,14 +34,14 @@ Singleton {
     property real polledAt: 0
     property bool ticking: false  // false while the game is paused
     property int startedAt: 0     // when this game started (epoch seconds)
-    // The last game graded against the pro targets (sc2/report.py), shown until the next starts.
+    // The last game graded against the pro targets (../report.py), shown until the next starts.
     property var report: null
     Process {
         id: grade
         // The newest replay written since the game started (up to a minute to appear).
         command: ["sh", "-c", 'for i in $(seq 20); do
                 r=$(ls -t "$HOME"/.local/share/Steam/steamapps/compatdata/*/pfx/drive_c/users/steamuser/Documents/"StarCraft II"/Accounts/*/*/Replays/Multiplayer/*.SC2Replay 2>/dev/null | head -1)
-                [ -n "$r" ] && [ $(stat -c %Y "$r") -ge "$1" ] && exec "$HOME/.local/share/sc2/venv/bin/python" -I "$HOME/.config/sc2/report.py" "$r" "$2" "$3"
+                [ -n "$r" ] && [ $(stat -c %Y "$r") -ge "$1" ] && exec "$HOME/.local/share/sc2/venv/bin/python" -I "$HOME/.local/share/sc2/report.py" "$r" "$2" "$3"
                 sleep 3
             done', "sh", String(sc2.startedAt), sc2.me, JSON.stringify(sc2.macro)]
         stdout: StdioCollector { onStreamFinished: { try { sc2.report = JSON.parse(text) } catch (e) { return } sc2.setFocus() } }
@@ -152,16 +153,16 @@ Singleton {
     property var counters: [] // { name, them: [icons], good: [icons], bad: [icons], army }
     property var macro: []    // pro targets: { t, time, drones, army, queens, bases }
     property var dos: []      // what to do, in order: { t, time, supply (drones), icon, label }
-    property var ifs: []      // if you see: { t, time, icon, what, then }
+    property var ifs: []      // if you see: { t, time, standing, icon, what, then }
     readonly property int phaseIndex: { let i = -1; phases.forEach((x, j) => { if (x.t <= clock) i = j }); return i }
     Process {
         id: load
         // The style from sc2-style (macro or roach), when the matchup has a file for it.
-        command: ["sh", "-c", 'd="$HOME/.config/sc2/checkpoints"; s=$(cat "$HOME/.local/state/sc2/style" 2>/dev/null)
+        command: ["sh", "-c", 'd="$HOME/.local/share/sc2/checkpoints"; s=$(cat "$HOME/.local/state/sc2/style" 2>/dev/null)
             if [ -n "$s" ] && [ -f "$d/$1-$s.txt" ]; then cat "$d/$1-$s.txt"; else cat "$d/$1.txt"; fi 2>/dev/null', "sh", sc2.matchup]
         stdout: StdioCollector { onStreamFinished: sc2.parse(text) }
     }
-    // See sc2/README.md for the format.
+    // See ../README.md for the format.
     function parse(s) {
         let title = "", phases = [], checks = [], counters = [], macro = [], dos = [], ifs = [];
         for (const l of s.split("\n")) {
@@ -187,9 +188,10 @@ Singleton {
             // "do m:ss [@supply] icon Label", "if m:ss icon What | then".
             else if ((m = l.match(/^do\s+(\d+):(\d\d)\s+(?:@(\d+)\s+)?(\w+)\s+(.*)$/)))
                 dos.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], supply: +(m[3] || 0), icon: m[4], label: m[5] });
-            else if ((m = l.match(/^if\s+(\d+):(\d\d)\s+(\w+)\s+(.*)$/))) {
-                const [what, then] = m[4].split("|").map(x => x.trim());
-                ifs.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], icon: m[3], what: what, then: then || "" });
+            else if ((m = l.match(/^if\s+(\d+):(\d\d)(\+?)\s+(\w+)\s+(.*)$/))) {
+                // m:ss+ stands from then to the end of the game (things the API can't see, like a bank).
+                const [what, then] = m[5].split("|").map(x => x.trim());
+                ifs.push({ t: +m[1] * 60 + +m[2], time: m[1] + ":" + m[2], standing: m[3] === "+", icon: m[4], what: what, then: then || "" });
             }
             else if ((m = l.match(/^(\d+):(\d\d)\s+(eco|scout|read|tech)\s+(.*)$/))) {
                 const [text, then] = m[4].split(" | ");

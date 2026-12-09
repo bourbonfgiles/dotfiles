@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
+import qs
 
 // The StarCraft II counters (Sc2.qml), left of the game window, mirroring
 // Checkpoints.qml on the right: anti-cheese (single units) on top, armies

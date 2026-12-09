@@ -1,6 +1,6 @@
 {{- if eq .chezmoi.os "linux" -}}
 #!/bin/sh
-# The StarCraft II report (sc2/report.py) reads replays with Blizzard's
+# The StarCraft II report (~/.local/share/sc2/report.py) reads replays with Blizzard's
 # s2protocol, in its own venv. Latest release; a new game build reads with the
 # nearest older protocol until s2protocol catches up.
 set -eu

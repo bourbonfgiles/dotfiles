@@ -1,10 +1,11 @@
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
+import qs
 
 // The StarCraft II matchup's plan (Sc2.qml), right beside the game window
 // while a game is on screen, all as cards to read at a glance: DO NEXT (the
-// next 8 steps: icon, a word or two, your drone count and the pro time, or a time),
+// next 4 steps: icon, a word or two, your supply and the pro time, or a time),
 // SCOUT FOR (their likely tech, and what to build or do if you see it), then NOW (the
 // targets) fixed at the bottom. Colours: green macro, orange army, purple
 // buildings, aqua your scouting, yellow what to scout for. Nothing is greyed
@@ -44,10 +45,13 @@ PanelWindow {
     readonly property var ifs: Sc2.dos.length ? Sc2.ifs : Sc2.checks.filter(c => c.kind === "read")
         .map(c => ({ t: c.t, time: c.time, icon: iconFor(c), what: c.text, then: c.then }))
     readonly property int next: { const i = dos.findIndex(d => d.t > Sc2.clock); return i < 0 ? dos.length : i }
-    // The next 8 steps; a step just done stays 8 s, ticked.
-    readonly property var upcoming: dos.filter(d => d.t > Sc2.clock - 8).slice(0, 8)
+    // The next 4 steps (more is too much to take in mid-game); a step just done stays 8 s, ticked.
+    readonly property var upcoming: dos.filter(d => d.t > Sc2.clock - 8).slice(0, 4)
     // Reads from 45 s before they're likely to 2 minutes after: you'll see them late.
-    readonly property var watching: ifs.filter(r => Sc2.clock >= r.t - 45 && Sc2.clock <= r.t + 120).slice(-6)
+    // Standing reads stay to the end of the game, after the others.
+    readonly property var standing: ifs.filter(r => r.standing && Sc2.clock >= r.t - 45)
+    readonly property var watching: { const w = ifs.filter(r => !r.standing && Sc2.clock >= r.t - 45 && Sc2.clock <= r.t + 120);
+        return w.slice(Math.max(0, w.length - 6 + standing.length)).concat(standing) }
     readonly property var scoutFor: watching
 
     // A sound as a scout, army step or read comes due, so your eyes can stay on the game.
@@ -129,11 +133,11 @@ PanelWindow {
         // the supply to do it at (your own build) or the time (scouts, army).
         Heading {
             name: "DO NEXT"
-            detail: Sc2.phaseIndex >= 0 && Sc2.phases.length ? Sc2.phases[Sc2.phaseIndex].name.toLowerCase() + "  ·  at your " + Sc2.workers.replace(/s$/, "") + " count, or a time" : "at your " + Sc2.workers.replace(/s$/, "") + " count, or a time"
+            detail: Sc2.phaseIndex >= 0 && Sc2.phases.length ? Sc2.phases[Sc2.phaseIndex].name.toLowerCase() + "  ·  at your supply, or a time" : "at your supply, or a time"
         }
         Grid {
             id: todo
-            columns: 8; columnSpacing: 10; rowSpacing: 10
+            columns: 4; columnSpacing: 10; rowSpacing: 10
             readonly property real card: (parent.width - columnSpacing * (columns - 1)) / columns
             Repeater {
                 model: panel.upcoming
@@ -163,7 +167,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter; y: 120
                         font { family: Theme.mono; pointSize: Theme.size + 6; bold: true }
                         color: step.isNext ? Theme.accent : step.tint
-                        text: step.modelData.supply ? step.modelData.supply + " " + Sc2.workers
+                        text: step.modelData.supply ? step.modelData.supply + " supply"
                             : step.isNext ? "in " + Math.ceil(step.modelData.t - Sc2.clock) + "s" : step.modelData.time
                     }
                     // A supply step's pro time, under its supply.

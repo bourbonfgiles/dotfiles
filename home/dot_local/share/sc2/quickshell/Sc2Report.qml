@@ -1,9 +1,10 @@
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
+import qs
 
 // After a StarCraft II game, where the checkpoints were: the game graded
-// against the targets (Sc2.report, from sc2/report.py), minute by minute,
+// against the targets (Sc2.report, from ../report.py), minute by minute,
 // with the biggest gap picked out as the focus for the next game. Stays until
 // the next game starts.
 PanelWindow {

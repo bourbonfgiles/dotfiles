@@ -11,52 +11,65 @@ phase 2:30 Early game
 phase 5:00 Mid game
 phase 8:00 Late game
 
-# Do, in order: m:ss [@drones] icon Label (your drone count, for your own build)
-do 0:12 @13 overlord Overlord
+# Do, in order: m:ss [@supply] icon Label (your supply, for your own build)
+do 0:16 @14 gas Gas trick
+do 0:18 @15 overlord Overlord
 do 0:46 @16 hatch Natural
 do 1:08 @18 gas Gas
 do 1:11 @17 pool Pool
 do 1:30 @19 overlord Overlord
 do 1:58 @20 queen 2 Queens
 do 2:00 ling 1 ling pair
-do 2:14 @21 speed Ling Speed
-do 2:20 @22 drone Off gas
+do 2:14 @27 speed Ling Speed
+do 2:20 @29 drone Off gas
 do 2:30 scout Ling: natural
-do 2:42 @24 hatch 3rd Hatch
-do 2:45 @24 queen Queen 3
+do 2:30 @30 overlord Overlord
+do 2:42 @32 hatch 3rd Hatch
+do 2:45 @33 queen Queen 3
 do 3:00 ling 2 ling pairs
-do 3:27 @30 spore Spore/base
-do 3:30 @31 queen Queen 4
-do 3:45 @34 queen Queen 5
+do 3:00 @36 overlord Overlord
+do 3:27 @43 spore Spore/base
+do 3:30 @44 queen Queen 4
+do 3:30 @44 overlord Overlord
+do 3:45 @48 queen Queen 5
 do 4:00 scout Lings: 3rd
 do 4:00 ling 3 ling pairs
-do 4:34 @46 roach Roach Warren
-do 4:46 @48 gas Gas 2
-do 4:55 @51 evo Evo
+do 4:00 @53 overlord Overlord
+do 4:30 @62 overlord 2 Overlords
+do 4:34 @65 roach Roach Warren
+do 4:46 @68 gas Gas 2
+do 4:55 @72 evo Evo
 do 5:00 ling 3 ling pairs
-do 5:07 @53 gas Gas 3
-do 5:18 @54 queen Queen 6
-do 5:20 @55 hatch 4th Hatch
-do 5:27 @56 gas Gas 4
-do 5:28 @56 evo +1 Melee
+do 5:00 @71 overlord 2 Overlords
+do 5:07 @75 gas Gas 3
+do 5:18 @78 queen Queen 6
+do 5:20 @79 hatch 4th Hatch
+do 5:27 @82 gas Gas 4
+do 5:28 @82 evo +1 Melee
 do 5:30 scout Overseer: main
-do 5:30 @60 drone Stop drones
-do 5:43 @58 lair Lair
-do 5:46 @58 gas Gas 5
+do 5:30 drone 60 drones: stop
+do 5:30 @82 overlord 2 Overlords
+do 5:43 @86 lair Lair
+do 5:46 @87 gas Gas 5
 do 6:00 ling 6 ling pairs
 do 6:00 roach 2 Roaches
-do 6:04 @60 gas Gas 6
-do 6:06 @61 roach Roach Speed
-do 6:25 @63 hydra Hydra Den
-do 6:29 @63 evo +1 Missile
+do 6:00 @92 overlord 2 Overlords
+do 6:04 @92 gas Gas 6
+do 6:06 @94 roach Roach Speed
+do 6:25 @102 hydra Hydra Den
+do 6:29 @103 evo +1 Missile
+do 6:30 @105 overlord Overlord
 do 7:00 ling 8 ling pairs
 do 7:00 roach 5 Roaches
 do 7:00 hydra 1 Hydra
-do 7:09 @68 infestor Infest. Pit
+do 7:00 @118 overlord 2 Overlords
+do 7:09 @121 infestor Infest. Pit
 do 7:30 scout Lings: 4th
+do 7:30 @132 overlord 2 Overlords
 do 8:00 ling 8 ling pairs
 do 8:00 roach 5 Roaches
 do 8:00 hydra 3 Hydras
+do 8:00 @145 overlord 2 Overlords
 do 8:30 scout Overseer
 do 8:43 lurker Lurker Den
 do 9:32 hive Hive
@@ -74,7 +87,7 @@ if 4:00 nexus Early 3rd Nexus | Drone to 66, 4th hatch
 if 4:30 adept Glaive Adepts, 8+ | Warren now, 2 spines a base
 if 4:30 oracle 1-2 air units | 1 spore per base only
 if 4:30 robobay Robo Bay | Spire now
-if 5:30 hatch Minerals 500+, no larvae | Macro Hatch at home
+if 5:30+ hatch Minerals 500+, no larvae | Macro Hatch at home
 if 6:00 beacon Fleet Beacon | Attack now
 if 6:00 stargate 2+ Stargates | Spore per base, Hydra Den
 if 6:00 shrine Dark Shrine | Overseer with your army
@@ -83,7 +96,6 @@ if 7:00 zealot Charge | Fight on creep, spines at the front
 if 7:00 nexus 3rd Nexus, no battery | Attack at 40 army
 if 7:00 archives Templar Archives | Lurker Den; raid bases
 if 8:30 beacon Carriers | Spire, Hydra Den
-if 8:30 hatch Minerals 500+, no larvae | Macro Hatch at home
 
 # Counters: single units until mid game (cheese, early pressure)
 counter adept | roach queen spine | ling
