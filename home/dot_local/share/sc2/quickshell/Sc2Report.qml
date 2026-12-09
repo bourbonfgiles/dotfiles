@@ -5,8 +5,8 @@ import qs
 
 // After a StarCraft II game, where the checkpoints were: the game graded
 // against the targets (Sc2.report, from ../report.py), minute by minute,
-// with the biggest gap picked out as the focus for the next game. Stays until
-// the next game starts.
+// with the biggest gap picked out as the focus for the next game. Closes after
+// 30 s (the focus stays on the NOW card) or when the next game starts.
 PanelWindow {
     id: panel
     WlrLayershell.layer: WlrLayer.Top
@@ -18,9 +18,12 @@ PanelWindow {
         (Theme.panelZone + Theme.gapOuter - Theme.panelWidth) : Theme.panelWidth
     color: Theme.solid
     mask: Region {}
-    visible: Sc2.onScreen && !Sc2.inGame && report !== null
+    visible: Sc2.onScreen && !Sc2.inGame && report !== null && !expired
 
     readonly property var report: Sc2.report
+    property bool expired: false
+    onReportChanged: { expired = false; if (report) closer.restart() }
+    Timer { id: closer; interval: 30000; onTriggered: panel.expired = true }
     readonly property var whats: [["drones", Sc2.workers.toUpperCase(), Theme.green], ["army", "ARMY SUPPLY", Theme.orange],
         ["queens", "QUEENS", Theme.green], ["bases", "BASES", Theme.green]]
     readonly property var times: report ? [...new Set(report.rows.map(r => r.time))] : []

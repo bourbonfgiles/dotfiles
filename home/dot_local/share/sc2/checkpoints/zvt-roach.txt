@@ -1,72 +1,70 @@
 title: ZvT · roach (Serral, Dark: 23 games)
-# Targets: the median Diamond 2 Zerg (37 games, 33 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player)
-macro 3:00 drones 23 queens 1 bases 2 army 8
-macro 4:00 drones 30 queens 2 bases 3 army 11
-macro 5:00 drones 37 queens 3 bases 3 army 15
-macro 6:00 drones 44 queens 4 bases 3 army 24
-macro 7:00 drones 51 queens 5 bases 3 army 36
-macro 8:00 drones 56 queens 5 bases 4 army 48
+# Targets: the median Diamond 2 Zerg (37 games, 33 players) on ladder (Spawning Tool, 5.0.16-17, up to 3 games a player); queens follow the queen cards (born 36 s after each card): Diamond 2 makes too few
+macro 3:00 drones 23 queens 2 bases 2 army 8
+macro 4:00 drones 30 queens 3 bases 3 army 11
+macro 5:00 drones 37 queens 5 bases 3 army 15
+macro 6:00 drones 44 queens 6 bases 3 army 24
+macro 7:00 drones 51 queens 6 bases 3 army 36
+macro 8:00 drones 56 queens 6 bases 4 army 48
 phase 0:00 Opening
-phase 2:30 Early game
-phase 5:00 Mid game
-phase 8:00 Late game
+phase 2:50 Early game
+phase 5:56 Mid game
+phase 11:07 Late game
 
 # Do, in order: m:ss [@supply] icon Label (your supply, for your own build)
 do 0:16 @14 gas Gas trick
-do 0:18 @15 overlord Overlord
+do 0:22 @15 overlord Overlord
+do 2:10 @23 overlord Overlord
+do 2:57 @32 overlord Overlord
+do 3:20 @37 overlord Overlord
+do 3:58 @44 overlord Overlord
+do 4:16 @48 overlord Overlord
+do 5:00 @58 overlord 3 Overlords
+do 5:48 @70 overlord Overlord
+do 6:10 @76 overlord 2 Overlords
+do 7:15 @93 overlord Overlord
+do 7:40 @100 overlord 4 Overlords
+do 0:25 drone Drone to nat spot
 do 0:46 @16 hatch Natural
 do 1:08 @18 gas Gas
 do 1:11 @17 pool Pool
-do 1:30 @19 overlord Overlord
 do 1:35 scout Overlord: your nat front
 do 1:57 @20 queen 2 Queens
-do 2:00 ling 1 ling pair
-do 2:22 @30 hatch 3rd Hatch
+do 2:25 ling 1 ling pair
+do 2:45 @30 hatch 3rd Hatch
 do 2:30 scout Lings: nat, 3rd
-do 2:30 @31 overlord Overlord
-do 2:37 @32 speed Ling Speed
-do 2:43 @34 queen Queen 3
-do 3:00 @36 overlord Overlord
-do 3:21 @43 queen Queen 4
-do 3:25 @45 roach Roach Warren
-do 3:30 @46 overlord 2 Overlords
-do 3:39 @49 queen Queen 5
+do 2:55 @32 speed Ling Speed
+do 3:05 @34 queen Queen 3
+do 3:55 @43 queen Queen 4
+do 4:04 @45 roach Roach Warren
+do 4:21 @49 queen Queen 5
 do 4:00 scout Lings: map
-do 4:00 roach 1 Roach
-do 4:00 @55 overlord Overlord
-do 4:08 @59 queen Queen 6
-do 4:29 @66 gas Gas 2
-do 4:30 @64 overlord 2 Overlords
-do 4:47 @72 evo Evo: +1 Missile
-do 4:50 @74 spore Spore/base
-do 5:00 roach 5 Roaches
-do 5:00 @74 overlord Overlord
-do 5:04 @78 gas Gas 3
-do 5:22 @84 gas Gas 4
+do 4:51 roach 1 Roach
+do 5:02 @59 queen Queen 6
+do 4:19 @49 gas Gas 2
+do 5:56 @72 evo Evo: +1 Missile
+do 6:04 @74 spore Spore/base
+do 5:39 roach 5 Roaches
+do 4:42 @54 gas Gas 3
+do 6:08 @75 gas Gas 4
 do 5:30 scout Overseer: main
-do 5:30 @84 overlord 2 Overlords
-do 5:36 @89 lair Lair
-do 6:00 drone 72 drones: stop
-do 6:00 roach 4 Roaches
-do 6:00 ling 2 ling pairs
-do 6:00 ravager 1 Ravager
-do 6:00 @93 overlord Overlord
-do 6:30 @109 roach Roach Speed
-do 6:30 @109 infestor Infest. Pit
-do 6:30 @104 overlord 2 Overlords
-do 6:48 @115 banenest Bane Nest
-do 6:56 @117 hatch Macro Hatch
+do 5:30 @66 lair Lair
+do 7:13 drone 72 drones: stop
+do 6:20 roach 4 Roaches
+do 4:02 ling 2 ling pairs
+do 7:13 ravager 1 Ravager
+do 6:27 @80 roach Roach Speed
+do 7:20 @94 infestor Infest. Pit
+do 5:52 @71 banenest Bane Nest
+do 9:13 @117 hatch Macro Hatch
 do 7:00 scout Changeling
-do 7:00 roach 6 Roaches
-do 7:00 ling 2 ling pairs
-do 7:00 ravager 1 Ravager
-do 7:00 @116 overlord 2 Overlords
-do 7:30 @128 overlord Overlord
-do 8:00 roach 6 Roaches
-do 8:00 ling 5 ling pairs
-do 8:00 ravager 1 Ravager
-do 8:00 @140 overlord 2 Overlords
-do 8:18 hive Hive
+do 6:57 roach 6 Roaches
+do 4:35 ling 2 ling pairs
+do 7:06 ravager 1 Ravager
+do 7:23 roach 6 Roaches
+do 5:48 ling 5 ling pairs
+do 7:12 ravager 1 Ravager
+do 9:20 hive Hive
 do 8:30 scout Overseer
 # If you see: m:ss icon What | do this
 if 1:15 barracks No Barracks at their ramp | Proxy: lings home, Roach Warren
@@ -84,6 +82,7 @@ if 5:30 tank No tanks, you 12+ roaches | Kill the 3rd CC
 if 5:30 fusion Fusion Core | Spire now
 if 5:30 starport 2+ Starports | Spores, Hydra Den
 if 5:30 ghost Ghost Academy | Hive, Ultralisk Cavern
+if 3:00+ overlord 6 supply from your cap | Overlord now; 2 at a time from 5:00
 if 5:30+ hatch Minerals 500+, no larvae | Macro Hatch at home
 if 5:30 medivac Medivac with mines | Spore per mineral line, Overseer
 if 6:30 cc No 3rd CC | 2 spines at the front
@@ -101,10 +100,11 @@ counter hellbat | roach queen spine | ling bane
 counter banshee | spore queen
 counter mine | overseer spore | muta
 counter cyclone | ling roach
-counter marauder | ling | roach
+counter marauder | ling | roach ultra
 
 # Armies from mid game: Name | theirs | build | don't build (pro spending, 125 games)
 army Bio | marine marauder medivac | ling bane hydra | roach
+army Marauders | marauder medivac liberator | ling hydra broodlord | ultra bane roach
 army Bio, Tanks | marine tank medivac | ling roach bane ravager
 army Mech | tank thor cyclone | roach ravager hydra ling | muta
 army Air | bc liberator banshee | corruptor queen hydra | roach
