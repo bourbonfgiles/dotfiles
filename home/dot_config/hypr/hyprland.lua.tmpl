@@ -167,11 +167,11 @@ hl.workspace_rule({
 key(mod .. " + grave", hl.dsp.workspace.toggle_special("dropdown"), "Terminals (quake)")
 
 -- Apps on the Alt key, by initial; Win key is for moving windows.
-popout("zen",      mod .. " + B", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)")
+popout("zen",      mod .. " + Z", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)")
 popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
 popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
 -- ONLYOFFICE: one window, documents as tabs (Settings, Open file: in a tab).
-popout("office",   mod .. " + O", "ONLYOFFICE",          "flatpak run org.onlyoffice.desktopeditors", "ONLYOFFICE")
+popout("office",   mod .. " + D", "ONLYOFFICE",          "flatpak run org.onlyoffice.desktopeditors", "ONLYOFFICE")
 hl.window_rule({ -- however it was opened (Files, a link), it lands in the office popout
     name      = "office-popout",
     match     = { class = "^ONLYOFFICE$" },
