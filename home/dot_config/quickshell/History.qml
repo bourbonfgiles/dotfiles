@@ -5,19 +5,26 @@ import QtQuick
 // Notifications you may have missed, under a bar button: mako's history
 // (expired or dismissed) plus any still open, which do-not-disturb hides.
 // mako keeps no times, so a row shows when the bar first saw it. Clicking an
-// open one runs its default action (opens the chat...). mako can't clear its
-// history, so opening the flyout marks everything seen instead.
+// open one runs its default action (opens the chat...). Claude Code's
+// notifications are left out. mako can't clear its history, so Clear hides
+// everything up to now and dismisses the open ones.
 PopupWindow {
     id: pop
     required property Item button
     property var entries: []     // newest first: { id, app, summary, body, open, action }
     property int seenId: -1      // highest id seen; -1 until the first read
+    property int clearedId: -1   // highest id cleared; older rows stay hidden
     property var firstSeen: ({}) // id -> time the bar first saw it
     readonly property int unseen: entries.filter(e => e.id > seenId).length
 
     function toggle() {
         visible = !visible;
         if (visible) { refresh(); markSeen() }
+    }
+    function clear() {
+        clearedId = entries.reduce((m, e) => Math.max(m, e.id), clearedId);
+        entries = [];
+        Theme.run("makoctl dismiss --all --no-history");
     }
     function markSeen() { seenId = entries.reduce((m, e) => Math.max(m, e.id), seenId) }
     function refresh() { if (!open.running && !hist.running) { open.running = true; hist.running = true } }
@@ -28,7 +35,7 @@ PopupWindow {
         const now = new Date();
         const all = pop.openRaw.map(n => Object.assign({ open: true }, n))
             .concat(pop.histRaw.map(n => Object.assign({ open: false }, n)))
-            .filter(n => n.app_name !== "volume");
+            .filter(n => n.app_name !== "volume" && n.summary !== "Claude Code");
         const out = [];
         const ids = new Set();
         for (const n of all) {
@@ -42,7 +49,8 @@ PopupWindow {
         const top = out.length ? out[0].id : 0;
         // First read, or mako restarted (ids start again): nothing counts as new.
         if (pop.seenId < 0 || top < pop.seenId) pop.seenId = top;
-        pop.entries = out;
+        if (all.reduce((m, n) => Math.max(m, n.id), 0) < pop.clearedId) pop.clearedId = -1;
+        pop.entries = out.filter(e => e.id > pop.clearedId);
     }
 
     Process {
@@ -85,17 +93,32 @@ PopupWindow {
                 color: Theme.yellow
                 font { family: Theme.ui; pixelSize: 13; bold: true }
             }
-            Text {
+            Row {
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                text: "Show the last again"
-                visible: pop.histRaw.length > 0
-                color: again.containsMouse ? Theme.accent : Theme.muted
-                font { family: Theme.ui; pixelSize: 13 }
-                MouseArea {
-                    id: again
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    onClicked: { Theme.run("makoctl restore"); pop.visible = false }
+                spacing: 16
+                Text {
+                    text: "Show the last again"
+                    visible: pop.histRaw.length > 0
+                    color: again.containsMouse ? Theme.accent : Theme.muted
+                    font { family: Theme.ui; pixelSize: 13 }
+                    MouseArea {
+                        id: again
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: { Theme.run("makoctl restore"); pop.visible = false }
+                    }
+                }
+                Text {
+                    text: "Clear"
+                    visible: pop.entries.length > 0
+                    color: wipe.containsMouse ? Theme.accent : Theme.muted
+                    font { family: Theme.ui; pixelSize: 13 }
+                    MouseArea {
+                        id: wipe
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: pop.clear()
+                    }
                 }
             }
         }
