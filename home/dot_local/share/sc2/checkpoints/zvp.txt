@@ -86,6 +86,9 @@ if 3:00 cannon Cannon contain | Macro hatch in main
 if 3:30 adept 4+ Adepts | Roach Warren, queens home
 if 4:00 shrine Twilight, Dark Shrine | Spores, Overseer
 if 4:00 nexus Early 3rd Nexus | Drone to 66, 4th hatch
+if 4:00 battery No 3rd Nexus, 4+ batteries/cannons | Turtle: Lair, Evo, Warren now; drones to 50
+if 5:00 roach Turtle | Stop drones at 50: all larvae roaches, Roach Speed when Lair is done
+if 6:45 ravager Turtle | 4 Ravagers, move out at 30 roaches; bile batteries from range
 if 4:30 adept Glaive Adepts, 8+ | Warren now, 2 spines a base
 if 4:30 oracle 1-2 air units | 1 spore per base only
 if 4:30 robobay Robo Bay | Spire now
@@ -118,4 +121,5 @@ army Robo Facility | immortal | muta ling hydra | roach ultra
 army Robo Bay | colossus disruptor | corruptor muta lurker ling
 army Skytoss | voidray carrier tempest | hydra corruptor viper | roach ling lurker
 army Gateway | zealot stalker adept | roach ravager ling hydra
+army Turtle | battery cannon | ravager roach queen | ling bane
 army DTs | dt | overseer spore
