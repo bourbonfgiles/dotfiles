@@ -176,6 +176,8 @@ hl.window_rule({ -- however it was opened (Files, a link), it lands in the offic
     name      = "office-popout",
     match     = { class = "^ONLYOFFICE$" },
     workspace = "special:office",
+    -- Maximized, or it draws its own windowed frame and title bar inside the tile.
+    maximize  = true,
 })
 popout("calendar", mod .. " + C", "org.gnome.Calendar",  "flatpak run org.gnome.Calendar",           "Calendar (or click the clock)")
 -- Messaging: Signal and WhatsApp (ZapZap) side by side, Signal on the left.
