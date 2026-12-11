@@ -78,9 +78,12 @@ PanelWindow {
     }
     function mmss(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }
 
-    // ── Visualiser: cava's raw frames, 58 bars of 0-32, at the refresh rate ──
+    // ── Visualiser: cava's raw frames, 58 bars of 0-32, at up to 120 fps ──
+    // (bars have 33 heights: faster mostly repeats them). A frame like the last
+    // one (silence) isn't redrawn.
     property var eq: []
-    readonly property int fps: Hypr.refreshRate // 0 until known
+    property string eqLine: ""
+    readonly property int fps: Math.min(120, Hypr.refreshRate) // 0 until known
     // Started a moment after the rate (or the pause) changes, once the command has it.
     readonly property bool eqWanted: !Hypr.paused && fps > 0
     onEqWantedChanged: Qt.callLater(() => cava.running = panel.eqWanted)
@@ -89,7 +92,7 @@ PanelWindow {
         command: Theme.host.concat(["sh", "-c", `c=\${XDG_RUNTIME_DIR:-/tmp}/quickshell-cava.conf
             printf '[general]\\nbars = 58\\nframerate = %s\\n[output]\\nmethod = raw\\nraw_target = /dev/stdout\\ndata_format = ascii\\nascii_max_range = 32\\nbar_delimiter = 59\\nframe_delimiter = 10\\n' "$1" > "$c"
             PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH exec cava -p "$c"`, "sh", String(panel.fps)])
-        stdout: SplitParser { onRead: line => panel.eq = line.split(";").slice(0, 58).map(Number) }
+        stdout: SplitParser { onRead: line => { if (line === panel.eqLine) return; panel.eqLine = line; panel.eq = line.split(";").slice(0, 58).map(Number) } }
     }
 
     // ── Events (GNOME Calendar's store) via calendar-events, every 5 minutes
