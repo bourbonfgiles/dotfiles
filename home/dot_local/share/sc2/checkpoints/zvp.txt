@@ -94,7 +94,7 @@ if 4:30 oracle 1-2 air units | 1 spore per base only
 if 4:30 robobay Robo Bay | Spire now
 if 3:00+ overlord 6 supply from your cap | Overlord now; 2 at a time from 5:00
 if 5:30 nexus Still 2 Nexus | No 4th Hatch yet: army, they hit soon
-if 5:30+ hatch Minerals 500+, no larvae | Macro Hatch at home
+if 5:30+ queen Minerals 500+, no larvae | Inject every hatch; still short: Macro Hatch
 if 7:00+ gas Gas over 1,000 | Spend: Hydra Den, Infestation Pit, Hive
 if 6:00 beacon Fleet Beacon | Attack now
 if 6:00 stargate 2+ Stargates | Spore per base, Hydra Den

@@ -62,14 +62,15 @@ do 7:35 ravager 1 Ravager
 if 0:50 hatch Hatch first | Drone hard
 if 1:00 pool Pool first | Queens, no 3rd hatch yet
 if 1:40 ling Their lings out | Spine, queens front
-if 2:00 banenest Early Bane Nest | Spine, queens wall
+if 2:00 banenest Early Bane Nest | Spine, Roach Warren now
 if 2:00 lair Lair before 3:00 | Spore per base by 4:30
 if 2:30 roach Early Roach Warren | Spine, Roach Warren
 if 3:15 lair Nydus Network or early Lair | Spine + queens in main; lings hit their main
 if 3:50 hatch No 3rd hatch | Spine, stop drones
+if 4:00 bane Banes keep coming | Roaches, not more banes
 if 5:30 spire Spire | Spore per base
 if 3:00+ overlord 6 supply from your cap | Overlord now; 2 at a time from 5:00
-if 5:30+ hatch Minerals 500+, no larvae | Macro Hatch at home
+if 5:30+ queen Minerals 500+, no larvae | Inject every hatch; still short: Macro Hatch
 if 6:00 hydra Hydra Den | Evo upgrades, your own Hydra Den
 if 6:00 lurker Lurker Den | Overseer with your army
 if 8:00 broodlord Greater Spire | Spire now
