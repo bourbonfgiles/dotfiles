@@ -128,11 +128,12 @@ PanelWindow {
     Process {
         running: !Hypr.paused
         command: Theme.host.concat(["nvidia-smi", "--format=csv,noheader,nounits", "-lms", "500",
-            "--query-gpu=utilization.gpu,memory.used,memory.total,power.draw,temperature.gpu"])
+            "--query-gpu=utilization.gpu,clocks.gr,clocks.max.gr,memory.used,memory.total,power.draw,temperature.gpu"])
         stdout: SplitParser {
             onRead: line => {
-                const [util, used, total, power, temp] = line.split(",").map(s => parseFloat(s));
-                panel.gpu = util;
+                const [util, clock, maxClock, used, total, power, temp] = line.split(",").map(s => parseFloat(s));
+                // Busy time alone reads high at idle, when the clock drops: weight it by the clock.
+                panel.gpu = util * clock / maxClock;
                 panel.gpuTemp = Math.round(temp);
                 panel.gpuLine = "GPU memory " + panel.val((used / 1024).toFixed(1)) + " / " +
                     Math.round(total / 1024) + " GiB&nbsp;&nbsp;&nbsp;" + panel.col(Theme.muted, Math.round(power) + " W");
