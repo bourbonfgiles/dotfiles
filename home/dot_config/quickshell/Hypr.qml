@@ -13,6 +13,12 @@ Singleton {
     // A fullscreen window (a game) hides the panels: they stop sampling.
     property bool paused: false
     property int refreshRate: 0  // the focused monitor's; 0 until known
+    // A game is open (Proton or gamescope, not a launcher, or a window that says it's a game),
+    // on any workspace: the wallpaper stops.
+    property bool game: false
+    // How much of each monitor's free area (inside the side panels) windows
+    // cover, 0 to 1, by monitor name: the wallpaper slows or stops.
+    property var cover: ({})
 
     function dispatch(lua) { Quickshell.execDetached(Theme.host.concat(["hyprctl", "dispatch", lua])) }
 
@@ -42,6 +48,19 @@ Singleton {
                     hypr.active = s.active.id;
                     hypr.paused = s.active.hasfullscreen === true;
                     hypr.refreshRate = Math.round(s.monitors.find(m => m.focused).refreshRate);
+                    const shown = s.clients.filter(c => c.mapped && !c.hidden);
+                    // Launchers (Battle.net) and untitled helper windows run under the same class.
+                    hypr.game = shown.some(c => c.contentType === "game" || /^(steam_app_\d+|gamescope)$/.test(c.class)
+                        && c.title !== "" && !/^(Battle\.net|Steam)$/.test(c.title));
+                    const cover = {};
+                    for (const m of s.monitors) {
+                        const [l, t, r, b] = m.reserved;
+                        const free = (m.width / m.scale - l - r) * (m.height / m.scale - t - b);
+                        const on = [m.activeWorkspace.name, m.specialWorkspace.name];
+                        const area = shown.filter(c => on.includes(c.workspace.name)).reduce((a, c) => a + c.size[0] * c.size[1], 0);
+                        cover[m.name] = free > 0 ? Math.min(1, area / free) : 0;
+                    }
+                    hypr.cover = cover;
                 } catch (e) {}
             }
         }
