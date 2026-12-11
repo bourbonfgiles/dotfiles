@@ -22,29 +22,47 @@ PanelWindow {
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    // ── Weather from wttr.in: now, sunrise, sunset and the moon, every 30 min.
-    // The town is weather.json, from [data.weather] in chezmoi.toml (not in Git).
+    // ── Weather from Open-Meteo: now, sunrise and sunset every 30 min; the moon
+    // is worked out here. The spot is weather.json, from [data.weather] in
+    // chezmoi.toml (not in Git).
     property var weather: null
-    FileView { id: town; path: panel.home + "/.config/quickshell/weather.json"; blockLoading: true }
+    FileView { id: spot; path: panel.home + "/.config/quickshell/weather.json"; blockLoading: true }
+    readonly property var place: { try { return JSON.parse(spot.text()) } catch (e) { return {} } }
+    // WMO weather codes, as Open-Meteo documents them.
+    readonly property var wmo: ({
+        0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Freezing fog",
+        51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle", 56: "Freezing drizzle", 57: "Freezing drizzle",
+        61: "Light rain", 63: "Rain", 65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain",
+        71: "Light snow", 73: "Snow", 75: "Heavy snow", 77: "Snow grains",
+        80: "Light showers", 81: "Showers", 82: "Heavy showers", 85: "Snow showers", 86: "Heavy snow showers",
+        95: "Thunderstorm", 96: "Thunderstorm, hail", 99: "Thunderstorm, hail"
+    })
+    // Age in a mean synodic month since the new moon of 6 Jan 2000, 18:14 UTC.
+    function moonPhase(d) {
+        const p = ((d - Date.UTC(2000, 0, 6, 18, 14)) / 86400000 / 29.530589) % 1;
+        return ["New", "Waxing crescent", "First quarter", "Waxing gibbous", "Full",
+            "Waning gibbous", "Last quarter", "Waning crescent"][Math.round(p * 8) % 8];
+    }
     Process {
         id: weatherFetch
-        // wttr.in answers curl in plain text, and browsers in HTML.
-        command: ["curl", "-fsm", "10", "https://wttr.in/" + encodeURIComponent(panel.place) + "?format=%t|%f|%C|%S|%s|%M"]
+        command: ["curl", "-fsm", "10", "https://api.open-meteo.com/v1/forecast?latitude=" + panel.place.latitude +
+            "&longitude=" + panel.place.longitude + "&current=temperature_2m,apparent_temperature,weather_code" +
+            "&daily=sunrise,sunset&timezone=auto&forecast_days=1"]
         stdout: StdioCollector {
             onStreamFinished: {
-                const f = text.trim().split("|");
-                if (f.length !== 6 || !f[0].includes("\u00b0")) return; // keep the last good reading
-                const phases = ["New", "Waxing crescent", "First quarter", "Waxing gibbous", "Full",
-                    "Waning gibbous", "Last quarter", "Waning crescent"];
+                let r;
+                try { r = JSON.parse(text) } catch (e) { return } // keep the last good reading
+                if (!r.current || !r.daily) return;
+                const c = r.current;
                 panel.weather = {
-                    temp: f[0], feels: f[1], cond: f[2].trim(),
-                    rise: f[3].slice(0, 5), set: f[4].slice(0, 5),
-                    moon: phases[Math.floor((parseInt(f[5]) * 8 + 15) / 30) % 8]
+                    temp: c.temperature_2m.toFixed(1) + "°C", feels: Math.round(c.apparent_temperature) + "°C",
+                    cond: panel.wmo[c.weather_code] || "",
+                    rise: r.daily.sunrise[0].slice(11, 16), set: r.daily.sunset[0].slice(11, 16),
+                    moon: panel.moonPhase(Date.now())
                 };
             }
         }
     }
-    readonly property string place: { try { return JSON.parse(town.text()) } catch (e) { return "" } }
     function fetchWeather() { weatherFetch.running = true }
     Timer { interval: 30 * 60000; running: !Hypr.paused; repeat: true; triggeredOnStart: true; onTriggered: panel.fetchWeather() }
 
