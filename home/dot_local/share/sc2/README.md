@@ -96,8 +96,7 @@ behind. It shows right of the game (Sc2Report.qml) until the next game starts.
 The focus is kept in `~/.local/state/sc2/focus` and shown in orange above the NOW card in
 every game until a report replaces it.
 
-In game, a sound plays as a row comes due: scouting (message-new-instant), reads
-(dialog-warning) and army rows (bell), from the freedesktop sound theme through `pw-play`.
+The panel plays no sounds.
 
 ## Counters
 

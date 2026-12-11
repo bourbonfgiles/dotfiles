@@ -38,7 +38,7 @@ do 3:05 @34 queen Queen 3
 do 3:55 @43 queen Queen 4
 do 4:04 @45 roach Roach Warren
 do 4:21 @49 queen Queen 5
-do 4:00 scout Lings: map
+do 4:00 scout Nat: PF or Orbital?
 do 4:51 roach 1 Roach
 do 5:02 @59 queen Queen 6
 do 4:19 @49 gas Gas 2
@@ -47,7 +47,7 @@ do 6:04 @74 spore Spore/base
 do 5:39 roach 5 Roaches
 do 4:42 @54 gas Gas 3
 do 6:08 @75 gas Gas 4
-do 5:30 scout Overseer: main
+do 5:30 scout Overseer: Factories?
 do 5:30 @66 lair Lair
 do 7:13 drone 72 drones: stop
 do 6:20 roach 4 Roaches
@@ -55,6 +55,7 @@ do 4:02 ling 2 ling pairs
 do 7:13 ravager 1 Ravager
 do 6:27 @80 roach Roach Speed
 do 7:20 @94 infestor Infest. Pit
+do 5:45 scout Mech or bio?
 do 5:52 @71 banenest Bane Nest
 do 9:13 @117 hatch Macro Hatch
 do 7:00 scout Changeling
@@ -67,30 +68,20 @@ do 7:12 ravager 1 Ravager
 do 9:20 hive Hive
 do 8:30 scout Overseer
 # If you see: m:ss icon What | do this
-if 1:15 barracks No Barracks at their ramp | Proxy: lings home, Roach Warren
-if 1:30 reaper Reaper | Drones keep mining
-if 1:50 barracks SCV at your natural | First lings + 8 drones onto it
+if 1:50 barracks SCV at your natural | Lings + drones onto it
 if 2:00 cc No natural CC | Spine, Roach Warren
-if 2:30 cc Early 3rd CC | Drone hard, 4th hatch
-if 2:30 barracks 3+ Barracks | Spine, drones to 40
-if 3:15 hellion 4+ Hellions | Queens on the mineral lines, spine at the 3rd
-if 3:30 cyclone Cyclone | Roach Warren, queens together
-if 4:00 banshee Banshee | Spore per mineral line now
-if 4:30 armory Armory before 4:30 | Warren, spine per base
-if 5:00 banshee Banshee cloak | Overseer with the army
+if 2:30 barracks 3+ Barracks | 2 spines, 10 Roaches by 5:30
+if 2:30 marine Marines at your overlords | Overlords over your bases
+if 3:15 hellion 4+ Hellions | Queens on the mineral lines
+if 4:00 cc PF at nat or early Tank | Mech: no banes, Lair, Hydra Den
+if 4:00 banshee Banshee | Spore per line, Overseer
+if 5:00 cc Cheese held, still 1 base | Ravagers: bile bunkers, end it
 if 5:30 tank No tanks, you 12+ roaches | Kill the 3rd CC
 if 5:30 fusion Fusion Core | Spire now
-if 5:30 starport 2+ Starports | Spores, Hydra Den
-if 5:30 ghost Ghost Academy | Hive, Ultralisk Cavern
 if 3:00+ overlord 6 supply from your cap | Overlord now; 2 at a time from 5:00
-if 5:30+ hatch Minerals 500+, no larvae | Macro Hatch at home
-if 5:30 medivac Medivac with mines | Spore per mineral line, Overseer
-if 6:30 cc No 3rd CC | 2 spines at the front
-if 6:30 mine Widow Mines | Overseer ahead, split lings
-if 7:00 tank Tanks sieged | Never run in: Infestation Pit, Vipers
-if 7:00 bc Battlecruisers | Spire now
-if 8:00+ gas Gas over 1,000 | Spend: banes, mutas
-if 10:00 factory Mech moving out | Hit its bases
+if 5:30+ queen Minerals 500+, no larvae | Inject every hatch; still short: Macro Hatch
+if 7:00 tank Tanks sieged | Never run in: hit when they unsiege, or another base
+if 8:00 thor 4+ Thors | Lurkers; no Brood Lords without Vipers
 
 # Counters: single units until mid game (cheese, early pressure)
 counter reaper | queen roach | ling
@@ -106,7 +97,8 @@ counter marauder | ling | roach ultra
 army Bio | marine marauder medivac | ling bane hydra | roach
 army Marauders | marauder medivac liberator | ling hydra broodlord | ultra bane roach
 army Bio, Tanks | marine tank medivac | ling roach bane ravager
-army Mech | tank thor cyclone | roach ravager hydra ling | muta
+army Mech | tank thor cyclone | roach ravager hydra lurker swarmhost | ling bane muta
+army Thor-Hellbat | thor hellbat | roach ravager hydra lurker | ling bane broodlord
 army Air | bc liberator banshee | corruptor queen hydra | roach
 army Light mech | cyclone hellion banshee | roach queen ling spore | bane
 army Battlemech | bc tank thor | corruptor viper ravager roach | muta

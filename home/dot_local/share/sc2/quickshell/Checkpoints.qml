@@ -47,30 +47,12 @@ PanelWindow {
     readonly property int next: { const i = dos.findIndex(d => d.t > Sc2.clock); return i < 0 ? dos.length : i }
     // The next 4 steps (more is too much to take in mid-game); a step just done stays 8 s, ticked.
     readonly property var upcoming: dos.filter(d => d.t > Sc2.clock - 8).slice(0, 4)
-    // Reads from 45 s before they're likely to 2 minutes after: you'll see them late.
-    // Standing reads stay to the end of the game, after the others.
+    // At most 3 reads, big: from 45 s before they're likely to 1 minute after, newest first.
+    // Standing reads (macro reminders) fill any space left, to the end of the game.
     readonly property var standing: ifs.filter(r => r.standing && Sc2.clock >= r.t - 45)
-    readonly property var watching: { const w = ifs.filter(r => !r.standing && Sc2.clock >= r.t - 45 && Sc2.clock <= r.t + 120);
-        return w.slice(Math.max(0, w.length - 6 + standing.length)).concat(standing) }
+    readonly property var watching: { const w = ifs.filter(r => !r.standing && Sc2.clock >= r.t - 45 && Sc2.clock <= r.t + 60);
+        return w.slice(-3).concat(standing).slice(0, 3) }
     readonly property var scoutFor: watching
-
-    // A sound as a scout, army step or read comes due, so your eyes can stay on the game.
-    readonly property var chimes: ({ scout: "message-new-instant", read: "dialog-warning", army: "bell" })
-    property real heard: 0
-    Connections {
-        target: Sc2
-        function onClockChanged() {
-            const now = Sc2.clock;
-            if (now < panel.heard) panel.heard = now;
-            const due = t => t > panel.heard && t <= now && now - t < 2;
-            const sounds = panel.dos.filter(d => due(d.t)).map(d => panel.chimes[panel.groupOf(d.icon, d.label)])
-                .concat(panel.ifs.filter(r => due(r.t)).map(() => panel.chimes.read));
-            panel.heard = now;
-            const sound = sounds.find(Boolean);
-            if (sound && Sc2.inGame && Sc2.ticking)
-                Quickshell.execDetached(["pw-play", `/usr/share/sounds/freedesktop/stereo/${sound}.oga`]);
-        }
-    }
 
     // Older plans: a row's icon is the first building or unit its text names.
     readonly property var words: [
@@ -186,20 +168,20 @@ PanelWindow {
         Heading { visible: panel.scoutFor.length > 0; name: "SCOUT FOR"; detail: "if you see it, do this" }
         Grid {
             id: reads
-            columns: 2; columnSpacing: 10; rowSpacing: 10
+            columns: 1; rowSpacing: 12
             Repeater {
                 model: panel.scoutFor
                 Rectangle {
                     id: read
                     required property var modelData
-                    width: (reads.parent.width - reads.columnSpacing) / 2; height: 110
+                    width: reads.parent.width; height: 150
                     radius: Theme.radius / 2
                     color: Qt.alpha(Theme.yellow, 0.1); border { width: 2; color: Qt.alpha(Theme.yellow, 0.6) }
-                    Sc2Icon { id: seen; x: 12; anchors.verticalCenter: parent.verticalCenter; size: 84; name: read.modelData.icon; color: Theme.yellow }
+                    Sc2Icon { id: seen; x: 12; anchors.verticalCenter: parent.verticalCenter; size: 120; name: read.modelData.icon; color: Theme.yellow }
                     Column {
-                        x: 110; anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - 12; spacing: 4
-                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3; bold: true } color: Theme.yellow; text: read.modelData.what }
-                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 3 } color: Theme.fg; text: Theme.glyph(0x2192) + " " + read.modelData.then }
+                        x: 150; anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - 12; spacing: 4
+                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 8; bold: true } color: Theme.yellow; text: read.modelData.what }
+                        Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.mono; pointSize: Theme.size + 6 } color: Theme.fg; text: Theme.glyph(0x2192) + " " + read.modelData.then }
                     }
                 }
             }
