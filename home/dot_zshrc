@@ -1,5 +1,6 @@
-# History: effectively unlimited, searched with fzf's Ctrl+R. Each command keeps
-# its date (`history -i` shows them) and only its latest use.
+# History: effectively unlimited. Each command keeps its date (`history -i` shows
+# them) and only its latest use. Atuin (below) also records it and syncs it,
+# encrypted, so it survives reinstalls; its Ctrl+R and Up replace fzf's Ctrl+R.
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=1000000
 SAVEHIST=1000000
@@ -88,6 +89,12 @@ fi
 # fzf (key-bindings + completion)
 if command -v fzf >/dev/null; then
   source <(fzf --zsh)
+fi
+
+# Atuin: shell history in a local database, synced end-to-end encrypted (key in
+# the password manager). After fzf, so its Ctrl+R wins; fzf keeps Ctrl+T, Alt+C.
+if command -v atuin >/dev/null; then
+  eval "$(atuin init zsh)"
 fi
 
 # Config locations
