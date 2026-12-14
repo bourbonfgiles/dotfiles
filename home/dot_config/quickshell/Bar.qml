@@ -230,7 +230,7 @@ PanelWindow {
             { label: "Calendar", key: "Alt+C", cmd: bar.calendar },
             { label: "Messaging (Signal, WhatsApp)", key: "Alt+M", cmd: bar.popout("messaging org.signal.Signal flatpak run org.signal.Signal -- com.rtosta.zapzap flatpak run com.rtosta.zapzap") },
             { label: "Gaming (Discord, Steam)", key: "Alt+G", cmd: bar.popout("gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam") },
-            { label: "Visualizer (cava)", key: "Alt+A", cmd: bar.popout("cava ghostty.cava ghostty --class=ghostty.cava --gtk-single-instance=false -e $SHELL -ic cava") },
+            { label: "Theatre (art, spectrum, lyrics)", key: "Alt+A", cmd: "qs ipc call theatre toggle" },
             { label: "Launcher (Albert)", key: "Win+Space", cmd: "albert toggle" },
             { sep: true },
             { header: "Tools" },

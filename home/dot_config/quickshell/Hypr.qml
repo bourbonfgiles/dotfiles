@@ -13,6 +13,10 @@ Singleton {
     // A fullscreen window (a game) hides the panels: they stop sampling.
     property bool paused: false
     property int refreshRate: 0  // the focused monitor's; 0 until known
+    property string monitor: ""  // the focused monitor's name
+    // The theatre (Theatre.qml) is open over everything: the wallpaper and the
+    // right panel's visualiser stop.
+    property bool theatre: false
     // A game is open (Proton or gamescope, not a launcher, or a window that says it's a game),
     // on any workspace: the wallpaper stops.
     property bool game: false
@@ -48,6 +52,7 @@ Singleton {
                     hypr.active = s.active.id;
                     hypr.paused = s.active.hasfullscreen === true;
                     hypr.refreshRate = Math.round(s.monitors.find(m => m.focused).refreshRate);
+                    hypr.monitor = s.monitors.find(m => m.focused).name;
                     const shown = s.clients.filter(c => c.mapped && !c.hidden);
                     // Launchers (Battle.net) and untitled helper windows run under the same class.
                     hypr.game = shown.some(c => c.contentType === "game" || /^(steam_app_\d+|gamescope)$/.test(c.class)
