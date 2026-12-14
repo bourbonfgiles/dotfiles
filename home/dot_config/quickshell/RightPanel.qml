@@ -85,7 +85,7 @@ PanelWindow {
     property string eqLine: ""
     readonly property int fps: Math.min(120, Hypr.refreshRate) // 0 until known
     // Started a moment after the rate (or the pause) changes, once the command has it.
-    readonly property bool eqWanted: !Hypr.paused && fps > 0
+    readonly property bool eqWanted: !Hypr.paused && !Hypr.theatre && fps > 0
     onEqWantedChanged: Qt.callLater(() => cava.running = panel.eqWanted)
     Process {
         id: cava

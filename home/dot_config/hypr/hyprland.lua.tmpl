@@ -209,8 +209,8 @@ key(mod .. " + R", hl.dsp.exec_cmd(bin .. "hypr-dropdown research"
     .. " ghostty.research ghostty --class=ghostty.research --gtk-single-instance=false -e $SHELL -ic claude"
     .. " -- ghostty.research ghostty --class=ghostty.research --gtk-single-instance=false -e $SHELL -ic claude"),
     "Research: two Claude Code sessions")
--- The full cava visualizer, themed by cava/config.
-popout("cava",     mod .. " + A", "ghostty.cava",       "ghostty --class=ghostty.cava --gtk-single-instance=false -e $SHELL -ic cava", "Visualizer (cava)")
+-- Theatre: Quickshell's overlay (Theatre.qml): art, spectrum and lyrics.
+key(mod .. " + A", hl.dsp.exec_cmd("qs ipc call theatre toggle"), "Theatre: art, spectrum and lyrics")
 -- The cheat sheet: every described bind, live from Hyprland. Any key closes it.
 popout("keys",     win .. " + slash", "ghostty.keys",   "ghostty --class=ghostty.keys --gtk-single-instance=false -e " .. bin .. "hypr-keys", "This cheat sheet")
 -- Win key + S, ONLYOFFICE's first key, still works.
@@ -221,12 +221,6 @@ hl.window_rule({
     name    = "dropdown-opacity",
     match   = { workspace = "special:dropdown" },
     opacity = 0.90,
-})
--- The visualizer at 80%, over the blurred desktop.
-hl.window_rule({
-    name    = "cava-opacity",
-    match   = { class = "^ghostty\\.cava$" },
-    opacity = 0.80,
 })
 
 -- The wallpaper and the panels share the background layer, and the wallpaper
