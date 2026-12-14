@@ -10,7 +10,13 @@
 {{- range $profiles }} {{ base (dir .) }}{{ end }}
 set -eu
 root={{ $root | quote }}
-pref='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
+# Firefox ignores userChrome.css without the first. The rest turn off every
+# preview: Glance pop-ups, AI link previews and tab hover cards.
+wanted='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+user_pref("zen.glance.enabled", false);
+user_pref("browser.ml.linkPreview.enabled", false);
+user_pref("browser.tabs.hoverPreview.enabled", false);
+user_pref("browser.tabs.hoverPreview.showThumbnails", false);'
 
 # Zen writes prefs.js the first time a profile starts.
 if [ -z "$(find "$root" -mindepth 2 -maxdepth 3 -name prefs.js 2>/dev/null)" ]; then
@@ -24,6 +30,17 @@ find "$root" -mindepth 2 -maxdepth 3 -name prefs.js | while IFS= read -r prefs; 
   cat > "$profile/chrome/userChrome.css" <<'EOF'
 {{ template "zen-userChrome.css" . }}
 EOF
-  # Firefox ignores userChrome.css without this. user.js is read on every start.
-  grep -qxF "$pref" "$profile/user.js" 2>/dev/null || printf '%s\n' "$pref" >> "$profile/user.js"
+  # user.js is read on every start and overrides prefs.js.
+  printf '%s\n' "$wanted" | while IFS= read -r pref; do
+    grep -qxF "$pref" "$profile/user.js" 2>/dev/null || printf '%s\n' "$pref" >> "$profile/user.js"
+  done
+  # Links from other apps open as a tab, not in the Little Zen pop-out. Zen keeps
+  # this in a mozlz4 file, not a pref: the magic, the JSON's length (56) and one
+  # lz4 block holding it uncompressed (token 0xF0, 15 + 41 literals). Only
+  # written when missing, so routes set up in Zen are kept.
+  routing="$profile/zen-space-routing.jsonlz4"
+  [ -e "$routing" ] || {
+    printf 'mozLz40\0\070\0\0\0\360\051'
+    printf '%s' '{"routes":[],"defaultRouteExternal":"most-recent-space"}'
+  } > "$routing"
 done
