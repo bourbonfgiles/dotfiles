@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# hypr-dropdown [--layout MSG]... NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
+# hypr-dropdown [--layout MSG]... [--layout-on CLASS] NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
 # app, or for several side by side (one CLASS CMD... per window, split by --;
 # the same CLASS twice means two of its windows). With every window already in
 # special:NAME it shows or hides it. Otherwise it fills the pop-out in order, so
@@ -9,11 +9,16 @@
 # (Albert, links) tile as usual. In master layout each window moved in becomes
 # the master, so the last slot is the master. Each --layout sends a layout
 # message (addmaster, mfact exact 0.26), in order, once the pop-out is filled
-# and shown.
+# and shown, with the last slot focused, or CLASS's first slot with --layout-on:
+# addmaster promotes the focused window unless it is already a master. The last
+# slot is focused at the end.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
-layouts=()
-while [[ $1 == --layout ]]; do layouts+=("$2"); shift 2; done
+layouts=() on=
+while [[ $1 == --layout || $1 == --layout-on ]]; do
+  if [[ $1 == --layout ]]; then layouts+=("$2"); else on=$2; fi
+  shift 2
+done
 name=$1
 shift
 
@@ -28,11 +33,12 @@ d() { hyprctl dispatch "$1" >/dev/null; }
 toggle() { d "hl.dsp.workspace.toggle_special(\"$name\")"; }
 move() { d "hl.dsp.window.move({ workspace = \"special:$name\", window = \"address:$1\", follow = false })"; }
 start() { setsid -f sh -c "exec $1" >/dev/null 2>&1 </dev/null; }
-# A class's windows, those already popped out first, then most recently used:
-# one "ADDRESS WORKSPACE" per line.
+hold="special:$name-hold"
+# A class's windows, those already popped out (or held) first, then most
+# recently used: one "ADDRESS WORKSPACE" per line.
 windows() {
-  hyprctl -j clients | jq -r --arg c "$1" --arg w "special:$name" \
-    '[.[] | select(.class == $c)] | sort_by([.workspace.name != $w, .focusHistoryID]) | .[] | "\(.address) \(.workspace.name)"'
+  hyprctl -j clients | jq -r --arg c "$1" --arg w "special:$name" --arg h "$hold" \
+    '[.[] | select(.class == $c)] | sort_by([.workspace.name != $w and .workspace.name != $h, .focusHistoryID]) | .[] | "\(.address) \(.workspace.name)"'
 }
 
 # Complete: as many of each class popped out as asked for.
@@ -44,6 +50,14 @@ for c in "${!want[@]}"; do
   ((inside >= want[$c])) || complete=0
 done
 if ((complete)); then toggle; exit; fi
+
+# Part-filled (an app was closed): hold the rest aside, so the pop-out empties,
+# its layout resets, and every slot refills in order.
+for c in "${!want[@]}"; do
+  while read -r addr ws; do
+    [[ $ws == "special:$name" ]] && d "hl.dsp.window.move({ workspace = \"$hold\", window = \"address:$addr\", follow = false })"
+  done < <(windows "$c")
+done
 
 # Start the apps with no window at all together, once each.
 started=()
@@ -60,6 +74,7 @@ done
 # Fill the slots in order. A slot whose app is running with every window taken
 # runs its command again, for a new window.
 taken=" " moved=
+declare -A slot=()
 for i in "${!classes[@]}"; do
   c=${classes[i]}
   for _ in $(seq 150); do
@@ -70,6 +85,7 @@ for i in "${!classes[@]}"; do
     if [[ -n $w ]]; then
       [[ $ws == "special:$name" ]] || move "$w"
       taken+="$w " moved=$w
+      slot[$c]=${slot[$c]:-$w}
       break
     fi
     if ((!started[i])) && [[ -n $(windows "$c") ]]; then
@@ -83,5 +99,7 @@ done
 
 shown=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
 [[ $shown == "special:$name" ]] || toggle
-d "hl.dsp.focus({ window = \"address:$moved\" })"
+focus() { d "hl.dsp.focus({ window = \"address:$1\" })"; }
+[[ -n $on && -n ${slot[$on]:-} ]] && focus "${slot[$on]}" || focus "$moved"
 for l in "${layouts[@]}"; do d "hl.dsp.layout(\"$l\")"; done
+focus "$moved"
