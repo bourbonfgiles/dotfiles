@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
-# hypr-dropdown [--layout MSG] NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
+# hypr-dropdown [--layout MSG]... NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
 # app, or for several side by side (one CLASS CMD... per window, split by --;
 # the same CLASS twice means two of its windows). With every window already in
-# special:NAME it shows or hides it. Otherwise it fills the pop-out in order, so
-# the first lands on the left: each slot takes the app's most recently used
-# window, starting the app if it has none, or running CMD again for a new
-# window if it is running with none to spare. Windows opened any other way
-# (Albert, links) tile as usual. In master layout each window moved in becomes
-# the master, so the last slot is the master. --layout sends a layout message
-# (mfact exact 0.26) once the pop-out is filled and shown.
+# special:NAME it shows or hides it. Otherwise it fills the pop-out: each slot
+# takes the app's most recently used window, starting the app if it has none,
+# or running CMD again for a new window if it is running with none to spare.
+# Windows opened any other way (Albert, links) tile as usual. Each --layout
+# sends a layout message (addmaster, mfact exact 0.26), in order, once the
+# pop-out is filled and shown. Then the windows are swapped into slot order,
+# read top to bottom, left to right: where the layout first puts a window
+# depends on whether it was started or moved, so only the swaps are reliable.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
-layout=
-if [[ $1 == --layout ]]; then layout=$2; shift 2; fi
+layouts=()
+while [[ $1 == --layout ]]; do layouts+=("$2"); shift 2; done
 name=$1
 shift
 
@@ -27,11 +28,12 @@ d() { hyprctl dispatch "$1" >/dev/null; }
 toggle() { d "hl.dsp.workspace.toggle_special(\"$name\")"; }
 move() { d "hl.dsp.window.move({ workspace = \"special:$name\", window = \"address:$1\", follow = false })"; }
 start() { setsid -f sh -c "exec $1" >/dev/null 2>&1 </dev/null; }
-# A class's windows, those already popped out first, then most recently used:
-# one "ADDRESS WORKSPACE" per line.
+hold="special:$name-hold"
+# A class's windows, those already popped out (or held) first, then most
+# recently used: one "ADDRESS WORKSPACE" per line.
 windows() {
-  hyprctl -j clients | jq -r --arg c "$1" --arg w "special:$name" \
-    '[.[] | select(.class == $c)] | sort_by([.workspace.name != $w, .focusHistoryID]) | .[] | "\(.address) \(.workspace.name)"'
+  hyprctl -j clients | jq -r --arg c "$1" --arg w "special:$name" --arg h "$hold" \
+    '[.[] | select(.class == $c)] | sort_by([.workspace.name != $w and .workspace.name != $h, .focusHistoryID]) | .[] | "\(.address) \(.workspace.name)"'
 }
 
 # Complete: as many of each class popped out as asked for.
@@ -43,6 +45,14 @@ for c in "${!want[@]}"; do
   ((inside >= want[$c])) || complete=0
 done
 if ((complete)); then toggle; exit; fi
+
+# Part-filled (an app was closed): hold the rest aside, so the pop-out empties,
+# its layout resets, and every slot refills in order.
+for c in "${!want[@]}"; do
+  while read -r addr ws; do
+    [[ $ws == "special:$name" ]] && d "hl.dsp.window.move({ workspace = \"$hold\", window = \"address:$addr\", follow = false })"
+  done < <(windows "$c")
+done
 
 # Start the apps with no window at all together, once each.
 started=()
@@ -83,4 +93,23 @@ done
 shown=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
 [[ $shown == "special:$name" ]] || toggle
 d "hl.dsp.focus({ window = \"address:$moved\" })"
-[[ -z $layout ]] || d "hl.dsp.layout(\"$layout\")"
+for l in "${layouts[@]}"; do d "hl.dsp.layout(\"$l\")"; done
+
+# Swap into slot order. Same-class windows are interchangeable, so compare
+# classes; each swap fixes one place, and the result is read back each time.
+want_order=${classes[*]}
+for _ in "${classes[@]}"; do
+  mapfile -t now < <(hyprctl -j clients | jq -r --arg w "special:$name" \
+    '[.[] | select(.workspace.name == $w and (.floating | not))] | sort_by([.at[1], .at[0]]) | .[] | "\(.class) \(.address)"')
+  ((${#now[@]} == ${#classes[@]})) || break
+  [[ "$(printf '%s\n' "${now[@]}" | cut -d' ' -f1 | paste -sd' ')" == "$want_order" ]] && break
+  for k in "${!classes[@]}"; do
+    [[ ${now[k]%% *} == "${classes[k]}" ]] && continue
+    for ((j = k + 1; j < ${#now[@]}; j++)); do
+      [[ ${now[j]%% *} == "${classes[k]}" ]] || continue
+      d "hl.dsp.window.swap({ window = \"address:${now[j]#* }\", target = \"address:${now[k]#* }\" })"
+      break
+    done
+    break
+  done
+done

@@ -167,7 +167,7 @@ hl.workspace_rule({
 key(mod .. " + grave", hl.dsp.workspace.toggle_special("dropdown"), "Terminals (quake)")
 
 -- Apps on the Alt key, by initial; Win key is for moving windows.
-popout("zen",      mod .. " + Z", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)")
+popout("zen",      mod .. " + Z", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)", "dwindle")
 popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
 popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
 -- ONLYOFFICE: one window, documents as tabs (Settings, Open file: in a tab).
@@ -188,20 +188,28 @@ key(mod .. " + M", hl.dsp.exec_cmd(bin .. "hypr-dropdown messaging org.signal.Si
 -- themselves still open as usual (StarCraft II on workspace 3).
 hl.workspace_rule({ workspace = "special:gaming", layout = "dwindle" })
 key(mod .. " + G", hl.dsp.exec_cmd(bin .. "hypr-dropdown gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam"), "Gaming: Discord and Steam")
--- Work: Neovide and sofka side by side, Neovide on the left, over a terminal
--- strip across the bottom. Master layout: the terminal, popped out last, is
--- the master, at the bottom (orientation); the other two share the rest, and
--- --layout shrinks the strip to 26% (layout_opts takes orientation, not mfact).
+-- Work: Neovide and sofka side by side, Neovide on the left, over two
+-- terminals side by side across the bottom. Master layout with the masters at
+-- the bottom (orientation); addmaster makes two of them, hypr-dropdown swaps
+-- the terminals into them (slot order, read top to bottom), and mfact shrinks
+-- the strip to 26% (layout_opts takes orientation, not mfact).
 -- sofka and the strip in their own Ghostty classes, apart from the terminals;
 -- $SHELL (brew's zsh) -i for brew's PATH: kubectl, editor.
 hl.workspace_rule({ workspace = "special:work", layout = "master", layout_opts = { orientation = "bottom" } })
-key(mod .. " + W", hl.dsp.exec_cmd(bin .. "hypr-dropdown --layout 'mfact exact 0.26' work"
+key(mod .. " + W", hl.dsp.exec_cmd(bin .. "hypr-dropdown --layout addmaster --layout 'mfact exact 0.26' work"
     .. " neovide flatpak run dev.neovide.neovide"
     .. " -- ghostty.sofka ghostty --class=ghostty.sofka --gtk-single-instance=false -e $SHELL -ic sofka"
+    .. " -- ghostty.work ghostty --class=ghostty.work --gtk-single-instance=false"
     .. " -- ghostty.work ghostty --class=ghostty.work --gtk-single-instance=false"),
-    "Work: Neovide, sofka and a terminal (or click the kube context)")
--- The full cava visualizer, themed by cava/config.
-popout("cava",     mod .. " + A", "ghostty.cava",       "ghostty --class=ghostty.cava --gtk-single-instance=false -e $SHELL -ic cava", "Visualizer (cava)")
+    "Work: Neovide, sofka and two terminals (or click the kube context)")
+-- Research: two Claude Code sessions side by side, in their own Ghostty class.
+hl.workspace_rule({ workspace = "special:research", layout = "dwindle" })
+key(mod .. " + R", hl.dsp.exec_cmd(bin .. "hypr-dropdown research"
+    .. " ghostty.research ghostty --class=ghostty.research --gtk-single-instance=false -e $SHELL -ic claude"
+    .. " -- ghostty.research ghostty --class=ghostty.research --gtk-single-instance=false -e $SHELL -ic claude"),
+    "Research: two Claude Code sessions")
+-- Theatre: Quickshell's overlay (Theatre.qml): art, spectrum and lyrics.
+key(mod .. " + A", hl.dsp.exec_cmd("qs ipc call theatre toggle"), "Theatre: art, spectrum and lyrics")
 -- The cheat sheet: every described bind, live from Hyprland. Any key closes it.
 popout("keys",     win .. " + slash", "ghostty.keys",   "ghostty --class=ghostty.keys --gtk-single-instance=false -e " .. bin .. "hypr-keys", "This cheat sheet")
 -- Win key + S, ONLYOFFICE's first key, still works.
@@ -212,12 +220,6 @@ hl.window_rule({
     name    = "dropdown-opacity",
     match   = { workspace = "special:dropdown" },
     opacity = 0.90,
-})
--- The visualizer at 80%, over the blurred desktop.
-hl.window_rule({
-    name    = "cava-opacity",
-    match   = { class = "^ghostty\\.cava$" },
-    opacity = 0.80,
 })
 
 -- The wallpaper and the panels share the background layer, and the wallpaper
