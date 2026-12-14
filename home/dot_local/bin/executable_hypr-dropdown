@@ -1,24 +1,19 @@
 #!/usr/bin/env bash
-# hypr-dropdown [--layout MSG]... [--layout-on CLASS] NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
+# hypr-dropdown [--layout MSG]... NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
 # app, or for several side by side (one CLASS CMD... per window, split by --;
 # the same CLASS twice means two of its windows). With every window already in
-# special:NAME it shows or hides it. Otherwise it fills the pop-out in order, so
-# the first lands on the left: each slot takes the app's most recently used
-# window, starting the app if it has none, or running CMD again for a new
-# window if it is running with none to spare. Windows opened any other way
-# (Albert, links) tile as usual. In master layout each window moved in becomes
-# the master, so the last slot is the master. Each --layout sends a layout
-# message (addmaster, mfact exact 0.26), in order, once the pop-out is filled
-# and shown, with the last slot focused, or CLASS's first slot with --layout-on:
-# addmaster promotes the focused window unless it is already a master. The last
-# slot is focused at the end.
+# special:NAME it shows or hides it. Otherwise it fills the pop-out: each slot
+# takes the app's most recently used window, starting the app if it has none,
+# or running CMD again for a new window if it is running with none to spare.
+# Windows opened any other way (Albert, links) tile as usual. Each --layout
+# sends a layout message (addmaster, mfact exact 0.26), in order, once the
+# pop-out is filled and shown. Then the windows are swapped into slot order,
+# read top to bottom, left to right: where the layout first puts a window
+# depends on whether it was started or moved, so only the swaps are reliable.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
-layouts=() on=
-while [[ $1 == --layout || $1 == --layout-on ]]; do
-  if [[ $1 == --layout ]]; then layouts+=("$2"); else on=$2; fi
-  shift 2
-done
+layouts=()
+while [[ $1 == --layout ]]; do layouts+=("$2"); shift 2; done
 name=$1
 shift
 
@@ -74,7 +69,6 @@ done
 # Fill the slots in order. A slot whose app is running with every window taken
 # runs its command again, for a new window.
 taken=" " moved=
-declare -A slot=()
 for i in "${!classes[@]}"; do
   c=${classes[i]}
   for _ in $(seq 150); do
@@ -85,7 +79,6 @@ for i in "${!classes[@]}"; do
     if [[ -n $w ]]; then
       [[ $ws == "special:$name" ]] || move "$w"
       taken+="$w " moved=$w
-      slot[$c]=${slot[$c]:-$w}
       break
     fi
     if ((!started[i])) && [[ -n $(windows "$c") ]]; then
@@ -99,7 +92,24 @@ done
 
 shown=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
 [[ $shown == "special:$name" ]] || toggle
-focus() { d "hl.dsp.focus({ window = \"address:$1\" })"; }
-[[ -n $on && -n ${slot[$on]:-} ]] && focus "${slot[$on]}" || focus "$moved"
+d "hl.dsp.focus({ window = \"address:$moved\" })"
 for l in "${layouts[@]}"; do d "hl.dsp.layout(\"$l\")"; done
-focus "$moved"
+
+# Swap into slot order. Same-class windows are interchangeable, so compare
+# classes; each swap fixes one place, and the result is read back each time.
+want_order=${classes[*]}
+for _ in "${classes[@]}"; do
+  mapfile -t now < <(hyprctl -j clients | jq -r --arg w "special:$name" \
+    '[.[] | select(.workspace.name == $w and (.floating | not))] | sort_by([.at[1], .at[0]]) | .[] | "\(.class) \(.address)"')
+  ((${#now[@]} == ${#classes[@]})) || break
+  [[ "$(printf '%s\n' "${now[@]}" | cut -d' ' -f1 | paste -sd' ')" == "$want_order" ]] && break
+  for k in "${!classes[@]}"; do
+    [[ ${now[k]%% *} == "${classes[k]}" ]] && continue
+    for ((j = k + 1; j < ${#now[@]}; j++)); do
+      [[ ${now[j]%% *} == "${classes[k]}" ]] || continue
+      d "hl.dsp.window.swap({ window = \"address:${now[j]#* }\", target = \"address:${now[k]#* }\" })"
+      break
+    done
+    break
+  done
+done
