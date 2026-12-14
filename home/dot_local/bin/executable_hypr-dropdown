@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
-# hypr-dropdown NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
+# hypr-dropdown [--layout MSG] NAME CLASS CMD... [-- CLASS CMD...]: the pop-out shortcut for an
 # app, or for several side by side (one CLASS CMD... per window, split by --;
 # the same CLASS twice means two of its windows). With every window already in
 # special:NAME it shows or hides it. Otherwise it fills the pop-out in order, so
 # the first lands on the left: each slot takes the app's most recently used
 # window, starting the app if it has none, or running CMD again for a new
 # window if it is running with none to spare. Windows opened any other way
-# (Albert, links) tile as usual.
+# (Albert, links) tile as usual. In master layout each window moved in becomes
+# the master, so the last slot is the master. --layout sends a layout message
+# (mfact exact 0.26) once the pop-out is filled and shown.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
+layout=
+if [[ $1 == --layout ]]; then layout=$2; shift 2; fi
 name=$1
 shift
 
@@ -79,3 +83,4 @@ done
 shown=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .specialWorkspace.name')
 [[ $shown == "special:$name" ]] || toggle
 d "hl.dsp.focus({ window = \"address:$moved\" })"
+[[ -z $layout ]] || d "hl.dsp.layout(\"$layout\")"
