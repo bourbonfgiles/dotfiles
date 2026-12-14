@@ -21,7 +21,7 @@ PanelWindow {
 
     readonly property string bin: "$HOME/.local/bin/"
     function popout(args) { return bin + "hypr-dropdown " + args }
-    readonly property string work: popout("work neovide flatpak run dev.neovide.neovide -- ghostty.sofka ghostty --class=ghostty.sofka --gtk-single-instance=false -e $SHELL -ic sofka")
+    readonly property string work: popout("--layout 'mfact exact 0.26' work neovide flatpak run dev.neovide.neovide -- ghostty.sofka ghostty --class=ghostty.sofka --gtk-single-instance=false -e $SHELL -ic sofka -- ghostty.work ghostty --class=ghostty.work --gtk-single-instance=false")
     readonly property string calendar: popout("calendar org.gnome.Calendar flatpak run org.gnome.Calendar")
 
     // ── Left ──
@@ -223,7 +223,7 @@ PanelWindow {
             { header: "Apps" },
             { label: "Terminals (quake)", key: "Alt+`", cmd: "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"dropdown\")'" },
             { label: "Browser (Zen)", key: "Alt+Z", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
-            { label: "Work (Neovide, sofka)", key: "Alt+W", cmd: bar.work },
+            { label: "Work (Neovide, sofka, terminal)", key: "Alt+W", cmd: bar.work },
             { label: "Files", key: "Alt+E", cmd: bar.popout("files org.gnome.Nautilus nautilus --new-window") },
             { label: "Music (Spotify)", key: "Alt+S", cmd: bar.popout("spotify spotify flatpak run com.spotify.Client") },
             { label: "ONLYOFFICE", key: "Alt+D", cmd: bar.popout("office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors") },
