@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# What has the keyboard, for when a game stops taking keys (Alt+Shift+F12):
+# the focused window, every window by focus order, the layers and the input
+# devices, saved to ~/.local/state/hypr-snapshots/.
+set -euo pipefail
+dir=${XDG_STATE_HOME:-$HOME/.local/state}/hypr-snapshots
+mkdir -p "$dir"
+out=$dir/$(date +%F_%H-%M-%S).txt
+{
+  echo "== focused window"
+  hyprctl -j activewindow | jq '{class, title, address, workspace: .workspace.name, xwayland, floating, fullscreen}'
+  echo "== windows, most recently focused first"
+  hyprctl -j clients | jq -r 'sort_by(.focusHistoryID)[] | "\(.focusHistoryID)\t\(.workspace.name)\t\(.class)\t\(.title)\tmapped=\(.mapped) hidden=\(.hidden) float=\(.floating) \(.size[0])x\(.size[1])"'
+  echo "== layers"
+  hyprctl -j layers | jq -r '.. | objects | select(.namespace?) | "\(.namespace)\t\(.x),\(.y) \(.w)x\(.h)"'
+  echo "== keyboards"
+  hyprctl -j devices | jq -r '.keyboards[] | "\(.name)\tmain=\(.main) active_keymap=\(.active_keymap)"'
+} > "$out" 2>&1
+notify-send -a Hyprland "Snapshot saved" "${out/#$HOME/\~}"
