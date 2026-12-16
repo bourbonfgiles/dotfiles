@@ -258,6 +258,19 @@ hl.window_rule({
     idle_inhibit    = "focus",
 })
 
+-- Battle.net's other windows (the launcher, and small popups it maps over
+-- the gaming workspace) never take focus when they appear: one took the
+-- keyboard from SC2 mid-match while the mouse still worked.
+hl.window_rule({
+    name             = "battlenet-no-focus",
+    match            = { class = "^steam_app_\\d+$", title = "negative:^StarCraft II$" },
+    no_initial_focus = true,
+})
+-- If the keys still go astray: Alt+F12 hands the keyboard back to SC2, and
+-- Alt+Shift+F12 saves what had it (hypr-snapshot) for working out why.
+key(mod .. " + F12",         hl.dsp.focus({ window = "title:^StarCraft II$" }), "Give the keyboard back to StarCraft II")
+key(mod .. " + SHIFT + F12", hl.dsp.exec_cmd(bin .. "hypr-snapshot"),            "Snapshot what has the keyboard")
+
 -- No idle lock while any window is fullscreen: a game or a
 -- video doesn't count as activity to hypridle.
 hl.window_rule({
