@@ -207,31 +207,52 @@ PanelWindow {
     }
     Timer { interval: 4000; running: !Hypr.paused; repeat: true; triggeredOnStart: true; onTriggered: ping.running = true }
 
-    // Processes: top measures each 2 s window; the first report (since boot) is skipped.
+    // Processes: top measures each 2 s window; the first report (since boot) is
+    // skipped. awk keeps the five busiest and the five largest of each report,
+    // so Quickshell parses 10 lines, not the whole process list: that took
+    // ~150 ms on this thread every 2 s, a visible hitch in every panel. top
+    // shortens large sizes (1.9g) even with -e k; awk turns them back to KiB.
     property var procs: []
-    property int topRuns: 0
-    property string topBuf: ""
+    property var mems: []
+    property var cpuBuf: []
+    property var memBuf: []
     Process {
         running: !Hypr.paused
-        command: ["top", "-b", "-d", "2", "-w", "512", "-e", "k", "-o", "%CPU"]
+        command: ["awk", `BEGIN {
+            c = "top -b -d 2 -w 512 -e k -o %CPU"
+            while ((c | getline l) > 0) {
+                if (l ~ /^ *top - /) { if (n && runs >= 2) emit(); n = 0; runs++ }
+                else if (l ~ /^ *[0-9]/) {
+                    split(l, f, " "); n++; cpu[n] = f[9]; res[n] = kib(f[6]); nm[n] = f[12]
+                    for (i = 13; i <= length(f); i++) nm[n] = nm[n] " " f[i]
+                }
+            }
+        }
+        function kib(s) { return s ~ /t$/ ? s * 1073741824 : s ~ /g$/ ? s * 1048576 : s ~ /m$/ ? s * 1024 : s + 0 }
+        function emit(   i, j, best, used) {
+            for (i = 1; i <= 5 && i <= n; i++) print "cpu\t" nm[i] "\t" cpu[i] "\t" res[i]
+            for (j = 1; j <= 5 && j <= n; j++) {
+                best = 0
+                for (i = 1; i <= n; i++) if (!(i in used) && (!best || res[i] > res[best])) best = i
+                used[best] = 1; print "mem\t" nm[best] "\t" cpu[best] "\t" res[best]
+            }
+            print "end"; fflush()
+        }`]
         stdout: SplitParser {
             onRead: line => {
-                if (/^\s*top - /.test(line)) {
-                    if (panel.topRuns >= 2)
-                        panel.procs = panel.topBuf.split("\n").filter(l => /^\s*\d/.test(l)).map(l => {
-                            const f = l.trim().split(/\s+/);
-                            return { name: f.slice(11).join(" "), cpu: +f[8], res: +f[5] * 1024 };
-                        });
-                    panel.topRuns++;
-                    panel.topBuf = "";
+                const f = line.split("\t");
+                if (f[0] === "end") {
+                    panel.procs = panel.cpuBuf; panel.mems = panel.memBuf;
+                    panel.cpuBuf = []; panel.memBuf = [];
                 } else {
-                    panel.topBuf += line + "\n";
+                    const p = { name: f[1], cpu: +f[2], res: +f[3] * 1024 };
+                    if (f[0] === "cpu") panel.cpuBuf = panel.cpuBuf.concat([p]); else panel.memBuf = panel.memBuf.concat([p]);
                 }
             }
         }
     }
-    readonly property var topCpu: procs.slice(0, 5)
-    readonly property var topMem: procs.slice().sort((a, b) => b.res - a.res).slice(0, 5)
+    readonly property var topCpu: procs
+    readonly property var topMem: mems
 
     // ~/repos at a glance: branch, uncommitted changes, unpushed commits, and
     // branches whose upstream is gone (merged and deleted on GitHub). No fetching.
