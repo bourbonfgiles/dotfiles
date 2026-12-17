@@ -1,5 +1,6 @@
 {{ if ne .chezmoi.os "linux" }}
 .var
+.config/autostart
 .config/hypr
 .config/mako
 .config/gtk-4.0
