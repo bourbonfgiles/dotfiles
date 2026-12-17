@@ -3,7 +3,7 @@ import Quickshell.Wayland
 import QtQuick
 
 // Animated synthwave wallpaper: os_build's layers (synthwave.py with a
-// layers_dir) under synthwave.frag, at 30 fps. hyprlock and GDM keep the still
+// layers_dir) under synthwave.frag, at 60 fps. hyprlock and GDM keep the still
 // synthwave.png.
 Variants {
     model: Quickshell.screens
@@ -29,12 +29,12 @@ Variants {
             fragmentShader: dir + "synthwave.frag.qsb"
         }
 
-        // 30 fps, not the monitor's 240: the motion is slow. 10 fps while windows
+        // 60 fps, not the monitor's 240: the motion is slow. 10 fps while windows
         // cover part of the free area; stopped when they cover almost all of it,
         // under a fullscreen window or the theatre, or while a game is open. Time wraps at the
         // shader's LOOP (60 s), where every motion is back where it started.
         readonly property real covered: Hypr.cover[modelData.name] || 0
-        readonly property int fps: Hypr.paused || Hypr.game || Hypr.theatre || covered > 0.9 ? 0 : covered > 0 ? 10 : 30
+        readonly property int fps: Hypr.paused || Hypr.game || Hypr.theatre || covered > 0.9 ? 0 : covered > 0 ? 10 : 60
         Timer {
             readonly property real start: Date.now()
             interval: 1000 / Math.max(1, fps); running: fps > 0; repeat: true
