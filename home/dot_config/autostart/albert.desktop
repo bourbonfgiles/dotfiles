@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Albert
+Exec=albert --platform xcb
+Icon=albert
+X-GNOME-Autostart-Delay=3
+# Hyprland runs albert.service instead; a second instance exits with an error.
+NotShowIn=Hyprland;
