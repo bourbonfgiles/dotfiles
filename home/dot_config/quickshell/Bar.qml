@@ -90,10 +90,11 @@ PanelWindow {
         spacing: 6
 
         Pill {
-            // A failed user service: red, names in the tooltip. System units
-            // are left out: Silverblue's systemd-remount-fs always fails.
+            // Failed services, system and user: red, names in the tooltip.
+            // Silverblue's systemd-remount-fs always fails, so it's left out.
             Chip {
                 id: failed
+                readonly property string ignored: "systemd-remount-fs.service"
                 property var units: []
                 text: units.length ? Theme.glyph(0xf071) + " " + units.length : ""
                 tip: units.join("\n")
@@ -101,12 +102,37 @@ PanelWindow {
                 bold: true
                 Process {
                     id: failedCheck
-                    command: Theme.host.concat(["systemctl", "--user", "--failed", "--no-legend", "--plain"])
+                    command: Theme.host.concat(["sh", "-c",
+                        "systemctl --failed --no-legend --plain; systemctl --user --failed --no-legend --plain"])
                     stdout: StdioCollector {
-                        onStreamFinished: failed.units = text.split("\n").filter(l => l.trim()).map(l => l.trim().split(/\s+/)[0])
+                        onStreamFinished: failed.units = text.split("\n").filter(l => l.trim())
+                            .map(l => l.trim().split(/\s+/)[0]).filter(u => u !== failed.ignored)
                     }
                 }
                 Timer { interval: 10000; running: !Hypr.paused; repeat: true; triggeredOnStart: true; onTriggered: failedCheck.running = true }
+                // Each system unit failure as it happens, from systemd's "unit
+                // failed" journal message: a notification, so one that runs
+                // again before you look is still in the history. User units
+                // already notify through uwsm's fumon.service.
+                Process {
+                    id: failureWatch
+                    running: true
+                    command: Theme.host.concat(["journalctl", "--follow", "--lines=0", "--output=json",
+                        "MESSAGE_ID=d9b373ed55a64feb8242e02dbe79a49c"])
+                    stdout: SplitParser {
+                        onRead: line => {
+                            let e;
+                            try { e = JSON.parse(line) } catch (err) { return }
+                            const unit = e.UNIT;
+                            if (!unit || e.USER_UNIT || unit === failed.ignored) return;
+                            Quickshell.execDetached(Theme.host.concat(["notify-send", "--app-name=systemd",
+                                "--icon=dialog-warning", unit + " failed", String(e.MESSAGE)]));
+                            failedCheck.running = true;
+                        }
+                    }
+                    onRunningChanged: if (!running) failureRestart.start()
+                }
+                Timer { id: failureRestart; interval: 5000; onTriggered: failureWatch.running = true }
             }
 
             PwObjectTracker { objects: [Pipewire.defaultAudioSink, Pipewire.defaultAudioSource] }

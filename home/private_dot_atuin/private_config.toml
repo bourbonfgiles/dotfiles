@@ -8,5 +8,6 @@ enter_accept = true
 filter_mode = "host"
 # Up starts on this shell session, so it behaves like plain zsh history
 filter_mode_shell_up_key_binding = "session"
-# Only save commands that succeed, so typos and failed attempts stay out
-store_failed = false
+# Save failed commands too, so Up can fix them. ~/.zshrc deletes a session's
+# failures when a command next succeeds, so they don't stay in history.
+store_failed = true
