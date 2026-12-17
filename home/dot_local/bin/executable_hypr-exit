@@ -1,12 +1,23 @@
 #!/usr/bin/env bash
 # Leave Hyprland only on a second press within 3 seconds; the first warns.
+# --now (the bar's menu) skips the warning. In the uwsm session, `uwsm stop`
+# stops the session's services before Hyprland, so none of them fail; the
+# plain Hyprland session can only exit.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
 mark=${XDG_RUNTIME_DIR:-/tmp}/hypr-exit
 
-if [[ -f $mark ]] && (($(date +%s) - $(stat -c %Y "$mark") < 3)); then
+leave() {
+  if [[ -n $(systemctl --user list-units --state=active --no-legend 'wayland-wm@*') ]]; then
+    uwsm stop
+  else
+    hyprctl dispatch 'hl.dsp.exit()' >/dev/null
+  fi
+}
+
+if [[ ${1-} == --now ]] || { [[ -f $mark ]] && (($(date +%s) - $(stat -c %Y "$mark") < 3)); }; then
   rm -f "$mark"
-  hyprctl dispatch 'hl.dsp.exit()' >/dev/null
+  leave
 else
   touch "$mark"
   notify-send -u critical -t 3000 -h string:x-canonical-private-synchronous:exit \
