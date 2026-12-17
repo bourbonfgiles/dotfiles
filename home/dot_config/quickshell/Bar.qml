@@ -284,7 +284,7 @@ PanelWindow {
         implicitWidth: 220
         items: [
             { label: "Lock", key: "Alt+L", cmd: "loginctl lock-session" },
-            { label: "Log out", key: "Alt+Shift+E", cmd: "hyprctl dispatch 'hl.dsp.exit()'" },
+            { label: "Log out", key: "Alt+Shift+E", cmd: bar.bin + "hypr-exit --now" },
             { label: "Suspend", cmd: "systemctl suspend" },
             { label: "Restart", cmd: "systemctl reboot" },
             { label: "Power off", cmd: "systemctl poweroff" }
