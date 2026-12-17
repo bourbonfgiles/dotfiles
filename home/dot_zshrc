@@ -95,6 +95,40 @@ fi
 # the password manager). After fzf, so its Ctrl+R wins; fzf keeps Ctrl+T, Alt+C.
 if command -v atuin >/dev/null; then
   eval "$(atuin init zsh)"
+
+  # Failed commands stay in Up until one succeeds, then they're deleted from
+  # this session (matched by exact text and exit code). Failures left by shells
+  # that closed first are swept an hour later, when a new shell starts.
+  typeset -ga _atuin_failed
+  _atuin_failed_cmd() { _atuin_last_cmd=$1 }
+  _atuin_failed_purge() {
+    local f
+    for f in "$@"; do
+      atuin search --filter-mode "${f%%|*}" --search-mode prefix --exit "${${f#*|}%%|*}" \
+        --delete -- "${f#*|*|}"
+    done >/dev/null 2>&1
+  }
+  _atuin_failed_track() {
+    local code=$?
+    if (( code )); then
+      [[ -n $_atuin_last_cmd ]] && _atuin_failed+=("session|$code|$_atuin_last_cmd")
+    elif (( $#_atuin_failed )); then
+      ( _atuin_failed_purge "${_atuin_failed[@]}" & )
+      _atuin_failed=()
+    fi
+    _atuin_last_cmd=
+  }
+  _atuin_failed_sweep() {
+    local line
+    atuin search --filter-mode global --exclude-exit 0 --exclude-exit -1 \
+      --before '1 hour ago' --format $'{exit}\t{command}' 2>/dev/null |
+      while IFS=$'\t' read -r code cmd; do
+        [[ $code == <-> && -n $cmd ]] && _atuin_failed_purge "global|$code|$cmd"
+      done
+  }
+  add-zsh-hook preexec _atuin_failed_cmd
+  add-zsh-hook precmd _atuin_failed_track
+  ( _atuin_failed_sweep & )
 fi
 
 # Config locations
