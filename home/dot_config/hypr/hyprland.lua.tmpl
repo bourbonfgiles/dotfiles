@@ -39,7 +39,9 @@ hl.permission({ binary = ".*", type = "plugin", mode = "deny" })
 -- and stops them at logout; nothing is enabled, so none start in GNOME. They
 -- need Hyprland's instance signature, which systemd doesn't have until it's
 -- imported, and units that require graphical-session.target fail if started
--- before GDM brings it up, so wait for it.
+-- before GDM brings it up, so wait for it. Log in to the "Hyprland (uwsm-managed)"
+-- session: uwsm runs Hyprland as a user unit, so a reboot stops these services
+-- before the compositor instead of yanking it from under them.
 hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE && "
         .. "until systemctl --user -q is-active graphical-session.target; do sleep 0.2; done && "
