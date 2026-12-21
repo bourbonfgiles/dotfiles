@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# What has the keyboard, for when a game stops taking keys (Alt+Shift+F12):
+# What has the keyboard, for when a game stops taking keys (Super+Shift+F12):
 # the focused window, every window by focus order, the layers and the input
 # devices, saved to ~/.local/state/hypr-snapshots/.
 set -euo pipefail

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# hypr-alttab [prev]: Alt+Tab. Normally cycles windows on the workspace. Over a
+# hypr-alttab [prev]: Super+Tab. Normally cycles windows on the workspace. Over a
 # fullscreen window (a game) it goes back to the previous workspace instead:
 # focusing another window there would make Hyprland drop the game out of
 # fullscreen (misc:on_focus_under_fullscreen), and Wine games don't recover.
