@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # The keybind cheat sheet: every bind with a description, read live from
-# Hyprland so it can't drift from the config. Named by the physical keys
-# (kb_options swaps left Alt and Super). Any key closes it.
+# Hyprland so it can't drift from the config. Any key closes it.
 set -euo pipefail
 export PATH=/usr/bin:$PATH
 
 hyprctl -j binds | jq -r '
-  def mods: [ (if . % 128 >= 64 then "Alt key" else empty end),
-              (if . % 16 >= 8 then "Win key" else empty end),
+  def mods: [ (if . % 128 >= 64 then "Super" else empty end),
+              (if . % 16 >= 8 then "Alt" else empty end),
               (if . % 8 >= 4 then "Ctrl" else empty end),
               (if . % 2 == 1 then "Shift" else empty end) ];
   def key: {"grave": "`", "slash": "/", "Return": "Enter", "space": "Space",

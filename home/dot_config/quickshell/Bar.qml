@@ -247,17 +247,17 @@ PanelWindow {
         hold: 4000
         items: [
             { header: "Apps" },
-            { label: "Terminals (quake)", key: "Alt+`", cmd: "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"dropdown\")'" },
-            { label: "Browser (Zen)", key: "Alt+Z", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
-            { label: "Work (Neovide, sofka, terminals)", key: "Alt+W", cmd: bar.work },
-            { label: "Files", key: "Alt+E", cmd: bar.popout("files org.gnome.Nautilus nautilus --new-window") },
-            { label: "Music (Spotify)", key: "Alt+S", cmd: bar.popout("spotify spotify flatpak run com.spotify.Client") },
-            { label: "ONLYOFFICE", key: "Alt+D", cmd: bar.popout("office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors") },
-            { label: "Calendar", key: "Alt+C", cmd: bar.calendar },
-            { label: "Messaging (Signal, WhatsApp)", key: "Alt+M", cmd: bar.popout("messaging org.signal.Signal flatpak run org.signal.Signal -- com.rtosta.zapzap flatpak run com.rtosta.zapzap") },
-            { label: "Gaming (Discord, Steam)", key: "Alt+G", cmd: bar.popout("gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam") },
-            { label: "Theatre (art, spectrum, lyrics)", key: "Alt+A", cmd: "qs ipc call theatre toggle" },
-            { label: "Launcher (Albert)", key: "Win+Space", cmd: "albert toggle" },
+            { label: "Terminals (quake)", key: "Super+`", cmd: "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"dropdown\")'" },
+            { label: "Browser (Zen)", key: "Super+Z", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
+            { label: "Work (Neovide, sofka, terminals)", key: "Super+W", cmd: bar.work },
+            { label: "Files", key: "Super+E", cmd: bar.popout("files org.gnome.Nautilus nautilus --new-window") },
+            { label: "Music (Spotify)", key: "Super+S", cmd: bar.popout("spotify spotify flatpak run com.spotify.Client") },
+            { label: "ONLYOFFICE", key: "Super+D", cmd: bar.popout("office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors") },
+            { label: "Calendar", key: "Super+C", cmd: bar.calendar },
+            { label: "Messaging (Signal, WhatsApp)", key: "Super+M", cmd: bar.popout("messaging org.signal.Signal flatpak run org.signal.Signal -- com.rtosta.zapzap flatpak run com.rtosta.zapzap") },
+            { label: "Gaming (Discord, Steam)", key: "Super+G", cmd: bar.popout("gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam") },
+            { label: "Theatre (art, spectrum, lyrics)", key: "Super+A", cmd: "qs ipc call theatre toggle" },
+            { label: "Launcher (Albert)", key: "Super+Space", cmd: "albert toggle" },
             { sep: true },
             { header: "Tools" },
             { label: "Screenshot to clipboard", key: "Print", cmd: "sleep 0.3; " + bar.bin + "screenshot" },
@@ -265,7 +265,7 @@ PanelWindow {
             { label: "Colour picker", cmd: "sleep 0.3; hyprpicker -a" },
             { label: "Switch audio output", cmd: bar.bin + "audio-switch" },
             { label: "Do not disturb", cmd: bar.bin + "bar-dnd toggle" },
-            { label: "Keybind cheat sheet", key: "Win+/", cmd: bar.popout("keys ghostty.keys ghostty --class=ghostty.keys --gtk-single-instance=false -e " + bar.bin + "hypr-keys") },
+            { label: "Keybind cheat sheet", key: "Super+/", cmd: bar.popout("keys ghostty.keys ghostty --class=ghostty.keys --gtk-single-instance=false -e " + bar.bin + "hypr-keys") },
             { label: "Restart the bar and panels", cmd: "systemctl --user restart quickshell" },
             { sep: true },
             { header: "Theme" },
@@ -283,8 +283,8 @@ PanelWindow {
         button: power
         implicitWidth: 220
         items: [
-            { label: "Lock", key: "Alt+L", cmd: "loginctl lock-session" },
-            { label: "Log out", key: "Alt+Shift+E", cmd: bar.bin + "hypr-exit --now" },
+            { label: "Lock", key: "Super+L", cmd: "loginctl lock-session" },
+            { label: "Log out", key: "Super+Shift+E", cmd: bar.bin + "hypr-exit --now" },
             { label: "Suspend", cmd: "systemctl suspend" },
             { label: "Restart", cmd: "systemctl reboot" },
             { label: "Power off", cmd: "systemctl poweroff" }
