@@ -1,10 +1,11 @@
 # Atuin. History from every machine syncs (encrypted) so it survives reinstalls,
-# but search shows this machine's first: Mac and Linux commands differ.
+# but search shows this OS's first: Mac and Linux commands differ. ~/.zshrc
+# labels history by OS (ATUIN_HOST_NAME), so a hostname change doesn't split it.
 # Ctrl+R inside the search cycles host → session → directory → global.
 
 # Enter runs the selected command (Tab puts it on the line to edit)
 enter_accept = true
-# Ctrl+R starts on this machine's history
+# Ctrl+R starts on this OS's history
 filter_mode = "host"
 # Up starts on this shell session, so it behaves like plain zsh history
 filter_mode_shell_up_key_binding = "session"

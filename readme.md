@@ -43,6 +43,7 @@ chezmoi apply
 
 | Script | OS | Does | Runs again when |
 | --- | --- | --- | --- |
+| `00-hostname` | macOS, Linux | The static hostname from `[data.machine]` (`sudo`); skipped without one | the hostname changes |
 | `05-github` | all | SSH key (waits while you add it to GitHub), SSH remote for this repo, clones `kube_local` | never |
 | `10-brew` | all | Trusts the taps, `brew bundle` | `brewfile` changes |
 | `20-flatpaks` | Linux | Installs `flatpaks`, skipping apps already installed system-wide; makes Neovide the default for text and code files | the list changes |
@@ -79,11 +80,12 @@ Git identity:
 
 ## Machine-only data
 
-Kept out of Git in `~/.config/chezmoi/chezmoi.toml`, added by hand and kept by `chezmoi init`. Back the file up: a new
+Kept out of Git in `~/.config/chezmoi/chezmoi.toml`, added by hand (`[data.machine]` is asked for by `chezmoi init`) and kept by `chezmoi init`. Back the file up: a new
 machine gets these back only from a copy.
 
 | Table | Keys | Writes |
 | --- | --- | --- |
+| `[data.machine]` | `hostname` | The static hostname (`00-hostname`), so an OS image's new default can't rename the machine. Left blank, `chezmoi init` asks again next time |
 | `[data.git.work]` | `name`, `email` | `~/.config/git/config-work` (above) |
 | `[data.weather]` | `latitude`, `longitude` | The Quickshell weather panel's spot |
 | `[data.fitness]` | `book` (the workbook), `mount` (the drive it is on), `weather` (`lat`, `lon`, `from`), `plan` (routes, hills, holidays, races) | `~/.local/share/fitness/local.json` (all but `mount`), and `~/.config/systemd/user/fitness-update.path.d/local.conf`: the workbook's lock file to watch, bound to the drive's mount. The keys and their shape are in the fitness repo's `local.example.json` |

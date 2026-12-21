@@ -6,6 +6,17 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
 name = {{ .name | quote }}
 email = {{ .email | quote }}
 {{- end }}
+{{- /* This machine's hostname: asked once by init (only at a terminal, so CI isn't asked), then kept;
+       00-hostname sets it. Blank leaves the hostname to the OS image, which can change it on an upgrade. */ -}}
+{{- $hostname := dig "machine" "hostname" "" . }}
+{{- if and (not $hostname) stdinIsATTY }}
+{{-   $hostname = promptString "Hostname for this machine (blank: leave it to the OS)" "" }}
+{{- end }}
+{{- with $hostname }}
+
+[data.machine]
+hostname = {{ . | quote }}
+{{- end }}
 {{- /* Machine-only data, kept out of Git and kept by init: the weather spot
        (the Quickshell panel, as latitude and longitude), and a palette picked with `theme` when it isn't the
        repo's default. */ -}}
