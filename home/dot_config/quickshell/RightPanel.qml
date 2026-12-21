@@ -66,11 +66,8 @@ PanelWindow {
     function fetchWeather() { weatherFetch.running = true }
     Timer { interval: 30 * 60000; running: !Hypr.paused; repeat: true; triggeredOnStart: true; onTriggered: panel.fetchWeather() }
 
-    // ── Now playing: any MPRIS player, the playing one first ────────────────
-    readonly property var player: {
-        const ps = Mpris.players.values;
-        return ps.find(p => p.isPlaying) || ps[0] || null;
-    }
+    // ── Now playing: Spotify only, so browser videos never take it over ─────
+    readonly property var player: Mpris.players.values.find(p => p.dbusName === "org.mpris.MediaPlayer2.spotify") || null
     // MPRIS doesn't announce position changes; ask once a second, glide between.
     Timer {
         interval: 1000; running: panel.player !== null && !Hypr.paused; repeat: true
