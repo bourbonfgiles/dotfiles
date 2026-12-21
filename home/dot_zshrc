@@ -94,6 +94,12 @@ fi
 # Atuin: shell history in a local database, synced end-to-end encrypted (key in
 # the password manager). After fzf, so its Ctrl+R wins; fzf keeps Ctrl+T, Alt+C.
 if command -v atuin >/dev/null; then
+  # History is labelled by OS, not hostname, so renaming the machine doesn't hide
+  # its history from the host filter. Linux keeps the label its history has.
+  case $OSTYPE in
+    darwin*) export ATUIN_HOST_NAME=macos ;;
+    *) export ATUIN_HOST_NAME=fedora ;;
+  esac
   eval "$(atuin init zsh)"
 
   # Failed commands stay in Up until one succeeds, then they're deleted from
