@@ -1,0 +1,15 @@
+{{- with dig "machine" "hostname" "" . -}}
+#!/bin/sh
+# A static hostname from [data.machine]. Without one, the hostname follows the
+# OS image's default, and a rename leaves apps' profile locks naming the old
+# host: Chromium and Electron apps (Spotify, Signal, Discord) then quit at start.
+set -eu
+name={{ . | quote }}
+{{ if eq $.chezmoi.os "darwin" -}}
+for key in ComputerName HostName LocalHostName; do
+  [ "$(scutil --get "$key" 2>/dev/null)" = "$name" ] || sudo scutil --set "$key" "$name"
+done
+{{- else if eq $.chezmoi.os "linux" -}}
+[ "$(hostnamectl hostname --static)" = "$name" ] || sudo hostnamectl hostname "$name"
+{{- end }}
+{{ end -}}
