@@ -6,7 +6,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
 
-// The theatre (Alt+A, or `qs ipc call theatre toggle`): full screen on the
+// The theatre (Super+A, or `qs ipc call theatre toggle`): full screen on the
 // focused monitor, over the bar and panels, for sitting back with the music.
 // Three columns, 26/48/26: the cover as a turning record, a spectrum analyser
 // (cava), and synced lyrics from LRCLIB, over the track's colours. Esc or a

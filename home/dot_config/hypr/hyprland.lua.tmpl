@@ -4,8 +4,7 @@
 -- Every option, with examples: /usr/share/hypr/hyprland.lua
 
 local terminal = "ghostty"
-local mod      = "SUPER" -- the physical left Alt key (kb_options swaps them)
-local win      = "ALT"   -- the physical Win key
+local mod      = "SUPER" -- Alt is left to apps
 
 -- By description, not connector, so it survives HDMI/DP swaps.
 hl.monitor({ output = "desc:Philips Consumer Electronics Company 49M2C8900", mode = "5120x1440@240", position = "0x0", scale = 1 })
@@ -99,15 +98,13 @@ hl.config({
     -- UK layout; fast key repeat as in GNOME (StarCraft II).
     input = {
         kb_layout    = "gb",
-        -- Left Alt and Super swapped, Mac-style: the thumb key is mod.
-        kb_options   = "altwin:swap_lalt_lwin",
         repeat_delay = 175, -- ms: short for SC2 (corrosive bile and so on)
         repeat_rate  = 150, -- per second
         follow_mouse = 1,
     },
 })
 
--- Every bind with a description shows on the cheat sheet (Win key + /).
+-- Every bind with a description shows on the cheat sheet (Super + /).
 local function key(combo, action, desc, opts)
     opts = opts or {}
     opts.description = desc
@@ -116,14 +113,13 @@ end
 local bin = "~/.local/bin/"
 
 key(mod .. " + Return",        hl.dsp.exec_cmd(terminal),            "Terminal")
-key(win .. " + space",         hl.dsp.exec_cmd("albert toggle"),     "Launcher (Albert)")
+key(mod .. " + space",         hl.dsp.exec_cmd("albert toggle"),     "Launcher (Albert)")
 key(mod .. " + Tab",           hl.dsp.exec_cmd(bin .. "hypr-alttab"),      "Next window (from a fullscreen game: back to the last workspace)")
 key(mod .. " + SHIFT + Tab",   hl.dsp.exec_cmd(bin .. "hypr-alttab prev"), "Previous window")
 key(mod .. " + Q",             hl.dsp.window.close(),                "Close window")
 key(mod .. " + V",             hl.dsp.window.float({ action = "toggle" }), "Float / tile window")
 key(mod .. " + J",             hl.dsp.layout("swapwithmaster"),      "Window to the middle")
 key(mod .. " + L",             hl.dsp.exec_cmd("loginctl lock-session"), "Lock")
-hl.bind(win .. " + L",         hl.dsp.exec_cmd("loginctl lock-session"))
 key(mod .. " + SHIFT + E",     hl.dsp.exec_cmd(bin .. "hypr-exit"),  "Log out (press twice)")
 key("Print",                   hl.dsp.exec_cmd(bin .. "screenshot"), "Screenshot a region to the clipboard")
 key("SHIFT + Print",           hl.dsp.exec_cmd(bin .. "screenshot save"), "Screenshot, also saved to Pictures")
@@ -160,7 +156,7 @@ local function popout(name, combo, class, cmd, desc, layout)
 end
 
 -- Ghostty's quake dropdown: two terminals side by side, started the first
--- time. Dwindle splits them; mod, not ALT: the physical left Alt is Super here.
+-- time. Dwindle splits them.
 hl.workspace_rule({
     workspace        = "special:dropdown",
     on_created_empty = "sh -c '" .. terminal .. " & exec " .. terminal .. "'",
@@ -168,7 +164,7 @@ hl.workspace_rule({
 })
 key(mod .. " + grave", hl.dsp.workspace.toggle_special("dropdown"), "Terminals (quake)")
 
--- Apps on the Alt key, by initial; Win key is for moving windows.
+-- Apps on Super, by initial; Super + Shift + arrows moves windows.
 popout("zen",      mod .. " + Z", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)", "dwindle")
 popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
 popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
@@ -213,9 +209,9 @@ key(mod .. " + R", hl.dsp.exec_cmd(bin .. "hypr-dropdown research"
 -- Theatre: Quickshell's overlay (Theatre.qml): art, spectrum and lyrics.
 key(mod .. " + A", hl.dsp.exec_cmd("qs ipc call theatre toggle"), "Theatre: art, spectrum and lyrics")
 -- The cheat sheet: every described bind, live from Hyprland. Any key closes it.
-popout("keys",     win .. " + slash", "ghostty.keys",   "ghostty --class=ghostty.keys --gtk-single-instance=false -e " .. bin .. "hypr-keys", "This cheat sheet")
--- Win key + S, ONLYOFFICE's first key, still works.
-hl.bind(win .. " + S", hl.dsp.exec_cmd(bin .. "hypr-dropdown office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors"))
+popout("keys",     mod .. " + slash", "ghostty.keys",   "ghostty --class=ghostty.keys --gtk-single-instance=false -e " .. bin .. "hypr-keys", "This cheat sheet")
+-- Super + Shift + S, ONLYOFFICE's first key, also opens it (Super + S is Spotify).
+hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(bin .. "hypr-dropdown office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors"))
 
 -- The dropdown at 90%, so the blur behind it shows through.
 hl.window_rule({
@@ -240,7 +236,7 @@ hl.layer_rule({
     ignore_alpha = 0.2,
 })
 
--- StarCraft II (Battle.net under Proton) alone on workspace 3 (Alt key + 3),
+-- StarCraft II (Battle.net under Proton) alone on workspace 3 (Super + 3),
 -- so nothing else there can take focus.
 -- SC2 can't do 32:9: in either fullscreen mode Wine covers the whole screen
 -- and pads 16:9 with bars the pointer escapes into, and gamescope or a Wine
@@ -268,8 +264,8 @@ hl.window_rule({
     match            = { class = "^steam_app_\\d+$", title = "negative:^StarCraft II$" },
     no_initial_focus = true,
 })
--- If the keys still go astray: Alt+F12 hands the keyboard back to SC2, and
--- Alt+Shift+F12 saves what had it (hypr-snapshot) for working out why.
+-- If the keys still go astray: Super+F12 hands the keyboard back to SC2, and
+-- Super+Shift+F12 saves what had it (hypr-snapshot) for working out why.
 key(mod .. " + F12",         hl.dsp.focus({ window = "title:^StarCraft II$" }), "Give the keyboard back to StarCraft II")
 key(mod .. " + SHIFT + F12", hl.dsp.exec_cmd(bin .. "hypr-snapshot"),            "Snapshot what has the keyboard")
 
@@ -296,17 +292,17 @@ key(mod .. " + right", hl.dsp.focus({ direction = "right" }), "Focus right")
 hl.bind(mod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + down",  hl.dsp.focus({ direction = "down" }))
 -- hypr-snap: a lone window still moves (floats into a side column).
-key(win .. " + left",  hl.dsp.exec_cmd(bin .. "hypr-snap left"),  "Move window left")
-key(win .. " + right", hl.dsp.exec_cmd(bin .. "hypr-snap right"), "Move window right")
-key(win .. " + up",    hl.dsp.exec_cmd(bin .. "hypr-snap up"),    "Window to the middle")
-key(win .. " + down",  hl.dsp.exec_cmd([[hyprctl dispatch "hl.dsp.window.move({ workspace = $(hyprctl -j activeworkspace | jq .id) })"]]), "Pop-out back onto the workspace")
--- Alt key + 1..0 switches workspace; with Shift it moves the window there.
+key(mod .. " + SHIFT + left",  hl.dsp.exec_cmd(bin .. "hypr-snap left"),  "Move window left")
+key(mod .. " + SHIFT + right", hl.dsp.exec_cmd(bin .. "hypr-snap right"), "Move window right")
+key(mod .. " + SHIFT + up",    hl.dsp.exec_cmd(bin .. "hypr-snap up"),    "Window to the middle")
+key(mod .. " + SHIFT + down",  hl.dsp.exec_cmd([[hyprctl dispatch "hl.dsp.window.move({ workspace = $(hyprctl -j activeworkspace | jq .id) })"]]), "Pop-out back onto the workspace")
+-- Super + 1..0 switches workspace; with Shift it moves the window there.
 for i = 1, 10 do
     local k = i % 10
     hl.bind(mod .. " + " .. k,         hl.dsp.focus({ workspace = i }), { description = i == 1 and "Workspace 1-0" or nil })
     hl.bind(mod .. " + SHIFT + " .. k, hl.dsp.window.move({ workspace = i }), { description = i == 1 and "Move window to workspace 1-0" or nil })
 end
--- Alt key + drag moves a window, Alt key + right-drag resizes it.
+-- Super + drag moves a window, Super + right-drag resizes it.
 key(mod .. " + mouse:272", hl.dsp.window.drag(),   "Move window", { mouse = true })
 key(mod .. " + mouse:273", hl.dsp.window.resize(), "Resize window", { mouse = true })
 

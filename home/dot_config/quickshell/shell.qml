@@ -7,7 +7,7 @@ import qs.sc2
 // StarCraft II checkpoints right of the game window and its counters left of it;
 // after a game, its report (sc2/, linked from ~/.local/share/sc2/quickshell).
 // One set per screen, rebuilt when a screen comes back (HDMI <-> DP swap). The
-// theatre (Alt+A) over everything on the focused screen.
+// theatre (Super+A) over everything on the focused screen.
 ShellRoot {
     Wallpaper {}
     Theatre {}
