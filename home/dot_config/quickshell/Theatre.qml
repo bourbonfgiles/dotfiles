@@ -35,11 +35,8 @@ Scope {
         function wake(): void { if (theatre.ambient) theatre.open = false }
     }
 
-    // ── The player: any MPRIS player, the playing one first (as RightPanel) ──
-    readonly property var player: {
-        const ps = Mpris.players.values;
-        return ps.find(p => p.isPlaying) || ps[0] || null;
-    }
+    // ── The player: Spotify only (as RightPanel) ────────────────────────────
+    readonly property var player: Mpris.players.values.find(p => p.dbusName === "org.mpris.MediaPlayer2.spotify") || null
     readonly property bool playing: !!player && player.isPlaying
     readonly property string art: player ? player.trackArtUrl : ""
     readonly property string title: player ? player.trackTitle : ""
