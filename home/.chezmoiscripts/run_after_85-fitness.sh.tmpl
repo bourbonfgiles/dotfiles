@@ -1,0 +1,18 @@
+{{- if and (eq .chezmoi.os "linux") (hasKey . "fitness") -}}
+#!/bin/sh
+# The workbook's path unit is started by its drive's mount (and stopped with it by the drop-in's BindsTo=), not at
+# login: the drive is unlocked later, and a watch set up before then stays on the empty mount point. Every apply,
+# so it also catches up once the unit is linked; a no-op until then.
+set -eu
+unit=fitness-update.path
+mount=$(systemd-escape --path --suffix=mount {{ .fitness.mount | quote }})
+dir=${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user
+systemctl --user daemon-reload
+systemctl --user cat "$unit" >/dev/null 2>&1 || exit 0
+rm -f "$dir/default.target.wants/$unit"
+# By hand: add-wants refuses a mount with no unit file, and this one is generated from the live mounts
+mkdir -p "$dir/$mount.wants"
+ln -sfn "$dir/$unit" "$dir/$mount.wants/$unit"
+systemctl --user daemon-reload
+if systemctl --user -q is-active "$mount"; then systemctl --user restart "$unit"; fi
+{{ end -}}

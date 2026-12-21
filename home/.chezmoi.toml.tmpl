@@ -22,6 +22,13 @@ longitude = {{ .longitude }}
 [data.sc2]
 name = {{ . | quote }}
 {{- end }}
+{{- /* The running log's machine-only settings: the workbook's path and the drive it is on, home's weather
+       spot, routes and holidays; added here by hand, kept by init. Written out as ~/.local/share/fitness/local.json
+       and the workbook path unit's drop-in. */ -}}
+{{- with dig "fitness" nil . }}
+
+{{ dict "data" (dict "fitness" .) | toToml | trim }}
+{{- end }}
 {{- $default := (include ".chezmoidata.toml" | fromToml).theme.palette }}
 {{- $palette := dig "theme" "palette" $default . }}
 {{- if ne $palette $default }}

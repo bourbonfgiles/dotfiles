@@ -27,3 +27,7 @@
 .local/bin/theme
 .local/share/albert
 {{ end }}
+{{ if not (hasKey . "fitness") }}
+.local/share/fitness
+.config/systemd/user/fitness-update.path.d
+{{ end }}
