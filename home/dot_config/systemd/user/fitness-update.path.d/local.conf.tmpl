@@ -1,0 +1,10 @@
+{{- /* From [data.fitness] in the machine's chezmoi.toml. */ -}}
+{{- $mount := output "systemd-escape" "--path" "--suffix=mount" .fitness.mount | trim -}}
+# The workbook's lock file, and the drive it is on: the unit runs only while the drive is mounted, so its watch
+# is always on the mounted folder, never on the empty mount point underneath.
+[Unit]
+BindsTo={{ $mount }}
+After={{ $mount }}
+
+[Path]
+PathChanged={{ dir .fitness.book }}/.~lock.{{ base .fitness.book }}#

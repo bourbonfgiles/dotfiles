@@ -1,0 +1,2 @@
+{{- /* The running log's machine-only settings, from [data.fitness] in the machine's chezmoi.toml (mount is only for the path unit). */ -}}
+{{ omit .fitness "mount" | toPrettyJson }}

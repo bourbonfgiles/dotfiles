@@ -54,6 +54,7 @@ chezmoi apply
 | `60-neovim` | all | `Lazy! restore` | `lazy-lock.json` changes |
 | `70-login-shell` | Linux | brew zsh in `/etc/shells` and as the login shell (`sudo`) | never |
 | `80-dns` | macOS, Linux | macOS: Cloudflare DoT profile to approve. Linux: wired connections ignore the router's DNS (`sudo`) | never |
+| `85-fitness` | Linux | The running log's path unit (`fitness-update.path`) is started by its drive's mount instead of at login, so its watch is on the mounted folder; a no-op until the unit is linked or without `[data.fitness]` | every apply |
 | `90-podman-machine` | macOS | Rootful 8 GB Podman machine for k3d | never |
 
 To run a `run_once_` script again, `chezmoi state delete-bucket --bucket=scriptState`, then `chezmoi apply`.
@@ -75,6 +76,17 @@ Git identity:
 
 - **Personal** (committed): `home/.chezmoidata.toml` → global `~/.gitconfig`. Commits and tags are signed with `~/.ssh/id_ed25519` when it exists (`gpg.format ssh`); `~/.config/git/allowed_signers` lets `git log --show-signature` check them. The key is on GitHub as a signing key.
 - **Work** (work machines only, not in git): add `[data.git.work]` `name` and `email` to `~/.config/chezmoi/chezmoi.toml` by hand; `chezmoi init` keeps them. That writes `~/.config/git/config-work`, included only for `~/repos/vitalhub/` via `includeIf`; work commits aren't signed.
+
+## Machine-only data
+
+Kept out of Git in `~/.config/chezmoi/chezmoi.toml`, added by hand and kept by `chezmoi init`. Back the file up: a new
+machine gets these back only from a copy.
+
+| Table | Keys | Writes |
+| --- | --- | --- |
+| `[data.git.work]` | `name`, `email` | `~/.config/git/config-work` (above) |
+| `[data.weather]` | `latitude`, `longitude` | The Quickshell weather panel's spot |
+| `[data.fitness]` | `book` (the workbook), `mount` (the drive it is on), `weather` (`lat`, `lon`, `from`), `plan` (routes, hills, holidays, races) | `~/.local/share/fitness/local.json` (all but `mount`), and `~/.config/systemd/user/fitness-update.path.d/local.conf`: the workbook's lock file to watch, bound to the drive's mount. The keys and their shape are in the fitness repo's `local.example.json` |
 
 ## Repository structure
 
