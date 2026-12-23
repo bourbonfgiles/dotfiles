@@ -35,7 +35,7 @@ PopupWindow {
         const now = new Date();
         const all = pop.openRaw.map(n => Object.assign({ open: true }, n))
             .concat(pop.histRaw.map(n => Object.assign({ open: false }, n)))
-            .filter(n => n.app_name !== "volume" && n.summary !== "Claude Code");
+            .filter(n => n.app_name !== "volume" && !(n.summary || "").startsWith("Claude Code"));
         const out = [];
         const ids = new Set();
         for (const n of all) {
