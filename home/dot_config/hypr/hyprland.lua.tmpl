@@ -177,6 +177,12 @@ hl.window_rule({ -- however it was opened (Files, a link), it lands in the offic
     -- Maximized, or it draws its own windowed frame and title bar inside the tile.
     maximize  = true,
 })
+-- Firefox (in a distrobox): maximized, the size of Zen's pop-out, wherever it opens.
+hl.window_rule({
+    name     = "firefox-maximized",
+    match    = { class = "^org\\.mozilla\\.firefox$" },
+    maximize = true,
+})
 popout("calendar", mod .. " + C", "org.gnome.Calendar",  "flatpak run org.gnome.Calendar",           "Calendar (or click the clock)")
 -- Messaging: Signal and WhatsApp (ZapZap) side by side, Signal on the left.
 hl.workspace_rule({ workspace = "special:messaging", layout = "dwindle" })
