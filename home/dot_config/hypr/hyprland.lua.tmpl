@@ -76,6 +76,22 @@ hl.config({
         },
     },
     dwindle = { preserve_split = true, force_split = 2 }, -- new windows go right
+    -- Windows sharing a slot as tabs (Zen's right side): titles, no bar for one.
+    group = {
+        col = { border_active = "rgb({{ trimPrefix "#" (index $p.ansi 12) }})", border_inactive = "rgb({{ trimPrefix "#" $p.overlay }})" },
+        groupbar = {
+            disable_when_only   = true,
+            height              = 22,
+            font_size           = 13,
+            gradients           = true,
+            indicator_height    = 0,
+            rounding            = {{ .theme.radius }},
+            gradient_rounding   = {{ .theme.radius }},
+            text_color          = "rgb({{ trimPrefix "#" $p.fg_bright }})",
+            text_color_inactive = "rgb({{ trimPrefix "#" $p.fg }})",
+            col = { active = "rgb({{ trimPrefix "#" $p.overlay }})", inactive = "rgb({{ trimPrefix "#" $p.surface }})" },
+        },
+    },
     -- 30/40/30: the master window always in the middle 40%, even
     -- alone; others fill the sides, a fourth and fifth stacking there.
     master = {
@@ -165,14 +181,53 @@ key(mod .. " + grave", hl.dsp.exec_cmd(bin .. "hypr-dropdown dropdown"
 
 -- Apps on Super, by initial; Super + Shift + arrows moves windows.
 popout("zen",      mod .. " + Z", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)", "dwindle")
--- A second Zen window there takes the right 40%, for notes; Zen hides its
--- sidebar at that width (zen-userChrome.css). 1.0 is an even split.
+-- Beside it, a second Zen window (notes) or a PDF (Papers) takes the right 40%;
+-- Zen hides its sidebar at that width (zen-userChrome.css). Any more share that
+-- side as tabs. A split ratio of 1.0 is even.
+hl.window_rule({ -- however it was opened (Files, yazi, Albert)
+    name           = "papers-beside-zen",
+    match          = { class = "^org\\.gnome\\.Papers$" },
+    workspace      = "special:zen",
+    suppress_event = "maximize",
+})
 hl.on("window.open", function(w)
-    if w.class == "app.zen_browser.zen" and not w.floating
-        and w.workspace and w.workspace.name == "special:zen" and w.workspace.windows == 2 then
-        hl.dispatch(hl.dsp.layout("splitratio 1.2 exact"))
+    local zen, papers = "app.zen_browser.zen", "org.gnome.Papers"
+    if w.floating or not (w.class == zen or w.class == papers)
+        or not w.workspace or w.workspace.name ~= "special:zen" then return end
+    local left, right -- the windows already there
+    for _, o in ipairs(hl.get_workspace_windows("special:zen")) do
+        if o.address ~= w.address and not o.floating then
+            if not left or o.at.x < left.at.x then left = o end
+            if not right or o.at.x > right.at.x then right = o end
+        end
     end
+    if not left then return end
+    if left.address ~= right.address then
+        if not right.group then
+            hl.dispatch(hl.dsp.focus({ window = "address:" .. right.address }))
+            hl.dispatch(hl.dsp.group.toggle())
+        end
+        right.group:add(w)
+        hl.dispatch(hl.dsp.focus({ window = "address:" .. w.address }))
+        return
+    end
+    if left.class == papers and w.class == zen then -- Zen keeps the left
+        hl.dispatch(hl.dsp.window.swap({ window = "address:" .. w.address, target = "address:" .. left.address }))
+    end
+    hl.dispatch(hl.dsp.layout("splitratio 1.2 exact"))
 end)
+-- Papers: start it, bring it to the front, or hide the pop-out if it is there.
+key(mod .. " + P", function()
+    local w = hl.get_windows({ class = "org.gnome.Papers" })[1]
+    local front = w and (not w.group or w.group.current.address == w.address) -- the tab in view
+    if not w then
+        hl.dispatch(hl.dsp.exec_cmd("flatpak run org.gnome.Papers"))
+    elseif w.workspace.visible and front then
+        hl.dispatch(hl.dsp.workspace.toggle_special("zen"))
+    else
+        hl.dispatch(hl.dsp.focus({ window = "address:" .. w.address }))
+    end
+end, "PDFs (Papers), beside Zen")
 popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
 popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
 -- ONLYOFFICE: one window, documents as tabs (Settings, Open file: in a tab).
