@@ -247,7 +247,7 @@ PanelWindow {
         hold: 4000
         items: [
             { header: "Apps" },
-            { label: "Terminals (quake)", key: "Super+`", cmd: "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"dropdown\")'" },
+            { label: "Terminal and files (quake)", key: "Super+`", cmd: bar.popout("dropdown ghostty.dropdown ghostty --class=ghostty.dropdown --gtk-single-instance=false -- ghostty.files ghostty --class=ghostty.files --gtk-single-instance=false -e $SHELL -ic " + bar.bin + "files-term") },
             { label: "Browser (Zen)", key: "Super+Z", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
             { label: "Work (Neovide, sofka, terminals)", key: "Super+W", cmd: bar.work },
             { label: "Files", key: "Super+E", cmd: bar.popout("files org.gnome.Nautilus nautilus --new-window") },

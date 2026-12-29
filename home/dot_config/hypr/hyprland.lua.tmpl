@@ -75,7 +75,7 @@ hl.config({
             color_inactive = "rgba(00000000)",
         },
     },
-    dwindle = { preserve_split = true },
+    dwindle = { preserve_split = true, force_split = 2 }, -- new windows go right
     -- 30/40/30: the master window always in the middle 40%, even
     -- alone; others fill the sides, a fourth and fifth stacking there.
     master = {
@@ -155,17 +155,24 @@ local function popout(name, combo, class, cmd, desc, layout)
     key(combo, hl.dsp.exec_cmd(bin .. "hypr-dropdown " .. name .. " " .. class .. " " .. cmd), desc)
 end
 
--- Ghostty's quake dropdown: two terminals side by side, started the first
--- time. Dwindle splits them.
-hl.workspace_rule({
-    workspace        = "special:dropdown",
-    on_created_empty = "sh -c '" .. terminal .. " & exec " .. terminal .. "'",
-    layout           = "dwindle",
-})
-key(mod .. " + grave", hl.dsp.workspace.toggle_special("dropdown"), "Terminals (quake)")
+-- Ghostty's quake dropdown: a terminal on the left, yazi on the right
+-- (files-term), each in its own Ghostty class. $SHELL -i for brew's PATH.
+hl.workspace_rule({ workspace = "special:dropdown", layout = "dwindle" })
+key(mod .. " + grave", hl.dsp.exec_cmd(bin .. "hypr-dropdown dropdown"
+    .. " ghostty.dropdown ghostty --class=ghostty.dropdown --gtk-single-instance=false"
+    .. " -- ghostty.files ghostty --class=ghostty.files --gtk-single-instance=false -e $SHELL -ic " .. bin .. "files-term"),
+    "Terminal and files (quake)")
 
 -- Apps on Super, by initial; Super + Shift + arrows moves windows.
 popout("zen",      mod .. " + Z", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)", "dwindle")
+-- A second Zen window there takes the right 40%, for notes; Zen hides its
+-- sidebar at that width (zen-userChrome.css). 1.0 is an even split.
+hl.on("window.open", function(w)
+    if w.class == "app.zen_browser.zen" and not w.floating
+        and w.workspace and w.workspace.name == "special:zen" and w.workspace.windows == 2 then
+        hl.dispatch(hl.dsp.layout("splitratio 1.2 exact"))
+    end
+end)
 popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
 popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
 -- ONLYOFFICE: one window, documents as tabs (Settings, Open file: in a tab).
