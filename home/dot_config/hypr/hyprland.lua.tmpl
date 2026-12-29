@@ -169,10 +169,10 @@ popout("zen",      mod .. " + Z", "app.zen_browser.zen", "flatpak run app.zen_br
 popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
 popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
 -- ONLYOFFICE: one window, documents as tabs (Settings, Open file: in a tab).
-popout("office",   mod .. " + D", "ONLYOFFICE",          "flatpak run org.onlyoffice.desktopeditors", "ONLYOFFICE")
+popout("office",   mod .. " + D", "onlyoffice-desktopeditors", "flatpak run org.onlyoffice.desktopeditors", "ONLYOFFICE")
 hl.window_rule({ -- however it was opened (Files, a link), it lands in the office popout
     name      = "office-popout",
-    match     = { class = "^ONLYOFFICE$" },
+    match     = { class = "^onlyoffice-desktopeditors$" },
     workspace = "special:office",
     -- Maximized, or it draws its own windowed frame and title bar inside the tile.
     maximize  = true,
@@ -217,7 +217,7 @@ key(mod .. " + A", hl.dsp.exec_cmd("qs ipc call theatre toggle"), "Theatre: art,
 -- The cheat sheet: every described bind, live from Hyprland. Any key closes it.
 popout("keys",     mod .. " + slash", "ghostty.keys",   "ghostty --class=ghostty.keys --gtk-single-instance=false -e " .. bin .. "hypr-keys", "This cheat sheet")
 -- Super + Shift + S, ONLYOFFICE's first key, also opens it (Super + S is Spotify).
-hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(bin .. "hypr-dropdown office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors"))
+hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(bin .. "hypr-dropdown office onlyoffice-desktopeditors flatpak run org.onlyoffice.desktopeditors"))
 
 -- The dropdown at 90%, so the blur behind it shows through.
 hl.window_rule({
