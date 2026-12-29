@@ -8,6 +8,7 @@
 .local/bin/audio-switch
 .local/bin/hypr-dropdown
 .local/bin/zen-open
+.local/bin/files-term
 .local/share/applications/zen-open.desktop
 .local/bin/bar-kube
 .local/bin/bar-flux
