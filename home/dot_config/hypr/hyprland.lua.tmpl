@@ -78,6 +78,7 @@ hl.config({
     dwindle = { preserve_split = true, force_split = 2 }, -- new windows go right
     -- Windows sharing a slot as tabs (Zen's right side): titles, no bar for one.
     group = {
+        auto_group = false, -- or an app opened over a tab joins it, and pop-outs move both
         col = { border_active = "rgb({{ trimPrefix "#" (index $p.ansi 12) }})", border_inactive = "rgb({{ trimPrefix "#" $p.overlay }})" },
         groupbar = {
             disable_when_only   = true,
@@ -190,7 +191,7 @@ hl.window_rule({ -- however it was opened (Files, yazi, Albert)
     workspace      = "special:zen",
     suppress_event = "maximize",
 })
-hl.on("window.open", function(w)
+local function beside_zen(w)
     local zen, papers = "app.zen_browser.zen", "org.gnome.Papers"
     if w.floating or not (w.class == zen or w.class == papers)
         or not w.workspace or w.workspace.name ~= "special:zen" then return end
@@ -215,13 +216,18 @@ hl.on("window.open", function(w)
         hl.dispatch(hl.dsp.window.swap({ window = "address:" .. w.address, target = "address:" .. left.address }))
     end
     hl.dispatch(hl.dsp.layout("splitratio 1.2 exact"))
-end)
--- Papers: start it, bring it to the front, or hide the pop-out if it is there.
+end
+hl.on("window.open", beside_zen)
+-- Papers: start it, bring it to the front (back beside Zen, if it was moved
+-- away), or hide the pop-out if it is there.
 key(mod .. " + P", function()
     local w = hl.get_windows({ class = "org.gnome.Papers" })[1]
     local front = w and (not w.group or w.group.current.address == w.address) -- the tab in view
     if not w then
         hl.dispatch(hl.dsp.exec_cmd("flatpak run org.gnome.Papers"))
+    elseif w.workspace.name ~= "special:zen" then
+        hl.dispatch(hl.dsp.window.move({ workspace = "special:zen", window = "address:" .. w.address }))
+        beside_zen(hl.get_windows({ class = "org.gnome.Papers" })[1])
     elseif w.workspace.visible and front then
         hl.dispatch(hl.dsp.workspace.toggle_special("zen"))
     else
