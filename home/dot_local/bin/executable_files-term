@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# files-term: yazi in ~, for the terminal dropdown (Super + `). Quitting it
+# files-term: yazi in /, for the terminal dropdown (Super + `). Quitting it
 # leaves a shell in the folder it was showing.
 cd ~ || exit 1
 cwd=$(mktemp)
-yazi --cwd-file="$cwd"
+yazi / --cwd-file="$cwd"
 cd -- "$(<"$cwd")" || cd ~ || exit 1
 rm -f "$cwd"
 exec "$SHELL"
