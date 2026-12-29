@@ -247,12 +247,12 @@ PanelWindow {
         hold: 4000
         items: [
             { header: "Apps" },
-            { label: "Terminals (quake)", key: "Super+`", cmd: "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"dropdown\")'" },
+            { label: "Terminal and files (quake)", key: "Super+`", cmd: bar.popout("dropdown ghostty.dropdown ghostty --class=ghostty.dropdown --gtk-single-instance=false -- ghostty.files ghostty --class=ghostty.files --gtk-single-instance=false -e $SHELL -ic " + bar.bin + "files-term") },
             { label: "Browser (Zen)", key: "Super+Z", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
             { label: "Work (Neovide, sofka, terminals)", key: "Super+W", cmd: bar.work },
             { label: "Files", key: "Super+E", cmd: bar.popout("files org.gnome.Nautilus nautilus --new-window") },
             { label: "Music (Spotify)", key: "Super+S", cmd: bar.popout("spotify spotify flatpak run com.spotify.Client") },
-            { label: "ONLYOFFICE", key: "Super+D", cmd: bar.popout("office ONLYOFFICE flatpak run org.onlyoffice.desktopeditors") },
+            { label: "ONLYOFFICE", key: "Super+D", cmd: bar.popout("office onlyoffice-desktopeditors flatpak run org.onlyoffice.desktopeditors") },
             { label: "Calendar", key: "Super+C", cmd: bar.calendar },
             { label: "Messaging (Signal, WhatsApp)", key: "Super+M", cmd: bar.popout("messaging org.signal.Signal flatpak run org.signal.Signal -- com.rtosta.zapzap flatpak run com.rtosta.zapzap") },
             { label: "Gaming (Discord, Steam)", key: "Super+G", cmd: bar.popout("gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam") },
@@ -295,7 +295,7 @@ PanelWindow {
     function icon(cls) {
         const icons = {
             "app.zen_browser.zen": 0xf269, "neovide": 0xe62b, "org.gnome.Nautilus": 0xf07b,
-            "spotify": 0xf1bc, "ONLYOFFICE": 0xf15c, "org.gnome.Calendar": 0xf073,
+            "spotify": 0xf1bc, "onlyoffice-desktopeditors": 0xf15c, "org.gnome.Calendar": 0xf073,
             "org.signal.Signal": 0xf0e6, "com.rtosta.zapzap": 0xf232,
             "com.discordapp.Discord": 0xf392, "steam": 0xf1b6
         };
