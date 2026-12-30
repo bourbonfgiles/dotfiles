@@ -27,6 +27,7 @@
 .local/bin/volume
 .local/bin/theme
 .local/share/albert
+.local/share/flatpak/extension
 {{ end }}
 {{ if not (hasKey . "fitness") }}
 .local/share/fitness
