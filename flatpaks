@@ -11,6 +11,7 @@ org.gnome.Showtime
 org.signal.Signal
 com.rtosta.zapzap
 com.discordapp.Discord
+io.github.hkdb.Aerion
 
 # Media / office
 com.spotify.Client
