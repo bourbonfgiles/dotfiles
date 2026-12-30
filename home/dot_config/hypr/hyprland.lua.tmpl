@@ -317,14 +317,14 @@ hl.layer_rule({
 -- and pads 16:9 with bars the pointer escapes into, and gamescope or a Wine
 -- desktop lose the repeat rate and pointer acceleration. So SC2 runs in its
 -- own Windowed mode (2560x1440 in Options → Graphics), which caps the window
--- at 2428x1366 (16:9), centred below the bar between the panels.
+-- at the free height less a 34 px title bar: 1406, so 2499 wide at 16:9.
 hl.window_rule({
     name      = "starcraft2",
     match     = { class = "^steam_app_\\d+$", title = "^StarCraft II$" },
     workspace = "3",
     float     = true,
-    size      = "2428 1366",
-    move      = "1346 57", -- (5120 - 2428) / 2, 40 + (1400 - 1366) / 2
+    size      = "2499 1406",
+    move      = "1310 17", -- centred: (5120 - 2499) / 2, (1440 - 1406) / 2
     immediate = true, -- tears instead of waiting for vsync (general.allow_tearing)
     -- SC2's own confine option doesn't work under Wine.
     confine_pointer = true,
