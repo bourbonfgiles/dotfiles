@@ -6,18 +6,21 @@ import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
 import QtQuick
 
-// The top bar: pills of chips over a clear strip, full width (the panels'
-// space is reserved below it, Zone.qml). Left: commands, workspaces, the
-// cluster. Right: audio and toggles, then the session. The date and time are
-// on the right panel.
+// The top bar: a frosted strip of chips over each side panel. Between them it is
+// clear, takes no clicks and reserves nothing, so windows use the full height.
+// Left: commands and workspaces, then the cluster. Right: audio and toggles,
+// then the session. The date and time are on the right panel.
 PanelWindow {
     id: bar
     WlrLayershell.namespace: "quickshell-bar"
     WlrLayershell.layer: WlrLayer.Top
     anchors { top: true; left: true; right: true }
-    margins { top: Theme.barMargin; left: Theme.gapOuter; right: Theme.gapOuter }
+    margins { top: Theme.barMargin; left: Theme.panelEdge + Theme.gapOuter; right: Theme.panelEdge + Theme.gapOuter }
     implicitHeight: Theme.barHeight
+    exclusionMode: ExclusionMode.Ignore
+    mask: Region { item: leftStrip; Region { item: rightStrip } }
     color: "transparent"
+    readonly property int stripWidth: Theme.panelWidth - 2 * Theme.gapOuter
 
     readonly property string bin: "$HOME/.local/bin/"
     function popout(args) { return bin + "hypr-dropdown " + args }
@@ -25,11 +28,12 @@ PanelWindow {
     readonly property string calendar: popout("calendar org.gnome.Calendar flatpak run org.gnome.Calendar")
 
     // ── Left ──
-    Row {
+    Pill {
+        id: leftStrip
         anchors.left: parent.left
-        spacing: 6
+        width: bar.stripWidth
 
-        Pill {
+        Row {
             Chip {
                 id: launcher
                 text: Theme.glyph(0xf30a)
@@ -59,7 +63,8 @@ PanelWindow {
             }
         }
 
-        Pill {
+        Row {
+            anchors.right: parent.right
             // Which cluster kubectl points at: green for k3d/kind, red otherwise.
             Chip {
                 readonly property var out: kube.out
@@ -85,11 +90,12 @@ PanelWindow {
     }
 
     // ── Right ──
-    Row {
+    Pill {
+        id: rightStrip
         anchors.right: parent.right
-        spacing: 6
+        width: bar.stripWidth
 
-        Pill {
+        Row {
             // Failed services, system and user: red, names in the tooltip.
             // Silverblue's systemd-remount-fs always fails, so it's left out.
             Chip {
@@ -193,7 +199,8 @@ PanelWindow {
             }
         }
 
-        Pill {
+        Row {
+            anchors.right: parent.right
             // Tray icons: click activates, right-click for the app's menu.
             Repeater {
                 model: SystemTray.items
