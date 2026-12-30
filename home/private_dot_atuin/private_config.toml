@@ -5,10 +5,9 @@
 
 # Enter runs the selected command (Tab puts it on the line to edit)
 enter_accept = true
-# Ctrl+R starts on this OS's history
+# Ctrl+R and Up both start on this OS's history, from every open window
 filter_mode = "host"
-# Up starts on this shell session, so it behaves like plain zsh history
-filter_mode_shell_up_key_binding = "session"
+filter_mode_shell_up_key_binding = "host"
 # Save failed commands too, so Up can fix them. ~/.zshrc deletes a session's
 # failures when a command next succeeds, so they don't stay in history.
 store_failed = true
