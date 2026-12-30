@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# cilium-wake: restart the k3d cluster's Cilium agents after a suspend (hypridle
+# runs it on resume). Suspend takes every CPU but the first offline, and an agent
+# from before it then gets flow events from CPU 0 only, so Hubble misses most
+# traffic. Running connections carry on meanwhile. Does nothing if the cluster is down.
+set -euo pipefail
+export PATH=/home/linuxbrew/.linuxbrew/bin:$PATH
+k() { kubectl --context k3d-dev --request-timeout=5s "$@"; }
+
+# The API server can take a moment to answer after a resume.
+for _ in $(seq 12); do
+  if k get --raw /readyz >/dev/null 2>&1; then
+    k -n kube-system rollout restart ds/cilium
+    exit
+  fi
+  sleep 5
+done
