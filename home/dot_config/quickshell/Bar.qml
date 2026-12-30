@@ -248,10 +248,11 @@ PanelWindow {
         items: [
             { header: "Apps" },
             { label: "Terminal and files (quake)", key: "Super+`", cmd: bar.popout("dropdown ghostty.dropdown ghostty --class=ghostty.dropdown --gtk-single-instance=false -- ghostty.files ghostty --class=ghostty.files --gtk-single-instance=false -e $SHELL -ic " + bar.bin + "files-term") },
-            { label: "Browser (Zen)", key: "Super+Z", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
+            { label: "Browser (Zen)", key: "Super+B", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
             { label: "PDFs (Papers)", key: "Super+P", cmd: bar.popout("zen org.gnome.Papers flatpak run org.gnome.Papers") },
             { label: "Work (Neovide, sofka, terminals)", key: "Super+W", cmd: bar.work },
-            { label: "Files", key: "Super+E", cmd: bar.popout("files org.gnome.Nautilus nautilus --new-window") },
+            { label: "Email (Aerion)", key: "Super+E", cmd: bar.popout("mail io.github.hkdb.Aerion flatpak run io.github.hkdb.Aerion") },
+            { label: "Files", key: "Super+F", cmd: bar.popout("files org.gnome.Nautilus nautilus --new-window") },
             { label: "Music (Spotify)", key: "Super+S", cmd: bar.popout("spotify spotify flatpak run com.spotify.Client") },
             { label: "ONLYOFFICE", key: "Super+D", cmd: bar.popout("office org.onlyoffice.desktopeditors flatpak run org.onlyoffice.desktopeditors") },
             { label: "Calendar", key: "Super+C", cmd: bar.calendar },
@@ -298,7 +299,8 @@ PanelWindow {
             "app.zen_browser.zen": 0xf269, "neovide": 0xe62b, "org.gnome.Nautilus": 0xf07b,
             "spotify": 0xf1bc, "org.onlyoffice.desktopeditors": 0xf15c, "org.gnome.Calendar": 0xf073,
             "org.signal.Signal": 0xf0e6, "com.rtosta.zapzap": 0xf232,
-            "com.discordapp.Discord": 0xf392, "steam": 0xf1b6, "org.gnome.Papers": 0xf1c1
+            "com.discordapp.Discord": 0xf392, "steam": 0xf1b6, "org.gnome.Papers": 0xf1c1,
+            "io.github.hkdb.Aerion": 0xf0e0
         };
         return Theme.glyph(cls.startsWith("ghostty") ? 0xf489 : icons[cls] ?? 0xf2d0);
     }

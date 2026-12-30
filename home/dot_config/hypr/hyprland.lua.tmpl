@@ -181,7 +181,7 @@ key(mod .. " + grave", hl.dsp.exec_cmd(bin .. "hypr-dropdown dropdown"
     "Terminal and files (quake)")
 
 -- Apps on Super, by initial; Super + Shift + arrows moves windows.
-popout("zen",      mod .. " + Z", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)", "dwindle")
+popout("zen",      mod .. " + B", "app.zen_browser.zen", "flatpak run app.zen_browser.zen",          "Browser (Zen)", "dwindle")
 -- Beside it, a second Zen window (notes) or a PDF (Papers) takes the right 40%;
 -- Zen hides its sidebar at that width (zen-userChrome.css). Any more share that
 -- side as tabs. A split ratio of 1.0 is even.
@@ -234,7 +234,8 @@ key(mod .. " + P", function()
         hl.dispatch(hl.dsp.focus({ window = "address:" .. w.address }))
     end
 end, "PDFs (Papers), beside Zen")
-popout("files",    mod .. " + E", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
+popout("files",    mod .. " + F", "org.gnome.Nautilus",  "nautilus --new-window",                    "Files")
+popout("mail",     mod .. " + E", "io.github.hkdb.Aerion", "flatpak run io.github.hkdb.Aerion",      "Email (Aerion)")
 popout("spotify",  mod .. " + S", "spotify",             "flatpak run com.spotify.Client",           "Music (Spotify)")
 -- ONLYOFFICE: one window, documents as tabs (Settings, Open file: in a tab).
 popout("office",   mod .. " + D", "org.onlyoffice.desktopeditors", "flatpak run org.onlyoffice.desktopeditors", "ONLYOFFICE")
