@@ -1,13 +1,11 @@
 import QtQuick
 
-// A group of the bar's chips on one frosted pill; the bar between stays clear.
+// A frosted strip of the bar's chips; the bar between the strips stays clear.
 Rectangle {
-    default property alias chips: row.data
-    visible: row.implicitWidth > 0 // any chip showing
-    implicitWidth: row.implicitWidth + 12
+    default property alias chips: content.data
     implicitHeight: Theme.barHeight
     color: Theme.pill
     border.color: Theme.overlay
     radius: Theme.radius
-    Row { id: row; x: 6; height: parent.height }
+    Item { id: content; anchors { fill: parent; leftMargin: 6; rightMargin: 6 } }
 }
