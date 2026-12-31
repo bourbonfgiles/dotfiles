@@ -264,7 +264,7 @@ PanelWindow {
             { label: "ONLYOFFICE", key: "Super+D", cmd: bar.popout("office org.onlyoffice.desktopeditors flatpak run org.onlyoffice.desktopeditors") },
             { label: "Calendar", key: "Super+C", cmd: bar.calendar },
             { label: "Messaging (Signal, WhatsApp)", key: "Super+M", cmd: bar.popout("messaging org.signal.Signal flatpak run org.signal.Signal -- com.rtosta.zapzap flatpak run com.rtosta.zapzap") },
-            { label: "Gaming (Discord, Steam)", key: "Super+G", cmd: bar.popout("gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam") },
+            { label: "Gaming (Discord, Steam)", key: "Super+G", cmd: bar.popout("--on 3 gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam") },
             { label: "Theatre (art, spectrum, lyrics)", key: "Super+A", cmd: "qs ipc call theatre toggle" },
             { label: "Launcher (Albert)", key: "Super+Space", cmd: "albert toggle" },
             { sep: true },

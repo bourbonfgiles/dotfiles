@@ -112,6 +112,8 @@ hl.config({
         -- the keyboard mid-command.
         focus_on_activate       = false,
     },
+    -- A pop-out belongs to the workspace it was opened over: switching hides it.
+    binds = { hide_special_on_workspace_change = true },
     -- UK layout; fast key repeat as in GNOME (StarCraft II).
     input = {
         kb_layout    = "gb",
@@ -260,9 +262,9 @@ hl.workspace_rule({ workspace = "special:messaging", layout = "dwindle" })
 key(mod .. " + M", hl.dsp.exec_cmd(bin .. "hypr-dropdown messaging org.signal.Signal flatpak run org.signal.Signal"
     .. " -- com.rtosta.zapzap flatpak run com.rtosta.zapzap"), "Messaging (Signal and WhatsApp)")
 -- Gaming: Discord and Steam side by side, Discord on the left. Games
--- themselves still open as usual (StarCraft II on workspace 3).
+-- themselves open on workspace 3, and so does this, wherever it is pressed.
 hl.workspace_rule({ workspace = "special:gaming", layout = "dwindle" })
-key(mod .. " + G", hl.dsp.exec_cmd(bin .. "hypr-dropdown gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam"), "Gaming: Discord and Steam")
+key(mod .. " + G", hl.dsp.exec_cmd(bin .. "hypr-dropdown --on 3 gaming com.discordapp.Discord flatpak run com.discordapp.Discord -- steam steam"), "Gaming: Discord and Steam")
 -- Work: Neovide and sofka side by side, Neovide on the left, over two
 -- terminals side by side across the bottom. Master layout with the masters at
 -- the bottom (orientation); addmaster makes two of them, hypr-dropdown swaps
@@ -306,8 +308,32 @@ hl.layer_rule({
     ignore_alpha = 0.2,
 })
 
--- StarCraft II (Battle.net under Proton) alone on workspace 3 (Super + 3),
--- so nothing else there can take focus.
+-- Workspace 3 is for gaming: Steam, and any game, opens there and takes you
+-- along. Super + G brings Steam into its pop-out there. Only Steam's main
+-- window, so its dialogs open beside it wherever it is.
+hl.window_rule({
+    name      = "steam-workspace",
+    match     = { class = "^steam$", title = "^Steam$" },
+    workspace = "3",
+})
+hl.window_rule({ -- Proton, gamescope, and Source games (Left 4 Dead 2), which are native
+    name      = "games-workspace",
+    match     = { class = "^(steam_app_\\d+|gamescope|hl2_linux)$" },
+    workspace = "3",
+})
+hl.window_rule({ -- any other that says it is a game
+    name      = "games-workspace-content",
+    match     = { content = "game" },
+    workspace = "3",
+})
+-- With a pop-out open the rules alone don't switch.
+hl.on("window.open", function(w)
+    if not w.workspace or w.workspace.id ~= 3 or not hl.get_active_special_workspace() then return end
+    if w.class:match("^steam_app_%d%d%d%d%d%d%d%d%d%d$") and w.title ~= "StarCraft II" then return end -- battlenet-no-focus
+    hl.dispatch(hl.dsp.focus({ window = "address:" .. w.address }))
+end)
+
+-- StarCraft II (Battle.net under Proton).
 -- SC2 can't do 32:9: in either fullscreen mode Wine covers the whole screen
 -- and pads 16:9 with bars the pointer escapes into, and gamescope or a Wine
 -- desktop lose the repeat rate and pointer acceleration. So SC2 runs in its
@@ -327,11 +353,13 @@ hl.window_rule({
 })
 
 -- Battle.net's other windows (the launcher, and small popups it maps over
--- the gaming workspace) never take focus when they appear: one took the
--- keyboard from SC2 mid-match while the mouse still worked.
+-- the gaming workspace) never take focus or switch workspace when they appear:
+-- one took the keyboard from SC2 mid-match while the mouse still worked. Ten
+-- digits is an app added to Steam by hand; Steam's own games have shorter ids.
 hl.window_rule({
     name             = "battlenet-no-focus",
-    match            = { class = "^steam_app_\\d+$", title = "negative:^StarCraft II$" },
+    match            = { class = "^steam_app_\\d{10}$", title = "negative:^StarCraft II$" },
+    workspace        = "3 silent",
     no_initial_focus = true,
 })
 -- If the keys still go astray: Super+F12 hands the keyboard back to SC2, and
