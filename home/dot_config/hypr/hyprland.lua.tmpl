@@ -174,10 +174,12 @@ end
 
 -- Ghostty's quake dropdown: a terminal on the left, yazi on the right
 -- (files-term), each in its own Ghostty class. $SHELL -i for brew's PATH.
+-- Only their background is see-through, over the blur: an opacity rule would
+-- also fade images in yazi, and any video or picture opened from there.
 hl.workspace_rule({ workspace = "special:dropdown", layout = "dwindle" })
 key(mod .. " + grave", hl.dsp.exec_cmd(bin .. "hypr-dropdown dropdown"
-    .. " ghostty.dropdown ghostty --class=ghostty.dropdown --gtk-single-instance=false"
-    .. " -- ghostty.files ghostty --class=ghostty.files --gtk-single-instance=false -e $SHELL -ic " .. bin .. "files-term"),
+    .. " ghostty.dropdown ghostty --class=ghostty.dropdown --gtk-single-instance=false --background-opacity=0.86"
+    .. " -- ghostty.files ghostty --class=ghostty.files --gtk-single-instance=false --background-opacity=0.86 -e $SHELL -ic " .. bin .. "files-term"),
     "Terminal and files (quake)")
 
 -- Apps on Super, by initial; Super + Shift + arrows moves windows.
@@ -287,13 +289,6 @@ key(mod .. " + A", hl.dsp.exec_cmd("qs ipc call theatre toggle"), "Theatre: art,
 popout("keys",     mod .. " + slash", "ghostty.keys",   "ghostty --class=ghostty.keys --gtk-single-instance=false -e " .. bin .. "hypr-keys", "This cheat sheet")
 -- Super + Shift + S, ONLYOFFICE's first key, also opens it (Super + S is Spotify).
 hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(bin .. "hypr-dropdown office org.onlyoffice.desktopeditors flatpak run org.onlyoffice.desktopeditors"))
-
--- The dropdown at 90%, so the blur behind it shows through.
-hl.window_rule({
-    name    = "dropdown-opacity",
-    match   = { workspace = "special:dropdown" },
-    opacity = 0.90,
-})
 
 -- The wallpaper and the panels share the background layer, and the wallpaper
 -- otherwise draws over the panels. A higher order draws first, underneath.

@@ -254,7 +254,7 @@ PanelWindow {
         hold: 4000
         items: [
             { header: "Apps" },
-            { label: "Terminal and files (quake)", key: "Super+`", cmd: bar.popout("dropdown ghostty.dropdown ghostty --class=ghostty.dropdown --gtk-single-instance=false -- ghostty.files ghostty --class=ghostty.files --gtk-single-instance=false -e $SHELL -ic " + bar.bin + "files-term") },
+            { label: "Terminal and files (quake)", key: "Super+`", cmd: bar.popout("dropdown ghostty.dropdown ghostty --class=ghostty.dropdown --gtk-single-instance=false --background-opacity=0.86 -- ghostty.files ghostty --class=ghostty.files --gtk-single-instance=false --background-opacity=0.86 -e $SHELL -ic " + bar.bin + "files-term") },
             { label: "Browser (Zen)", key: "Super+B", cmd: bar.popout("zen app.zen_browser.zen flatpak run app.zen_browser.zen") },
             { label: "PDFs (Papers)", key: "Super+P", cmd: bar.popout("zen org.gnome.Papers flatpak run org.gnome.Papers") },
             { label: "Work (Neovide, sofka, terminals)", key: "Super+W", cmd: bar.work },
