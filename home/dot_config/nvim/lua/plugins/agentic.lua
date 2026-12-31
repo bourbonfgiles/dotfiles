@@ -22,18 +22,18 @@ return {
     -- commercial licence takes priority. Add more rows to widen the picker.
     opts = function()
       local providers = {
-        ["kiro-cli"]         = "kiro-acp",
-        ["opencode"]         = "opencode-acp",
-        ["claude-agent-acp"] = "claude-agent-acp",
-        ["gemini"]           = "gemini-acp",
-        ["codex-acp"]        = "codex-acp",
+        { "kiro-cli",         "kiro-acp" },
+        { "opencode",         "opencode-acp" },
+        { "claude-agent-acp", "claude-agent-acp" },
+        { "gemini",           "gemini-acp" },
+        { "codex-acp",        "codex-acp" },
       }
-      for bin, prov in pairs(providers) do
-        if vim.fn.executable(bin) == 1 then
-          return { provider = prov }
+      for _, p in ipairs(providers) do
+        if vim.fn.executable(p[1]) == 1 then
+          return { provider = p[2] }
         end
       end
-      return nil -- no CLI installed; the plugin won't load
+      return {} -- no CLI installed: the plugin's own default
     end,
 
     -- Keys avoid LazyVim-blessed `a*` reservations (avante.lua and
@@ -43,15 +43,15 @@ return {
     keys = {
       { "<leader>ao", function()
           require("agentic").toggle()
-        end, mode = { "n", "v", "i" }, desc = "Agentic chat (toggle)" },
+        end, mode = { "n", "v" }, desc = "Agentic chat (toggle)" },
 
       { "<leader>an", function()
           require("agentic").new_session()
-        end, mode = { "n", "v", "i" }, desc = "Agentic new session" },
+        end, mode = { "n", "v" }, desc = "Agentic new session" },
 
       { "<leader>aR", function()
           require("agentic").restore_session()
-        end, mode = { "n", "v", "i" }, desc = "Agentic restore CLI session" },
+        end, mode = { "n", "v" }, desc = "Agentic restore CLI session" },
 
       { "<leader>ai", function()
           require("agentic").add_selection_or_file_to_context()

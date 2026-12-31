@@ -18,18 +18,20 @@ return {
     "kristijanhusak/vim-dadbod-completion",
     dependencies = { "vim-dadbod" },
     ft = { "sql", "mysql", "plsql" },
-    init = function()
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "sql", "mysql", "plsql" },
-        callback = function()
-          require("cmp").setup.buffer({
-            sources = {
-              { name = "vim-dadbod-completion" },
-              { name = "buffer" },
-            },
-          })
-        end,
-      })
-    end,
+  },
+  {
+    "saghen/blink.cmp",
+    opts = {
+      sources = {
+        per_filetype = {
+          sql = { inherit_defaults = true, "dadbod" },
+          mysql = { inherit_defaults = true, "dadbod" },
+          plsql = { inherit_defaults = true, "dadbod" },
+        },
+        providers = {
+          dadbod = { name = "Dadbod", module = "vim_dadbod_completion.blink" },
+        },
+      },
+    },
   },
 }

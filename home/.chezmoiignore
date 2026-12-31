@@ -19,6 +19,7 @@
 .local/bin/hypr-keys
 .local/bin/hypr-alttab
 .local/bin/hypr-snap
+.local/bin/hypr-snapshot
 .local/bin/calendar-events
 .local/bin/cilium-wake
 .config/quickshell
@@ -29,6 +30,7 @@
 .local/bin/theme
 .local/share/albert
 .local/share/flatpak/extension
+.local/share/flatpak/overrides
 {{ end }}
 {{ if not (hasKey . "fitness") }}
 .local/share/fitness

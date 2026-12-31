@@ -220,15 +220,17 @@ kube-create() {
     ip="$("${p[@]}" inspect "$node" --format '{{(index .NetworkSettings.Networks "k3d-dev").IPAddress}}')"
     [[ -n "$ip" ]] || { print -u2 "no IP for $node; it may move on restart"; continue; }
     echo "Pinning $node to $ip"
-    "${p[@]}" stop "$node" >/dev/null
-    "${p[@]}" network disconnect k3d-dev "$node"
-    "${p[@]}" network connect --ip "$ip" k3d-dev "$node"
-    "${p[@]}" start "$node" >/dev/null
+    "${p[@]}" stop "$node" >/dev/null &&
+      "${p[@]}" network disconnect k3d-dev "$node" &&
+      "${p[@]}" network connect --ip "$ip" k3d-dev "$node" &&
+      "${p[@]}" start "$node" >/dev/null || { print -u2 "couldn't pin $node"; return 1; }
   done
   for i in {1..30}; do
     kubectl --context "k3d-$name" get nodes 2>/dev/null && return
     sleep 2
   done
+  print -u2 "the API server didn't answer within a minute: check kpodman ps"
+  return 1
 }
 
 kube-delete() {

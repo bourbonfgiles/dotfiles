@@ -1,4 +1,8 @@
 #!/bin/sh
 # Installs the plugins at lazy-lock.json's versions when it changes: {{ include "dot_config/nvim/lazy-lock.json" | sha256sum | trunc 12 }}
 set -eu
+# The first start installs the newest versions and writes them to the lock
+# file, so put the lock file back before restoring.
+nvim --headless +qa
+cp {{ joinPath .chezmoi.sourceDir "dot_config/nvim/lazy-lock.json" | quote }} "$HOME/.config/nvim/lazy-lock.json"
 nvim --headless '+Lazy! restore' +qa

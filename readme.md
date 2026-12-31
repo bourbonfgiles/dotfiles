@@ -16,7 +16,7 @@ One chezmoi setup for macOS and Fedora Silverblue (the [os_build](https://github
 - **Containers** → Apple `container` and brew Podman on macOS; the OS's own `podman` on Linux. k3d uses rootful Podman on both.
 - **Local Kubernetes** → a 4-node k3d cluster on rootful Podman, empty until the `kube_local` repo bootstraps it. See [kubernetes.md](kubernetes.md).
 - **kubectl plugins** → `30-krew` installs `access-matrix` and `rbac-tool` for reading RBAC from the terminal.
-- **Linux system config** → the [os_build](https://github.com/bourbonfgiles/os_build) image: DNS over TLS, and k3d's rootful `podman.socket`, logging and `kube.internal` DNS. dotfiles writes `$HOME` there, plus two sudo steps: `70-login-shell` adds brew's zsh to `/etc/shells` and runs `chsh`, and `80-dns` sets wired connections to ignore DHCP DNS (`nmcli`, `resolvectl revert`).
+- **Linux system config** → the [os_build](https://github.com/bourbonfgiles/os_build) image: DNS over TLS, and k3d's rootful `podman.socket`, logging and `kube.internal` DNS. dotfiles writes `$HOME` there, plus three sudo steps: `00-hostname` sets the hostname, `70-login-shell` adds brew's zsh to `/etc/shells` and runs `chsh`, and `80-dns` sets wired connections to ignore DHCP DNS (`nmcli`, `resolvectl revert`).
 - **GNOME desktop** → Dash to Dock + Tiling Shell on Linux from `dconf/`, pinned apps, tray icons (AppIndicator), no suspend on AC (the KVM keyboard dies after resume); Hammerspoon on macOS.
 - **Hyprland** → a second session beside GNOME, installed by os_build. `~/.config/hypr/` (`hyprland.lua`, `hypridle.conf`, `hyprlock.conf`) and `~/.config/quickshell/` (the top bar and the desktop panels either side) are themed from `.chezmoidata.toml`: Super is the modifier (Alt is left to apps), with GNOME's keys where there's an equivalent (Albert on Super+Space; the dropdown Ghostty is Super+` here, Alt+` in GNOME), the bar in place of Dash to Dock, Space Bar and the tray.
 - **Theme** → one palette in `home/.chezmoidata.toml` colours the terminal, TUIs, Neovim, GNOME and Zen. See [Theme](#theme).
@@ -52,7 +52,8 @@ chezmoi apply
 | `40-gnome` | Linux | Enables exactly its extensions (any other is switched off); Dash to Dock's pinned apps; loads `dconf/`; accent colour, gaps, corners and Space Bar colours from the palette; Albert on Super+Space; dropdown Ghostty on Alt+` (Cmd+`'s key on a PC keyboard); fast key repeat; no suspend on AC | `dconf/` or the palette changes |
 | `50-fonts` | Linux | JetBrainsMono Nerd Font, the latest release checked against its published SHA-256 (macOS uses casks) | never |
 | `55-zen` | all | Palette `userChrome.css` in every Zen profile, and the pref that makes Zen read it | the palette changes |
-| `60-neovim` | all | `Lazy! restore` | `lazy-lock.json` changes |
+| `60-neovim` | all | Installs the plugins at `lazy-lock.json`'s versions | `lazy-lock.json` changes |
+| `65-spotify` | Linux | The palette in Spotify through Spicetify, once Spotify has been opened | the palette changes |
 | `70-login-shell` | Linux | brew zsh in `/etc/shells` and as the login shell (`sudo`) | never |
 | `80-dns` | macOS, Linux | macOS: Cloudflare DoT profile to approve. Linux: wired connections ignore the router's DNS (`sudo`) | never |
 | `85-fitness` | Linux | The running log's path unit (`fitness-update.path`) is started by its drive's mount instead of at login, so its watch is on the mounted folder; a no-op until the unit is linked or without `[data.fitness]` | every apply |
@@ -104,7 +105,7 @@ docs/images/          Card diagrams, from cards.py
 
 ## Notes (Fedora Silverblue)
 
-- chezmoi writes `$HOME`, except `70-login-shell` and `80-dns`, which use sudo (above). Install software via Homebrew.
+- chezmoi writes `$HOME`, except `00-hostname`, `70-login-shell` and `80-dns`, which use sudo (above). Install software via Homebrew.
 - `35-gnome-extensions` installs the extensions `40-gnome` enables (Dash to Dock, Tiling Shell, Blur my Shell, Steal My Focus and the rest) from extensions.gnome.org, skipping any the OS ships in `/usr/share` or that are already installed.
 - Plain Silverblue lacks what the os_build image adds (DNS over TLS, the k3d socket); rebase onto it or add them by hand.
 - Neovim config is chezmoi-managed; `60-neovim` only restores plugins. Neovide's Flatpak sandbox links to `~/.config/nvim`. lazy.nvim's luarocks support is off (its Lua build needs readline headers Fedora Silverblue lacks); plugins that ship rockspecs get their dependencies as ordinary plugins instead.
@@ -143,7 +144,7 @@ Config is split under `home/dot_config/ghostty/`:
 | `40-gnome`, `55-zen` | accent colour, gaps, corners, Space Bar, Zen |
 | `hypr/hyprland.lua`, `hypr/hyprlock.conf` | Hyprland's borders, gaps, corners and background; the lock screen |
 
-- **GNOME accent** is one of 9 names (`gnome_accent`), the nearest to `accent`. GTK and libadwaita get nothing more: CSS overrides break every release.
+- **GNOME accent** is one of 9 names (`gnome_accent`), the nearest to `accent`. GTK 4 and libadwaita apps get the palette from `gtk-4.0/gtk.css`: only libadwaita's documented colour variables, no widget CSS, which breaks between releases.
 - **Extensions** are per-user, so they change without an image rebuild. One can lag a GNOME upgrade; GNOME disables it until its author releases for the new Shell, then updates it itself.
 - **Starship** shows k3d contexts in `comment` and any other kube context in `warn`.
 - `rice` opens cava, cbonsai and pipes.sh in their own Ghostty windows (Ghostty can't open splits from the command line) and runs fastfetch.
