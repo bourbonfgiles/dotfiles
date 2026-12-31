@@ -345,10 +345,11 @@ key(mod .. " + F12",         hl.dsp.focus({ window = "title:^StarCraft II$" }), 
 key(mod .. " + SHIFT + F12", hl.dsp.exec_cmd(bin .. "hypr-snapshot"),            "Snapshot what has the keyboard")
 
 -- No idle lock while any window is fullscreen: a game or a
--- video doesn't count as activity to hypridle.
+-- video doesn't count as activity to hypridle. Really fullscreen (2): "fullscreen"
+-- below also counts maximised windows, such as ONLYOFFICE's.
 hl.window_rule({
     name         = "fullscreen-awake",
-    match        = { class = ".*" },
+    match        = { fullscreen_state_internal = 2 },
     idle_inhibit = "fullscreen",
 })
 
