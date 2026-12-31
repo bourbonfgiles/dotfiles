@@ -915,12 +915,14 @@ Scope {
                         font { family: Theme.ui; weight: Font.DemiBold; pointSize: 32 }
                         color: Theme.bright
                         text: theatre.player ? theatre.title : "Nothing playing"
+                        textFormat: Text.PlainText
                     }
                     Text {
                         width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
                         font { family: Theme.ui; weight: Font.Light; pointSize: 22 }
                         color: Theme.fg
                         text: theatre.artist
+                        textFormat: Text.PlainText
                         visible: text !== ""
                     }
                     Text {
@@ -928,6 +930,7 @@ Scope {
                         font { family: Theme.ui; pointSize: 13 }
                         color: Theme.muted
                         text: theatre.album
+                        textFormat: Text.PlainText
                         visible: text !== ""
                     }
                     Item { width: 1; height: 10 }
@@ -1105,6 +1108,7 @@ Scope {
                                     horizontalAlignment: Text.AlignHCenter
                                     font { family: Theme.ui; weight: sung ? Font.DemiBold : Font.Normal; pointSize: 28 }
                                     text: modelData.text || "♪"
+                                    textFormat: Text.PlainText
                                     color: sung ? Theme.bright : Theme.fg
                                     opacity: edge * (sung ? 1 : Math.max(0.2, 0.6 - away * 0.07))
                                     scale: sung ? 1 : 0.88
@@ -1197,9 +1201,9 @@ Scope {
                     anchors { left: toastArt.right; leftMargin: 18; right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
                     spacing: 3
                     Text { font { family: Theme.mono; pointSize: 8; letterSpacing: 2 } color: Theme.aqua; text: "NOW PLAYING" }
-                    Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.ui; weight: Font.DemiBold; pointSize: 16 } color: Theme.bright; text: theatre.title }
-                    Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.ui; pointSize: 12 } color: Theme.fg; text: theatre.artist; visible: text !== "" }
-                    Text { width: parent.width; elide: Text.ElideRight; font { family: Theme.ui; pointSize: 10 } color: Theme.muted; text: theatre.album; visible: text !== "" }
+                    Text { textFormat: Text.PlainText; width: parent.width; elide: Text.ElideRight; font { family: Theme.ui; weight: Font.DemiBold; pointSize: 16 } color: Theme.bright; text: theatre.title }
+                    Text { textFormat: Text.PlainText; width: parent.width; elide: Text.ElideRight; font { family: Theme.ui; pointSize: 12 } color: Theme.fg; text: theatre.artist; visible: text !== "" }
+                    Text { textFormat: Text.PlainText; width: parent.width; elide: Text.ElideRight; font { family: Theme.ui; pointSize: 10 } color: Theme.muted; text: theatre.album; visible: text !== "" }
                 }
             }
         }

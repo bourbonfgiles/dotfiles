@@ -24,6 +24,7 @@ LazyLoader {
                 id: body
                 anchors.centerIn: parent
                 text: tip.text
+                textFormat: Text.PlainText
                 color: Theme.fg
                 font { family: Theme.ui; pixelSize: 13 }
             }

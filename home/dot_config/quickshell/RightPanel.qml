@@ -45,6 +45,7 @@ PanelWindow {
     }
     Process {
         id: weatherFetch
+        onExited: code => { if (code !== 0) weatherRetry.start() }
         command: ["curl", "-fsm", "10", "https://api.open-meteo.com/v1/forecast?latitude=" + panel.place.latitude +
             "&longitude=" + panel.place.longitude + "&current=temperature_2m,apparent_temperature,weather_code" +
             "&daily=sunrise,sunset&timezone=auto&forecast_days=1"]
@@ -63,7 +64,8 @@ PanelWindow {
             }
         }
     }
-    function fetchWeather() { weatherFetch.running = true }
+    function fetchWeather() { if (panel.place.latitude !== undefined) weatherFetch.running = true }
+    Timer { id: weatherRetry; interval: 60000; onTriggered: if (!Hypr.paused) panel.fetchWeather() }
     Timer { interval: 30 * 60000; running: !Hypr.paused; repeat: true; triggeredOnStart: true; onTriggered: panel.fetchWeather() }
 
     // ── Now playing: Spotify only, so browser videos never take it over ─────
@@ -84,8 +86,10 @@ PanelWindow {
     // Started a moment after the rate (or the pause) changes, once the command has it.
     readonly property bool eqWanted: !Hypr.paused && !Hypr.theatre && fps > 0
     onEqWantedChanged: Qt.callLater(() => cava.running = panel.eqWanted)
+    Timer { id: cavaRestart; interval: 10000; onTriggered: cava.running = panel.eqWanted }
     Process {
         id: cava
+        onExited: cavaRestart.start()
         command: Theme.host.concat(["sh", "-c", `c=\${XDG_RUNTIME_DIR:-/tmp}/quickshell-cava.conf
             printf '[general]\\nbars = 58\\nframerate = %s\\n[output]\\nmethod = raw\\nraw_target = /dev/stdout\\ndata_format = ascii\\nascii_max_range = 32\\nbar_delimiter = 59\\nframe_delimiter = 10\\n' "$1" > "$c"
             PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH exec cava -p "$c"`, "sh", String(panel.fps)])

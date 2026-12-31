@@ -27,8 +27,11 @@ add
 d() { hyprctl dispatch "$1" >/dev/null; }
 toggle() { d "hl.dsp.workspace.toggle_special(\"$name\")"; }
 move() { d "hl.dsp.window.move({ workspace = \"special:$name\", window = \"address:$1\", follow = false })"; }
-start() { setsid -f sh -c "exec $1" >/dev/null 2>&1 </dev/null; }
+start() { setsid -f sh -c "exec $1" >/dev/null 2>&1 </dev/null 9>&-; }
 hold="special:$name-hold"
+# One at a time per pop-out: a second press while an app starts would start it again.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/hypr-dropdown-$name.lock"
+flock -n 9 || exit 0
 # A class's windows, those already popped out (or held) first, then most
 # recently used: one "ADDRESS WORKSPACE" per line.
 windows() {
@@ -87,6 +90,12 @@ for i in "${!classes[@]}"; do
     fi
     sleep 0.2
   done
+done
+# More windows than slots: bring the extra ones back too.
+for c in "${!want[@]}"; do
+  while read -r addr ws; do
+    if [[ $ws == "$hold" ]]; then move "$addr"; fi
+  done < <(windows "$c")
 done
 [[ -n $moved ]] || exit 1
 

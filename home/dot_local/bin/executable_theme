@@ -25,10 +25,15 @@ awk -v p="$1" '
   END {
     if (in_t && !done) print "palette = \"" p "\""
     else if (!done) printf "\n[data.theme]\npalette = \"%s\"\n", p
-  }' "$conf" >"$conf.new" && mv "$conf.new" "$conf"
+  }' "$conf" >"$conf.new"
+# Written in place, to keep its mode: it holds this machine's private settings.
+old=$(<"$conf")
+cat "$conf.new" >"$conf"
+rm "$conf.new"
 
 notify-send -a theme "Switching to $1…"
 if ! chezmoi apply --no-tty >"$log" 2>&1; then
+  printf '%s\n' "$old" >"$conf" # so the same switch can be tried again
   notify-send -a theme -u critical "Theme: chezmoi apply failed" "See $log"
   exit 1
 fi
