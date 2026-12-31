@@ -11,8 +11,15 @@ k() { kubectl --context "$ctx" --request-timeout=5s "$@"; }
 
 k get --raw /readyz >/dev/null 2>&1 || { out "󰒍 down" down "$ctx: API server unreachable"; exit 0; }
 
-json=$(k get kustomizations.kustomize.toolkit.fluxcd.io,helmreleases.helm.toolkit.fluxcd.io -A -o json 2>/dev/null) ||
-  { out "󰒋 up" ok "$ctx: up, no Flux"; exit 0; }
+kinds=kustomizations.kustomize.toolkit.fluxcd.io,helmreleases.helm.toolkit.fluxcd.io
+json=$(k get "$kinds" -A -o json 2>/dev/null) || {
+  why=$(k get "$kinds" -A -o name 2>&1 >/dev/null) || true
+  case $why in
+    *"doesn't have a resource type"*) out "󰒋 up" ok "$ctx: up, no Flux" ;;
+    *) out "󰒋 ?" failing "$ctx: can't read Flux"$'\n'"${why:0:300}" ;;
+  esac
+  exit 0
+}
 
 jq -c --arg ctx "$ctx" '
   [.items[] | {

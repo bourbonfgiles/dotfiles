@@ -6,7 +6,10 @@ export PATH=/usr/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
 
 ctx=$(kubectl config current-context 2>/dev/null) ||
   { echo '{"text": "󱃾 none", "class": "none", "tooltip": "No current context"}'; exit 0; }
-ns=$(kubectl config view --minify -o jsonpath='{..namespace}' 2>/dev/null)
+ns=$(kubectl config view --minify -o jsonpath='{..namespace}' 2>/dev/null) || {
+  jq -nc --arg c "$ctx" '{text: "󱃾 \($c) · missing", class: "remote", tooltip: "Context \($c) is not in the kubeconfig"}'
+  exit 0
+}
 ns=${ns:-default}
 server=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}' 2>/dev/null)
 
