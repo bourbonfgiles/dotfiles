@@ -16,6 +16,9 @@ spicetify config \
   prefs_path {{ $prefs | quote }} \
   current_theme Palette color_scheme base \
   inject_css 1 replace_colors 1 overwrite_assets 0
-# The first run backs up Spotify's own files; later runs re-apply over them.
-spicetify backup apply 2>/dev/null || spicetify apply
+# The first run backs up Spotify's own files; later runs re-apply over them. A
+# Spicetify update needs that backup rebuilt. -n leaves an open Spotify playing:
+# the colours show when it next starts. A failure here doesn't stop later scripts.
+spicetify -n backup apply 2>/dev/null || spicetify -n apply || spicetify -n restore backup apply ||
+  echo "Spotify isn't themed: run spicetify restore backup apply."
 {{ end -}}
