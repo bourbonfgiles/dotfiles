@@ -9,7 +9,7 @@ servers: 1
 agents: 3
 # A Kubernetes minor that EKS also offers (not EKS's own distribution). Match
 # the minor to your target EKS with `aws eks describe-cluster`; bump freely.
-image: rancher/k3s:v1.36.4-k3s1
+image: rancher/k3s:v1.36.8-k3s1
 kubeAPI:
   hostIP: "127.0.0.1"
 # Created by kube-create with a fixed subnet and bridge; k3d leaves it on delete.

@@ -1,6 +1,30 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:best-practices"],
-  // Only the workflows' actions: Homebrew, Flatpaks and chezmoi update themselves.
-  "enabledManagers": ["github-actions"]
+  // The workflows' actions and k3d's node image: Homebrew, Flatpaks and chezmoi update themselves.
+  "enabledManagers": ["github-actions", "custom.regex"],
+  "customManagers": [
+    {
+      // A new version reaches the cluster at the next kube-create.
+      "customType": "regex",
+      "managerFilePatterns": ["/^home/dot_config/k3d/config\\.yaml$/"],
+      "matchStrings": ["image: (?<depName>rancher/k3s):(?<currentValue>\\S+)"],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-k3s(?<build>\\d+)$"
+    }
+  ],
+  "packageRules": [
+    {
+      // Patches only: the minor follows EKS, changed by hand.
+      "matchDepNames": ["rancher/k3s"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false
+    },
+    {
+      "matchDepNames": ["rancher/k3s"],
+      // Otherwise a new minor hides the patches.
+      "separateMinorPatch": true,
+      "pinDigests": false
+    }
+  ]
 }
