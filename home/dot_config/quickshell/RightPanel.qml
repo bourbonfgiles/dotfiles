@@ -142,7 +142,7 @@ PanelWindow {
         return lines.join("\n").replace(/ /g, "&nbsp;").replace(/<font&nbsp;/g, "<font ").replace(/\n/g, "<br>");
     }
 
-    // ── Layout: inside a 28 px margin; the columns are set for a 696 px panel ─
+    // ── Layout: inside a 28 px margin; the columns follow the panel's width ────
     component T: Text {
         font { family: Theme.mono; pointSize: Theme.size }
         color: Theme.fg
@@ -204,13 +204,14 @@ PanelWindow {
                 }
                 Item { // progress: a thin rule, the played part thicker, gliding between position reads
                     id: progress
-                    x: playIcon.width + 10; width: 470; height: parent.height
+                    x: playIcon.width + 10; width: playTime.x - x - 10; height: parent.height
                     property real frac: panel.player && panel.player.length > 0 ? panel.player.position / panel.player.length : 0
                     Behavior on frac { NumberAnimation { duration: 1000 } }
                     Rectangle { y: parent.height / 2; width: parent.width; height: 1; color: Theme.purple; opacity: 0.6 }
                     Rectangle { y: parent.height / 2 - 1; width: parent.width * Math.min(1, progress.frac); height: 3; color: Theme.purple }
                 }
                 T {
+                    id: playTime
                     anchors.right: parent.right; color: Theme.muted
                     text: panel.player ? panel.mmss(panel.player.position) + " / " + panel.mmss(panel.player.length) : ""
                 }
@@ -243,7 +244,7 @@ PanelWindow {
         }
 
         Heading { name: "CALENDAR" }
-        T { x: 122; font { family: Theme.mono; pointSize: 20 } text: panel.calendar }
+        T { x: (parent.width - width) / 2; font { family: Theme.mono; pointSize: 20 } text: panel.calendar }
 
         Heading { name: "UPCOMING" }
         T { visible: panel.upcoming.length === 0; color: Theme.muted; text: "Nothing in the next two weeks" }
@@ -251,12 +252,12 @@ PanelWindow {
             model: panel.upcoming
             Item {
                 required property var modelData
-                width: 640; height: modelData.day ? (modelData.gap ? 25 : 19) : 19
+                width: parent.width; height: modelData.day ? (modelData.gap ? 25 : 19) : 19
                 T { visible: !!modelData.day; anchors.bottom: parent.bottom; color: Theme.blue; text: modelData.day || "" }
                 T { visible: !modelData.day; x: 12; color: Theme.muted; text: modelData.when || "" }
                 T { visible: !modelData.day; x: 102; color: modelData.colour || Theme.fg; text: Theme.glyph(0x25CF) }
                 T {
-                    visible: !modelData.day; x: 124; width: 640 - x
+                    visible: !modelData.day; x: 124; width: parent.width - x
                     elide: Text.ElideRight; textFormat: Text.PlainText; text: modelData.title || ""
                 }
             }
