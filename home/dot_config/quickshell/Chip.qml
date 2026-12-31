@@ -28,6 +28,7 @@ Item {
         id: label
         anchors.centerIn: parent
         text: chip.text
+        textFormat: Text.PlainText
         color: area.containsMouse && chip.fill === "transparent" ? Qt.lighter(chip.color, 1.25) : chip.color
         font { family: Theme.ui; pixelSize: chip.size; bold: chip.bold; features: { "tnum": 1 } }
     }

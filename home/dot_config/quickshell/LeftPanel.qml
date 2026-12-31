@@ -121,12 +121,18 @@ PanelWindow {
         }
     }
 
+    // The streams below are started again if they exit (a driver reset, a crash).
+    Timer { id: gpuRestart; interval: 10000; onTriggered: gpuStream.running = Qt.binding(() => !Hypr.paused) }
+    Timer { id: procRestart; interval: 10000; onTriggered: procStream.running = Qt.binding(() => !Hypr.paused) }
+
     // ── GPU: one nvidia-smi streaming every half second ─────────────────────
     property real gpu: 0
     property string gpuLine: ""
     property string gpuTemp: "?"
     Process {
+        id: gpuStream
         running: !Hypr.paused
+        onExited: gpuRestart.start()
         command: Theme.host.concat(["nvidia-smi", "--format=csv,noheader,nounits", "-lms", "500",
             "--query-gpu=utilization.gpu,clocks.gr,clocks.max.gr,memory.used,memory.total,power.draw,temperature.gpu"])
         stdout: SplitParser {
@@ -217,7 +223,9 @@ PanelWindow {
     property var cpuBuf: []
     property var memBuf: []
     Process {
+        id: procStream
         running: !Hypr.paused
+        onExited: procRestart.start()
         command: ["awk", `BEGIN {
             c = "top -b -d 2 -w 512 -e k -o %CPU"
             while ((c | getline l) > 0) {

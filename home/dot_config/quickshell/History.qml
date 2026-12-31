@@ -159,6 +159,7 @@ PopupWindow {
                         spacing: 8
                         Text {
                             text: row.modelData.app
+                            textFormat: Text.PlainText
                             color: Theme.blue
                             font { family: Theme.ui; pixelSize: 12 }
                         }
@@ -171,6 +172,7 @@ PopupWindow {
                     Text {
                         width: col.width
                         text: row.modelData.summary
+                        textFormat: Text.PlainText
                         color: Theme.fg
                         elide: Text.ElideRight
                         font { family: Theme.ui; pixelSize: 14 }
