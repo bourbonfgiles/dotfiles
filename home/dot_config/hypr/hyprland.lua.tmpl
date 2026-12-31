@@ -285,6 +285,35 @@ key(mod .. " + R", hl.dsp.exec_cmd(bin .. "hypr-dropdown research"
     .. " ghostty.research ghostty --class=ghostty.research --gtk-single-instance=false -e $SHELL -ic claude"
     .. " -- ghostty.research ghostty --class=ghostty.research --gtk-single-instance=false -e $SHELL -ic claude"),
     "Research: two Claude Code sessions")
+-- A terminal opened there takes the bottom half of the left session, a second
+-- one the right's; any more tile as usual.
+hl.on("window.open", function(w)
+    if w.class ~= "com.mitchellh.ghostty" or w.floating
+        or not w.workspace or w.workspace.name ~= "special:research" then return end
+    -- Out of the tiling first, so the sessions are back to full columns.
+    local addr = "address:" .. w.address
+    hl.dispatch(hl.dsp.window.float({ action = "toggle", window = addr }))
+    local sessions, terminals = {}, {}
+    for _, o in ipairs(hl.get_workspace_windows("special:research")) do
+        if o.address ~= w.address and not o.floating then
+            table.insert(o.class == "ghostty.research" and sessions or terminals, o)
+        end
+    end
+    table.sort(sessions, function(a, b) return a.at.x < b.at.x end)
+    for _, s in ipairs(sessions) do
+        local free = true
+        for _, t in ipairs(terminals) do
+            if math.abs(t.at.x - s.at.x) < 50 then free = false end
+        end
+        if free then
+            hl.dispatch(hl.dsp.focus({ window = "address:" .. s.address }))
+            hl.dispatch(hl.dsp.layout("preselect d"))
+            break
+        end
+    end
+    hl.dispatch(hl.dsp.window.float({ action = "toggle", window = addr }))
+    hl.dispatch(hl.dsp.focus({ window = addr }))
+end)
 -- Theatre: Quickshell's overlay (Theatre.qml): art, spectrum and lyrics.
 key(mod .. " + A", hl.dsp.exec_cmd("qs ipc call theatre toggle"), "Theatre: art, spectrum and lyrics")
 -- The cheat sheet: every described bind, live from Hyprland. Any key closes it.
