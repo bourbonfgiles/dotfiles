@@ -77,7 +77,7 @@ home/
 Git identity:
 
 - **Personal** (committed): `home/.chezmoidata.toml` → global `~/.gitconfig`. Commits and tags are signed with `~/.ssh/id_ed25519` when it exists (`gpg.format ssh`); `~/.config/git/allowed_signers` lets `git log --show-signature` check them. The key is on GitHub as a signing key.
-- **Work** (work machines only, not in git): add `[data.git.work]` `name` and `email` to `~/.config/chezmoi/chezmoi.toml` by hand; `chezmoi init` keeps them. That writes `~/.config/git/config-work`, included only for `~/repos/vitalhub/` via `includeIf`; work commits aren't signed.
+- **Work** (work machines only, not in git): add `[data.git.work]` `name`, `email` and `dir` to `~/.config/chezmoi/chezmoi.toml` by hand; `chezmoi init` keeps them. That writes `~/.config/git/config-work`, included only for repos under `dir` via `includeIf`; work commits aren't signed.
 
 ## Machine-only data
 
@@ -87,7 +87,7 @@ machine gets these back only from a copy.
 | Table | Keys | Writes |
 | --- | --- | --- |
 | `[data.machine]` | `hostname` | The static hostname (`00-hostname`), so an OS image's new default can't rename the machine. Left blank, `chezmoi init` asks again next time |
-| `[data.git.work]` | `name`, `email` | `~/.config/git/config-work` (above) |
+| `[data.git.work]` | `name`, `email`, `dir` (the folder work repos are in) | `~/.config/git/config-work` (above) |
 | `[data.weather]` | `latitude`, `longitude` | The Quickshell weather panel's spot |
 | `[data.fitness]` | `book` (the workbook), `mount` (the drive it is on), `weather` (`lat`, `lon`, `from`), `plan` (routes, hills, holidays, races) | `~/.local/share/fitness/local.json` (all but `mount`), and `~/.config/systemd/user/fitness-update.path.d/local.conf`: the workbook's lock file to watch, bound to the drive's mount. The keys and their shape are in the fitness repo's `local.example.json` |
 
