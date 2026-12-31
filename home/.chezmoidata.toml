@@ -2,7 +2,7 @@
 # ~/.config/chezmoi/chezmoi.toml; see dot_config/git/config-work.tmpl.
 [git]
 name = "bourbonfgiles"
-email = "giles@live.co.uk"
+email = "60448285+bourbonfgiles@users.noreply.github.com"
 
 # Desktop theme. Every colour in the terminal tools, Neovim, GNOME, Hyprland and Zen comes
 # from the palette named here; change it and `chezmoi apply` re-themes the lot.

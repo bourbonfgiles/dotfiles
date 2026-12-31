@@ -5,6 +5,9 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
 [data.git.work]
 name = {{ .name | quote }}
 email = {{ .email | quote }}
+{{- with dig "dir" "" . }}
+dir = {{ . | quote }}
+{{- end }}
 {{- end }}
 {{- /* This machine's hostname: asked once by init (only at a terminal, so CI isn't asked), then kept;
        00-hostname sets it. Blank leaves the hostname to the OS image, which can change it on an upgrade. */ -}}

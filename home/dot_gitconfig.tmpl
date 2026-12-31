@@ -31,10 +31,9 @@
 [tag]
 	gpgsign = true
 {{- end }}
+{{- with dig "git" "work" "dir" "" . }}
 
-# Work trees: optional corp author from machine-local chezmoi data (not in git).
-# Clones under ~/repos/vitalhub/ pick up ~/.config/git/config-work when set.
-[includeIf "gitdir:~/repos/vitalhub/"]
+# Clones under this folder use the work identity, from machine-local data.
+[includeIf "gitdir:{{ . | trimSuffix "/" }}/"]
 	path = ~/.config/git/config-work
-[includeIf "gitdir:{{ .chezmoi.homeDir }}/repos/vitalhub/"]
-	path = ~/.config/git/config-work
+{{- end }}
