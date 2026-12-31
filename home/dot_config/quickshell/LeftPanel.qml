@@ -310,7 +310,13 @@ PanelWindow {
         }
     }
 
-    // ── Layout: inside a 28 px margin; the columns are set for a 696 px panel ─
+    // ── Layout: inside a 28 px margin; the columns follow the panel's width ────
+    readonly property real inner: width - 56
+    readonly property real half: (inner - 10) / 2 // two columns, 10 px apart
+    readonly property real col2: half + 10
+    readonly property real gaugeWidth: Math.min(120, inner / 4 - 14)
+    function gaugeX(i) { return i * (inner - gaugeWidth) / 3 }
+
     component T: Text {
         font { family: Theme.mono; pointSize: Theme.size }
         color: Theme.fg
@@ -320,7 +326,7 @@ PanelWindow {
         property real value
         property real shown: value
         Behavior on shown { NumberAnimation { duration: 100 } }
-        width: 72; height: 5
+        width: panel.inner / 8 - 9; height: 5
         color: "transparent"
         border { color: Theme.purple; width: 1 }
         Rectangle {
@@ -332,40 +338,41 @@ PanelWindow {
     component Spacer: Item { width: 1; property int h; height: h }
 
     Column {
-        x: 28; y: 28; width: panel.width - 56
+        x: 28; y: 28; width: panel.inner
 
         Heading { name: "SYSTEM" }
         Item {
-            width: parent.width; height: 64
-            Gauge { x: 0; value: panel.cpu }
-            Gauge { x: 145; value: 100 * panel.memUsed / panel.memTotal }
-            Gauge { x: 318; value: panel.gpu }
-            Gauge { x: 491; value: panel.homePct }
+            width: parent.width; height: panel.gaugeWidth / 2 + 4
+            Gauge { x: panel.gaugeX(0); width: panel.gaugeWidth; value: panel.cpu }
+            Gauge { x: panel.gaugeX(1); width: panel.gaugeWidth; value: 100 * panel.memUsed / panel.memTotal }
+            Gauge { x: panel.gaugeX(2); width: panel.gaugeWidth; value: panel.gpu }
+            Gauge { x: panel.gaugeX(3); width: panel.gaugeWidth; value: panel.homePct }
         }
         Item {
             width: parent.width; height: gaugeLabel.height
-            T { id: gaugeLabel; x: 60 - width / 2; text: "CPU " + panel.val(panel.cpuText + "%") }
-            T { x: 205 - width / 2; text: "MEM " + panel.val(Math.round(100 * panel.memUsed / panel.memTotal) + "%") }
-            T { x: 378 - width / 2; text: "GPU " + panel.val(Math.round(panel.gpu) + "%") }
-            T { x: 551 - width / 2; text: "HOME " + panel.val(panel.homePct + "%") }
+            readonly property real mid: panel.gaugeWidth / 2
+            T { id: gaugeLabel; x: panel.gaugeX(0) + parent.mid - width / 2; text: "CPU " + panel.val(panel.cpuText + "%") }
+            T { x: panel.gaugeX(1) + parent.mid - width / 2; text: "MEM " + panel.val(Math.round(100 * panel.memUsed / panel.memTotal) + "%") }
+            T { x: panel.gaugeX(2) + parent.mid - width / 2; text: "GPU " + panel.val(Math.round(panel.gpu) + "%") }
+            T { x: panel.gaugeX(3) + parent.mid - width / 2; text: "HOME " + panel.val(panel.homePct + "%") }
         }
         Spacer { h: 10 }
         Repeater {
             model: 2
             Item {
                 required property int index
-                width: 640; height: 19
+                width: panel.inner; height: 19
                 Repeater {
                     model: 8
                     Bar {
                         required property int index
-                        x: index * 81; y: 7
+                        x: index * (panel.inner + 9) / 8; y: 7
                         value: panel.cores[parent.index * 8 + index] || 0
                     }
                 }
             }
         }
-        Graph { width: 640; height: 60; values: panel.cpuHist; max: 100 }
+        Graph { width: panel.inner; height: 60; values: panel.cpuHist; max: 100 }
         Item {
             width: parent.width; height: memLine.height
             T { id: memLine; text: "Memory " + panel.val(Theme.bytes(panel.memUsed)) + " / " + Theme.bytes(panel.memTotal) }
@@ -378,11 +385,11 @@ PanelWindow {
             model: [["CPU", 0, "GPU", -1], ["NVMe 0", 1, "NVMe 1", 2], ["Chipset", 3, "Board", 4]]
             Item {
                 required property var modelData
-                width: 640; height: 19
+                width: panel.inner; height: 19
                 T { text: modelData[0] }
-                T { x: 122; text: panel.val(panel.temps[modelData[1]] + Theme.glyph(0xB0)) }
-                T { x: 312; text: modelData[2] }
-                T { x: 442; text: panel.val((modelData[3] < 0 ? panel.gpuTemp : panel.temps[modelData[3]]) + Theme.glyph(0xB0)) }
+                T { x: 90; text: panel.val(panel.temps[modelData[1]] + Theme.glyph(0xB0)) }
+                T { x: panel.col2; text: modelData[2] }
+                T { x: panel.col2 + 90; text: panel.val((modelData[3] < 0 ? panel.gpuTemp : panel.temps[modelData[3]]) + Theme.glyph(0xB0)) }
             }
         }
 
@@ -395,45 +402,45 @@ PanelWindow {
         Item {
             width: parent.width; height: 19
             T { text: panel.col(Theme.green, Theme.glyph(0xF0045)) + " read " + Theme.bytes(panel.readNow) }
-            T { x: 302; text: panel.col(Theme.yellow, Theme.glyph(0xF005D)) + " write " + Theme.bytes(panel.writeNow) }
+            T { x: panel.col2; text: panel.col(Theme.yellow, Theme.glyph(0xF005D)) + " write " + Theme.bytes(panel.writeNow) }
         }
         Item {
             width: parent.width; height: 50
-            Graph { width: 310; height: 50; values: panel.readHist; from: Theme.blue; to: Theme.green }
-            Graph { x: 302; width: 310; height: 50; values: panel.writeHist; from: Theme.purple; to: Theme.yellow }
+            Graph { width: panel.half; height: 50; values: panel.readHist; from: Theme.blue; to: Theme.green }
+            Graph { x: panel.col2; width: panel.half; height: 50; values: panel.writeHist; from: Theme.purple; to: Theme.yellow }
         }
 
         Heading { name: "NETWORK"; detail: panel.iface }
         Item {
             width: parent.width; height: 19
             T { text: panel.col(Theme.green, Theme.glyph(0xF0045)) + " " + Theme.bytes(panel.downNow) }
-            T { x: 302; text: panel.col(Theme.yellow, Theme.glyph(0xF005D)) + " " + Theme.bytes(panel.upNow) }
+            T { x: panel.col2; text: panel.col(Theme.yellow, Theme.glyph(0xF005D)) + " " + Theme.bytes(panel.upNow) }
         }
         Item {
             width: parent.width; height: 50
-            Graph { width: 310; height: 50; values: panel.downHist; from: Theme.blue; to: Theme.green }
-            Graph { x: 302; width: 310; height: 50; values: panel.upHist; from: Theme.purple; to: Theme.yellow }
+            Graph { width: panel.half; height: 50; values: panel.downHist; from: Theme.blue; to: Theme.green }
+            Graph { x: panel.col2; width: panel.half; height: 50; values: panel.upHist; from: Theme.purple; to: Theme.yellow }
         }
         T { text: panel.latency }
-        Graph { width: 640; height: 40; values: panel.pingHist; from: Theme.aqua; to: Theme.blue }
+        Graph { width: panel.inner; height: 40; values: panel.pingHist; from: Theme.aqua; to: Theme.blue }
 
         Heading { name: "PROCESSES" }
         Item {
             width: parent.width; height: 19
             T { color: Theme.muted; text: "CPU" }
-            T { x: 312; color: Theme.muted; text: "MEMORY" }
+            T { x: panel.col2; color: Theme.muted; text: "MEMORY" }
         }
         Repeater {
             model: 5
             Item {
                 required property int index
-                width: 640; height: 19
+                width: panel.inner; height: 19
                 readonly property var c: panel.topCpu[index]
                 readonly property var m: panel.topMem[index]
-                T { width: 210; elide: Text.ElideRight; textFormat: Text.PlainText; text: c ? c.name : "" }
-                T { x: 222; text: c ? panel.val((c.cpu / Math.max(1, panel.cores.length)).toFixed(1) + "%") : "" }
-                T { x: 312; width: 220; elide: Text.ElideRight; textFormat: Text.PlainText; text: m ? m.name : "" }
-                T { anchors.right: parent.right; text: m ? panel.val(Theme.bytes(m.res)) : "" }
+                T { width: panel.half - cpuPct.width - 14; elide: Text.ElideRight; textFormat: Text.PlainText; text: c ? c.name : "" }
+                T { id: cpuPct; x: panel.half - width - 6; text: c ? panel.val((c.cpu / Math.max(1, panel.cores.length)).toFixed(1) + "%") : "" }
+                T { x: panel.col2; width: panel.half - memSize.width - 8; elide: Text.ElideRight; textFormat: Text.PlainText; text: m ? m.name : "" }
+                T { id: memSize; anchors.right: parent.right; text: m ? panel.val(Theme.bytes(m.res)) : "" }
             }
         }
 
@@ -442,7 +449,7 @@ PanelWindow {
             model: panel.repos
             Item {
                 required property var modelData
-                width: 640; height: 19
+                width: panel.inner; height: 19
                 T { text: modelData.name + " " + panel.col(Theme.muted, modelData.branch) }
                 T { anchors.right: parent.right; text: modelData.status }
             }
