@@ -2,7 +2,7 @@
 # Renders every template, as chezmoi would on a fresh machine with no local
 # data, on Linux and macOS, applies it to an empty home (scripts excluded),
 # then shellchecks the rendered scripts (warnings and errors; style notes
-# don't fail it).
+# don't fail it) and checks the zsh syntax.
 name: Check
 on:
   pull_request:
@@ -73,10 +73,18 @@ jobs:
           "$chezmoi" verify --exclude scripts
 
       - name: Shellcheck the scripts
-        if: runner.os == 'Linux'
         run: |
           set -euo pipefail
+          command -v shellcheck >/dev/null || brew install --quiet shellcheck
           cd "$RUNNER_TEMP/render/files"
-          mapfile -t scripts < <(grep -rlI -E '^#!(/usr/bin/env (ba)?sh|/(usr/)?bin/(ba)?sh)' .)
-          echo "${#scripts[@]} scripts"
-          shellcheck --severity=warning "${scripts[@]}"
+          grep -rlI -E '^#!(/usr/bin/env (ba)?sh|/(usr/)?bin/(ba)?sh)' . > "$RUNNER_TEMP/scripts"
+          echo "$(wc -l < "$RUNNER_TEMP/scripts") scripts"
+          tr '\n' '\0' < "$RUNNER_TEMP/scripts" | xargs -0 shellcheck --severity=warning
+
+      # macOS has zsh; the Linux runner doesn't.
+      - name: Check the zsh syntax
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          find "$RUNNER_TEMP/render/files" \( -name .zshrc -o -name .zprofile -o -name '*.zsh' \) -print0 |
+            xargs -0 -n 1 zsh -n
