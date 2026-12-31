@@ -11,8 +11,13 @@ if [ ! -f "$key" ]; then
   cat "$key.pub"
   printf 'Press Enter once it is added. '
   read -r _ </dev/tty
+  echo "Run chezmoi apply once more after this one: it turns on commit signing, now there's a key."
 fi
 
 repos="$HOME/repos/personal"
 git -C {{ .chezmoi.workingTree | quote }} remote set-url origin git@github.com:bourbonfgiles/dotfiles.git
-[ -d "$repos/kube_local/.git" ] || git clone git@github.com:bourbonfgiles/kube_local.git "$repos/kube_local"
+# Over HTTPS, so a key GitHub doesn't know yet can't stop the setup.
+if [ ! -d "$repos/kube_local/.git" ]; then
+  git clone https://github.com/bourbonfgiles/kube_local.git "$repos/kube_local"
+  git -C "$repos/kube_local" remote set-url origin git@github.com:bourbonfgiles/kube_local.git
+fi

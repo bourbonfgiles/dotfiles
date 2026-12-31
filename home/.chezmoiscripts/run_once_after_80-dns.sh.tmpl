@@ -36,6 +36,12 @@ EOF
 open "$profile"
 echo "Approve 'Cloudflare DNS over TLS' in System Settings > General > Device Management."
 {{ else if eq .chezmoi.os "linux" -}}
+# The OS sets its own DNS servers: {{ if or (glob "/usr/lib/systemd/resolved.conf.d/*.conf") (glob "/etc/systemd/resolved.conf.d/*.conf") }}yes{{ else }}no{{ end }}
+# Without them (plain Silverblue), ignoring the router's would leave none.
+if ! resolvectl dns | grep -q '^Global: *[^ ]'; then
+  echo "No DNS servers set by the OS: keeping the router's."
+  exit 0
+fi
 # Wired connections ignore the router's resolvers, which only speak plain DNS.
 # NetworkManager would otherwise route lookups to them alongside Cloudflare.
 # Wi-Fi keeps them for captive portals.
